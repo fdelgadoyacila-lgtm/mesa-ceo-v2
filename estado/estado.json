@@ -117,7 +117,7 @@
   },
   "solana|5tcju6ynxhq5zra6tgndr6f7tk42mpufmee31csfpump": {
    "veces": 1,
-   "ult": 8
+   "ult": 20
   },
   "solana|vekxmm79kni46rd2j7mxkkqmcxsdvvops9xgauhpump": {
    "veces": 2,
@@ -170,10 +170,14 @@
   "solana|bjl6ugrcegfc5jvtx7eprvqdcbertqntyvdafwyhetch": {
    "veces": 1,
    "ult": 19
+  },
+  "solana|9hjblbrc7wzw2h8uqvbavg5witzotxuv2bdcn4f4pump": {
+   "veces": 1,
+   "ult": 20
   }
  },
- "rounds": 19,
- "sin_operar": 19,
+ "rounds": 20,
+ "sin_operar": 20,
  "relax": 3,
  "consec_perdidas": 0,
  "costos": {
@@ -257,6 +261,10 @@
   {
    "t": "2026-12-09 15:19:06",
    "equity": 14.9724
+  },
+  {
+   "t": "2026-12-09 15:23:08",
+   "equity": 14.969
   }
  ],
  "cache_guardian": {
@@ -2326,6 +2334,41 @@
     "resumen": "sin riesgos críticos",
     "veredicto": "CLEARED"
    }
+  },
+  "solana:9hjblbrc7wzw2h8uqvbavg5witzotxuv2bdcn4f4pump": {
+   "ts": 1796847788.683975,
+   "res": {
+    "resultado": "PASA",
+    "flags": [
+     {
+      "cod": "clusters_mod",
+      "txt": "2 wallets del top10 con porcentaje casi igual",
+      "sev": "mod"
+     }
+    ],
+    "vetos": [],
+    "fuentes": [
+     "RugCheck"
+    ],
+    "notas": [],
+    "riesgo_venta": false,
+    "buy_tax": 0.0,
+    "sell_tax": 0.0,
+    "evidencia": {
+     "mayor_wallet_no_lp_pct": 2.68,
+     "insiders_pct": 0,
+     "cluster_wallets_iguales": 2,
+     "lp_bloqueada_pct": 100,
+     "holders": 68366,
+     "top10_no_lp_pct": 19.11,
+     "rugcheck_score": 1,
+     "dev": "ByaBjV2mxNP4CdPotbRuDBvcqqZ19Tfi7T5e3HRZdsyY",
+     "dev_balance": 0,
+     "liquidez_total": 155635.1526440456
+    },
+    "resumen": "sin riesgos críticos (alertas: clusters_mod)",
+    "veredicto": "CHALLENGED"
+   }
   }
  },
  "cache_inv": {
@@ -2837,15 +2880,34 @@
   "solana:bjl6ugrcegfc5jvtx7eprvqdcbertqntyvdafwyhetch": {
    "ts": 1796847546.032602,
    "info": null
+  },
+  "solana:9hjblbrc7wzw2h8uqvbavg5witzotxuv2bdcn4f4pump": {
+   "ts": 1796847788.683975,
+   "info": {
+    "websites": [
+     {
+      "url": "https://dcty.xyz"
+     }
+    ],
+    "socials": [
+     {
+      "type": "twitter",
+      "url": "DCTY_VI"
+     }
+    ],
+    "categories": [
+     "Pump Fun"
+    ]
+   }
   }
  },
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.8345932078686507,
+ "reserva_usd": 1.831222811798239,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.002098550357683693,
+ "drawdown_actual": 0.0023231857498745567,
  "pausa": null,
  "regimen": {
   "nombre": "alta_volatilidad",
@@ -3328,14 +3390,6 @@
  },
  "razones_hist": [
   {
-   "liquidez": 41,
-   "vetado": 4,
-   "mcap": 2,
-   "volumen": 1,
-   "actividad": 1,
-   "scalping:sin_velas_1m": 5
-  },
-  {
    "vetado": 7,
    "mcap": 3,
    "liquidez": 24,
@@ -3346,11 +3400,18 @@
    "mcap": 6,
    "liquidez": 46,
    "scalping:sin_velas_1m": 5
+  },
+  {
+   "vetado": 9,
+   "mcap": 6,
+   "liquidez": 37,
+   "scalping:volumen": 3,
+   "scalping:sin_velas_1m": 2
   }
  ],
- "equity": 14.972365181323633,
- "last_round": "2026-12-09T20:19:06.032602+00:00",
- "ultima_ronda_procesada": 19,
+ "equity": 14.968994785253223,
+ "last_round": "2026-12-09T20:23:08.683975+00:00",
+ "ultima_ronda_procesada": 20,
  "regimen_actual": {
   "nombre": "alta_volatilidad",
   "detalle": "(último conocido) BTC 24h +4.8%, 1h -2.0%, rango 24h 8.3%, amplitud 57% suben"
