@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 18:14 (hora de Lima) · ronda 52 · última ronda procesada 52
+Última ejecución: 2026-12-09 18:16 (hora de Lima) · ronda 53 · última ronda procesada 53
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $16.249** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $16.250** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $14.389
-- Reserva SOL: 0.03 SOL ≈ $1.860
+- Reserva SOL: 0.03 SOL ≈ $1.861
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -0.47023 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (5 cerradas): $-4.435 · mantener SOL (sobre $15): $-0.016 (SOL $62.07 → $62.01)
+- Compra al azar (5 cerradas): $-4.435 · mantener SOL (sobre $15): $-0.011 (SOL $62.07 → $62.03)
 
 ## Posiciones abiertas
 Ninguna.
@@ -58,23 +58,23 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | TWO (`7jHGjf…`) | memecoin | 1 | 1 | 3.910 | 4.476 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 41, desconocida 9, ia 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 27, desconocida 7, gaming 1
 
 ## Candidatos de la ronda
-Wheel(solana), Clownflare(solana)
+Suzy(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- Suzy: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 2308
-- mcap: 209
-- volumen: 151
+- liquidez: 2337
+- mcap: 210
+- volumen: 153
 - scalping:sin_velas_1m: 86
-- scalping:volumen: 38
+- scalping:volumen: 39
 - actividad: 21
 - scalping:momentum: 9
 - veto:clusters: 8
