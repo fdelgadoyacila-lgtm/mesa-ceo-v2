@@ -77,6 +77,8 @@ def limites(state, t, equity_usd):
     abiertas = [p for p in state.get("open_positions", []) if p.get("ejec")]
     if len(abiertas) >= LIMITES["max_posiciones"]:
         b.append(f"máximo {LIMITES['max_posiciones']} posiciones")
+    if any((p.get("contract") or "").lower() == (t.get("mint") or "").lower() for p in state.get("open_positions", [])):
+        b.append("ya hay una posición abierta en este activo (no se recompra)")
     expo = sum(p.get("cost_total", 0) for p in abiertas)
     res = state.get("reserva_usd") or 0.0
     if expo + t["monto_usd"] + res > LIMITES["capital_max_usd"] + 1e-9:

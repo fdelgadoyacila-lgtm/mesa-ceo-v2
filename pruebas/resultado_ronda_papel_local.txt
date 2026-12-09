@@ -1,14 +1,15 @@
-=== Mesa CEO v2 [agresivo] · ronda 1 · 12:35 Lima · PAPEL ===
+=== Mesa CEO v2 [agresivo] · ronda 2 · 12:54 Lima · PAPEL ===
 DECISIONES:
-  Sin operaciones. Qué se buscó/encontró: 48 tokens, 21 pasan filtros, 2 prioritarios, 5 analizados (A0/B1/C4). Bloqueos: liquidez 24, clase_C:sin_estrategia 3, volumen 2, mcap 1
-  Detección temprana: BTC 24h +7.81% · SOL 24h +3.51% (ventana fija 24h, CoinGecko) → mercado permite entradas · 20 pools <30 min (solana), 2 con trades leídos, 2 con compra ≥$100, 2 vetos críticos, 0 candidatas · descartes: veto crítico del Guardián 2, liquidez $0 < $5,000 1, liquidez $547 < $5,000 1, liquidez $2,453 < $5,000 1, liquidez $1,052 < $5,000 1, liquidez $124 < $5,000 1, liquidez $504 < $5,000 1
-  Wallets: 4 pools, 1200 trades, 30 compras>=$100 nuevas, 4 pendientes, 0 en sombra, 0 listas; base 2962 wallets observadas, 4 con historial verificable · descartes: duplicada en el mismo pool (se evalúa 1 por pool/ronda) 26
-  Escéptico: 0/1 candidatos aprobados
-    ✗ VINE (tendencia): volumen de la vela de señal 0.14x la media (exige > 1.0x)
-Capital $15.000 (+0.0%) · realizado $+0.000 · no realizado $+0.000 · efectivo $13.15
-Exploración: solana 48 · 48 tokens examinados · régimen tendencia_alcista (BTC 24h +7.8%, 1h +0.4%, rango 24h 7.9%, amplitud 71% suben)
-Candidatos: mihao(solana), CLAUDIA(solana) · Vetos: 1 → chomik (solana): 3 wallets del top10 con 1.683%-1.693% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-Análisis: mihao(solana) C scalping R/R neto 0.36 | CLAUDIA(solana) C: ninguna estrategia aplica con los datos técnicos actuales | USELESS(solana) C: ninguna estrategia aplica con los datos técnicos actuales | VINE(solana) B tendencia R/R neto 1.22 | LDR(solana) C: ninguna estrategia aplica con los datos técnicos actuales
-Sentimiento: sin sentimiento.json · Fuentes: GeckoTerminal:100 pools; DexScreener:42 listados, 10 nuevos; CoinGecko:150 monedas (0 elegibles)
-Duración 72.0s · rondas sin operar: 1 · relajación no crítica: nivel 0
+  Sin operaciones. Qué se buscó/encontró: 88 tokens, 24 pasan filtros, 2 prioritarios, 5 analizados (A0/B2/C3). Bloqueos: liquidez 56, volumen 5, mcap 2, clase_C:debil 2
+  Detección temprana: BTC 24h +8.39% · SOL 24h +3.19% (ventana fija 24h, CoinGecko) → mercado permite entradas · 20 pools <30 min (solana), 2 con trades leídos, 1 con compra ≥$100, 1 vetos críticos, 0 candidatas · descartes: liquidez $1,531 < $5,000 1, liquidez $409 < $5,000 1, liquidez $1,713 < $5,000 1, veto crítico del Guardián 1, sin compra individual >= $100 en los últimos 15 min 1, liquidez $1,482 < $5,000 1, liquidez $1,267 < $5,000 1, liquidez $1,492 < $5,000 1
+  Wallets: 4 pools, 1200 trades, 36 compras>=$100 nuevas, 2 pendientes, 4 en sombra, 0 listas; base 3404 wallets observadas, 7 con historial verificable · descartes: duplicada en el mismo pool (se evalúa 1 por pool/ronda) 34, wallet sin historial verificable (regla 1): solo seguimiento en sombra 4
+  Escéptico: 0/2 candidatos aprobados
+    ✗ AU79 (nuevo_lanzamiento): estrategia nuevo_lanzamiento sin backtest fiel (depende de datos no históricos): p desconocida
+    ✗ ALM (retroceso): volumen de la vela de señal 0.60x la media (exige > 1.0x)
+Capital $15.003 (+0.0%) · realizado $+0.000 · no realizado $+0.000 · efectivo $13.15
+Exploración: solana 88 · 88 tokens examinados · régimen tendencia_alcista (BTC 24h +8.4%, 1h +0.4%, rango 24h 7.9%, amplitud 71% suben)
+Candidatos: ACR(solana), ALM(solana) · Vetos: 1 → ACR (solana): wallet no-LP con 26.8% del supply (> 20%); 5 wallets del top10 con 0.819%-0.829% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+Análisis: ALM(solana) B retroceso R/R neto 1.12 | Punch(solana) C volumen_inusual R/R neto 0.74 | AU79(solana) B nuevo_lanzamiento R/R neto 2.03 | LC(solana) C retroceso R/R neto 0.64 | RUMORS(solana) C: ninguna estrategia aplica con los datos técnicos actuales
+Sentimiento: sin sentimiento.json · Fuentes: GeckoTerminal:100 pools; GeckoTerminal top volumen (pág 3): 18 pools, 17 nuevos; DexScreener:43 listados, 10 nuevos; DexScreener búsqueda 'ai solana': 21 nuevos; CoinGecko:150 monedas (0 elegibles)
+Duración 83.8s · rondas sin operar: 2 · relajación no crítica: nivel 0
 CAMBIOS=no

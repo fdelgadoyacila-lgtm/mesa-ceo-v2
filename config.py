@@ -33,7 +33,7 @@ DIRS = {"agresivo": os.environ.get("MESA_DIR", os.path.join(BASE, "estado")), "n
 
 _comun = dict(
     capital=5.0, max_pos=5, max_nuevas=2, tam_min=0.60, cooldown_min=45,
-    max_por_cadena=2, max_por_sector=2, max_por_narr=1, max_cg=2,
+    max_por_cadena=3, max_por_sector=2, max_por_narr=1, max_cg=2,
     n_candidatos=5, n_reserva=6, max_guardian=9, cg_min_vol=2_000_000,
     stop_min=0.04, stop_max=0.15, metas=[20.0, 25.0, 35.0], tiempo_max_ronda=230,
 )
@@ -55,7 +55,8 @@ if SOLO_SOLANA:   # sin monedas de CoinGecko (no son swaps Solana vía Jupiter)
 LIMITES = dict(
     capital_max_usd=15.0,        # 1. capital máximo de la mesa
     max_por_operacion_usd=5.0,   # 2. máximo por operación
-    max_posiciones=2,            # 3. máximo de posiciones abiertas
+    max_posiciones=3,            # 3. máximo de posiciones abiertas (cada una de un activo distinto)
+    cierre_parcial_frac=0.50,    # al llegar a +30%: vende 50% y deja el resto con trailing 10%
     perdida_diaria_max_usd=2.0,  # 4. pérdida diaria máxima => bloquea la mesa hasta el día siguiente (Lima)
     slippage_max_pct=3.0,        # 5. slippage máximo (Jupiter slippageBps = 300) y price impact máximo
     stop_pct=15.0,               # 6. stop duro -15% sobre el costo (además del stop del plan, si es más ajustado)

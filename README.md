@@ -22,7 +22,7 @@ El modo `real` solo se activa si la variable `MODO=real` **y** existe el secreto
 evidencia vencida (>15 min) o API caída ⇒ no se opera (no operar es válido).
 
 ## Límites del operador (`config.py` → `LIMITES`, duros en código)
-Capital máx **$15** · máx **$5** por operación · máx **2** posiciones · pérdida diaria máx **$2** (bloquea hasta el día siguiente, Lima) ·
+Capital máx **$15** · máx **$5** por operación · máx **3** posiciones · pérdida diaria máx **$2** (bloquea hasta el día siguiente, Lima) ·
 slippage/impacto máx **3%** · stop **−15%** · al llegar a **+30%** se activa **trailing 10%** · liquidez mín **$20k** · máx **20** operaciones/día ·
 **stop por tiempo**: a las 4 h si el P&L está entre −5% y +5% · **stop total**: si el capital baja a **$10** la mesa se pausa hasta que Fabian autorice ·
 capital base **USDC** (compras USDC→token, ventas token→USDC). **El tope de $15 INCLUYE la reserva de SOL (0.03 SOL, nunca se opera)**: el USDC operativo es ≈ $15 − reserva; si la reserva no cabe, no se opera. Patrimonio = USDC + reserva SOL + valor conservador de las posiciones (cotización real de venta de Jupiter − costo de salida). El capital nunca aumenta solo.
@@ -58,6 +58,20 @@ añadir dependencias ni archivos binarios.
 **Benchmark en papel** (`benchmark.py`): por cada entrada, compra al azar de un candidato de la misma ronda con el mismo monto, y mantener SOL.
 **`DASHBOARD.md`** se regenera en cada ronda.
 
+## Decisiones de Fabian (12:49)
+- **Cazador, solo Solana, todas las categorías:** trending y pools nuevos de GeckoTerminal, top pools por **volumen** de GeckoTerminal
+  (páginas 1→2→3 rotando cada ronda), listados de DexScreener y **búsqueda por categoría** en DexScreener (memecoin, defi, ia, gaming,
+  infraestructura, consolidado; una por ronda). La penalización de rotación (`vistos`) evita quedarse con los mismos. La **categoría**
+  se registra solo si hay dato (etiquetas de DexScreener, palabras del nombre/símbolo, o "consolidado" = pool >30 días y >$1M de liquidez);
+  si no, `desconocida`. El origen de la exploración no suma puntaje: **no se compra por popularidad**.
+- **Máximo 3 posiciones abiertas**, cada una de un activo distinto: no se recompra un token con posición abierta (Tesorero y Ejecutor).
+  Al cerrar, el USDC vuelve al disponible y se puede reinvertir dentro del tope de $15 (incluida la reserva de SOL).
+  Nota: sigue vigente el límite de correlación de la estrategia (máx. 2 posiciones del mismo sector y 1 por narrativa), así que 3 posiciones
+  solo se alcanzan con activos de sectores distintos.
+- **Cierre parcial:** al llegar a +30% se vende el **50%** y el resto sigue con trailing 10%.
+- **Alertas por Issue** también para **compra ejecutada** y **venta (parcial o total) ejecutada**.
+- **Dashboard:** criptomonedas operadas (compras/ventas y montos) y capital invertido.
+
 ## GitHub Actions (`.github/workflows/ronda.yml`)
 Cron `*/5` + `workflow_dispatch`, `concurrency` (sin solapes), todos los tests antes de cada ronda. **El estado vive en la rama `estado`** (no en `main`): `estado/`, `registro/` y `DASHBOARD.md`, con escritura atómica (tmp+fsync+replace), `ultima_ronda_procesada`, marcador `ronda_en_curso` y recuperación de la orden pendiente tras un fallo, e idempotencia por id de orden único (`C-R<ronda>-<mint>`, `V-R<ronda>-…`). Alertas por **Issue** (etiqueta `alerta-mesa`; GitHub avisa por email): stop ejecutado, error crítico, pérdida diaria, capital mínimo/STOP TOTAL, posición atascada, problemas de conexión, fallo de persistencia y kill switch.
 
@@ -79,14 +93,19 @@ Cron `*/5` + `workflow_dispatch`, `concurrency` (sin solapes), todos los tests a
 5. Riesgo de custodia: quien tenga la clave (o acceso de escritura al repo/workflows) puede mover esos fondos. Los secretos de GitHub
    están cifrados, pero un workflow modificado podría leerlos: no des acceso de escritura al repo a nadie y activa 2FA en GitHub.
 
-## Activar Actions (push pendiente)
+## Activar Actions (push pendiente — el repo se queda PRIVADO por ahora)
 ```
 git clone <este bundle>:  git clone mesa-ceo-v2.bundle mesa-ceo-v2 && cd mesa-ceo-v2
 git remote add origin https://github.com/fdelgadoyacila-lgtm/mesa-ceo-v2.git
 gh auth login            # o un token con permiso de escritura
 git push --force-with-lease -u origin main      # reemplaza el README de 60 bytes; la rama `estado` la crea el workflow
 ```
+O con el script `entrega/subir.sh` (usa `GH_TOKEN`, no lo imprime; solo hace el push de main con `--force-with-lease`).
 Luego: Settings → Actions → General → Workflow permissions = *Read and write*; Actions → «Mesa CEO v2 - ronda» → *Run workflow*; revisa la rama `estado`.
+
+**Nota de seguridad (si el repo pasa a público):** los secretos de GitHub no se imprimen en los logs (GitHub los enmascara, pero no uses
+`echo`/`set -x` sobre ellos); los workflows solo se disparan con `schedule` y `workflow_dispatch`, **no** se usa `pull_request_target` ni se
+ejecuta código de PRs de forks.
 
 ## Comandos locales
 ```

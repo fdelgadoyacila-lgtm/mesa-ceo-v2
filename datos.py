@@ -240,6 +240,19 @@ def ds_token_pairs(chain, contract):
     return out
 
 
+def ds_buscar(q):
+    """Búsqueda de pares en DexScreener (una consulta por categoría). Solo pares de Solana y con el token como base."""
+    data = get(f"{DS}/latest/dex/search", "ds", params={"q": q})
+    out = []
+    for p in ((data or {}).get("pairs") or []) if isinstance(data, dict) else []:
+        if p.get("chainId") != "solana":
+            continue
+        c = _norm_ds_pair(p)
+        if c and c.get("contract"):
+            out.append(c)
+    return out
+
+
 def ds_listas():
     """Tokens destacados de DexScreener (boosts y perfiles) en nuestras 8 cadenas: [(cadena, token)]."""
     out, vistos = [], set()

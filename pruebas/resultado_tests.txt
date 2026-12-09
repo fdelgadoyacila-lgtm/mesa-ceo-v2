@@ -1,3 +1,15 @@
+test_categoria_solo_con_dato (test_decisiones_fabian.TestCazador.test_categoria_solo_con_dato) ... ok
+test_explora_top_volumen_y_busqueda_por_categoria_rotando (test_decisiones_fabian.TestCazador.test_explora_top_volumen_y_busqueda_por_categoria_rotando) ... ok
+test_no_compra_por_popularidad (test_decisiones_fabian.TestCazador.test_no_compra_por_popularidad) ... ok
+test_marca_parcial_al_llegar_a_30 (test_decisiones_fabian.TestCierreParcial.test_marca_parcial_al_llegar_a_30) ... ok
+test_sin_parcial_bajo_30 (test_decisiones_fabian.TestCierreParcial.test_sin_parcial_bajo_30) ... ok
+test_venta_parcial_50_no_cierra_la_cuenta (test_decisiones_fabian.TestCierreParcial.test_venta_parcial_50_no_cierra_la_cuenta) ... ok
+test_al_cerrar_el_capital_vuelve_al_disponible (test_decisiones_fabian.TestPosiciones.test_al_cerrar_el_capital_vuelve_al_disponible) ... /workspace/mesa-ceo/repo-v2/benchmark.py:21: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/mesa-ceo/repo-v2/estado/benchmark.json' mode='r' encoding='utf-8'>
+  return json.load(open(p, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_ejecutor_bloquea_recompra (test_decisiones_fabian.TestPosiciones.test_ejecutor_bloquea_recompra) ... ok
+test_tres_posiciones_y_no_recompra (test_decisiones_fabian.TestPosiciones.test_tres_posiciones_y_no_recompra) ... ok
 test_capital_nunca_sube_solo (test_prompt_definitivo.TestCapital.test_capital_nunca_sube_solo) ... ok
 test_limites_fuera_de_rango_bloquean (test_prompt_definitivo.TestCapital.test_limites_fuera_de_rango_bloquean) ... ok
 test_patrimonio_conservador_con_posiciones (test_prompt_definitivo.TestCapital.test_patrimonio_conservador_con_posiciones) ... ok
@@ -56,6 +68,6 @@ test_tesorero_solo_reduce (test_ticket.TestTicket.test_tesorero_solo_reduce) ...
 test_tope_capital_15 (test_ticket.TestTicket.test_tope_capital_15) ... ok
 
 ----------------------------------------------------------------------
-Ran 56 tests in 0.217s
+Ran 65 tests in 0.783s
 
 OK

@@ -41,6 +41,36 @@ def narrativa(c):
     return None
 
 
+CATEGORIAS = {
+    "memecoin": ("meme", "pepe", "doge", "inu", "shib", "bonk", "wif", "cat", "dog", "frog", "pump"),
+    "ia": (" ai ", "ai agent", "gpt", "agent", "neural", "grok", "openai", "deepseek", "intelligence"),
+    "defi": ("defi", "swap", "lend", "stake", "liquid", "yield", "dex", "finance", "protocol"),
+    "gaming": ("game", "gaming", "play", "arcade", "metaverse"),
+    "infraestructura": ("oracle", "infra", "rpc", "bridge", "data", "storage", "network", "compute"),
+}
+CONSOLIDADO_MIN_LIQ = 1_000_000
+CONSOLIDADO_MIN_DIAS = 30
+
+
+def categoria(c, now=None):
+    """Categoría del token SOLO si hay dato: etiquetas de DexScreener (info.tags / labels) o palabras del nombre/símbolo,
+    o 'consolidado' si el pool tiene >30 días y >$1M de liquidez. Sin dato => 'desconocida' (no se inventa)."""
+    info = c.get("info") or {}
+    etq = []
+    if isinstance(info, dict):
+        etq = [str(x).lower() for x in (info.get("tags") or []) + (info.get("labels") or []) if isinstance(x, str)]
+    texto = " " + " ".join([str(c.get("token") or ""), str(c.get("name") or "")] + etq).lower() + " "
+    for cat in ("ia", "gaming", "defi", "infraestructura", "memecoin"):
+        if any(k in texto for k in CATEGORIAS[cat]):
+            return cat
+    if (c.get("contract") or "").lower().endswith("pump"):
+        return "memecoin"
+    a = edad_min(c.get("created_at"), now)
+    if a is not None and a >= CONSOLIDADO_MIN_DIAS * 1440 and float(c.get("liquidity") or 0) >= CONSOLIDADO_MIN_LIQ:
+        return "consolidado"
+    return "desconocida"
+
+
 def sector_previo(c, now=None):
     if c.get("establecida"):
         return "establecida"
@@ -114,6 +144,7 @@ def explorar(state, P, ronda, now, nuevas_cadenas=4, deadline=None):
         if key in seen:
             return False
         c.setdefault("ts_datos", time.time())
+        c["categoria"] = categoria(c, now)
         seen[key] = c
         por_cadena[c["chain"]] = por_cadena.get(c["chain"], 0) + 1
         return True
@@ -136,6 +167,15 @@ def explorar(state, P, ronda, now, nuevas_cadenas=4, deadline=None):
         for c in lst:
             add(c)
     fuentes.append(f"GeckoTerminal:{n_gt} pools")
+    if SOLO_SOLANA:
+        # Cazador Solana, TODAS las categorías: top pools por VOLUMEN (páginas rotando cada ronda)
+        pg = 1 + ronda % 3                       # rotación 1 -> 2 -> 3 -> 1
+        vol = datos.gt_pools("solana", "pools", pages=(pg,)) if queda(10) else []
+        n_v = 0
+        for c in vol:
+            c["origen"] = f"gt_top_volumen_p{pg}"
+            n_v += add(c)
+        fuentes.append(f"GeckoTerminal top volumen (pág {pg}): {len(vol)} pools, {n_v} nuevos")
 
     # DexScreener: boosts/perfiles. Prioriza tokens no vistos y cadenas con pocos candidatos.
     listas = datos.ds_listas() if queda(8) else []
@@ -151,6 +191,16 @@ def explorar(state, P, ronda, now, nuevas_cadenas=4, deadline=None):
         if pairs and add(pairs[0]):
             n_ds += 1
     fuentes.append(f"DexScreener:{len(listas)} listados, {n_ds} nuevos")
+    if SOLO_SOLANA:
+        # DexScreener: búsqueda por categoría, rotando una categoría por ronda
+        consultas = [("memecoin", "memecoin solana"), ("defi", "defi solana"), ("ia", "ai solana"),
+                     ("gaming", "gaming solana"), ("infraestructura", "infrastructure solana"), ("consolidado", "solana usdc")]
+        cat_q, q = consultas[ronda % len(consultas)]
+        n_b = 0
+        for c in (datos.ds_buscar(q) if queda(10) else []):
+            c["origen"] = f"ds_busqueda:{cat_q}"
+            n_b += add(c)
+        fuentes.append(f"DexScreener búsqueda '{q}': {n_b} nuevos")
 
     markets = datos.cg_markets()
     cg = [] if SOLO_SOLANA else cg_candidatos(markets)   # etapa Solana: CoinGecko solo para el régimen de mercado

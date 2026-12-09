@@ -21,6 +21,15 @@ def acumular_costos(state, dg, lado):
     ac["total_entrada_usd" if lado == "COMPRA" else "total_salida_usd"] += dg["total_usd"] - dg.get("renta_recuperada_usd", 0.0)
 
 
+def registrar_operada(state, token, mint, categoria, lado, usd):
+    ops = state.setdefault("operadas", {})
+    o = ops.setdefault(mint, {"token": token, "categoria": categoria or "desconocida", "compras": 0, "ventas": 0, "comprado_usd": 0.0, "vendido_usd": 0.0})
+    if lado == "compra":
+        o["compras"] += 1; o["comprado_usd"] += usd
+    else:
+        o["ventas"] += 1; o["vendido_usd"] += usd
+
+
 def conexion(donde, error):
     RONDA["conexion"].append(f"{donde}: {error}")
     registro.evento("error", donde=donde, error=str(error), tipo_error="conexion")
@@ -109,7 +118,7 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
         "guardian": guard.get("resumen"), "investigador": inv.get("resumen"), "sentimiento": nota_sent,
         "last_check_ts": now.timestamp(), "fallos_venta": 0, "costos_pagados": fee_usd,
         # ---- ejecutor
-        "ejec": True, "modo": r["modo"], "firma_compra": r.get("firma"), "qty_raw": qty_raw, "decimales": dec,
+        "ejec": True, "categoria": c.get("categoria") or "desconocida", "modo": r["modo"], "firma_compra": r.get("firma"), "qty_raw": qty_raw, "decimales": dec,
         "renta_ata_usd": r["costos_red"]["renta_ata_sol"] * r["costos_red"]["sol_usd"],
         "puntaje": score, "desglose": desglose, "veredicto": ver, "contra": contra,
         "guardian_flags": [f["cod"] for f in guard.get("flags") or []],
@@ -124,6 +133,9 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
                     modo=r["modo"], firma=r.get("firma"), monto_cotizado_out_raw=r["cotizado_out_raw"],
                     monto_recibido_out_raw=r["recibido_out_raw"], desglose_costos=r["desglose"])
     RONDA["decisiones"].append((c["token"], f"COMPRA ${usd_in:.2f} ({r['modo']})", f"puntaje {score}"))
+    registrar_operada(state, c["token"], mint, c.get("categoria"), "compra", usd_in)
+    RONDA["alertas"].append(f"**COMPRA EJECUTADA ({r['modo']})** — {c['token']} `{mint}` · ${usd_in:.2f} USDC · "
+                            f"{qty:.6f} tokens · costos ${fee_usd:.4f} · puntaje {score} · Guardián {ver} · categoría {c.get('categoria', 'desconocida')}")
     try:
         benchmark.abrir_aleatoria(pos, RONDA["candidatos"], usd_in)
     except Exception as e:
@@ -192,6 +204,9 @@ def vender(state, pos, frac, px, now, motivo, equity):
                     slippage_bps=r.get("slippage_bps"), usdc_recibido=bruto, monto_cotizado_out_raw=r.get("cotizado_out_raw"),
                     monto_recibido_out_raw=r.get("recibido_out_raw"), desglose_costos=dg, costos_usd=fee, renta_recuperada_usd=reembolso,
                     pnl_neto_usd=pnl, cerrada=cerrada)
+    registrar_operada(state, pos["token"], pos["contract"], pos.get("categoria"), "venta", bruto)
+    RONDA["alertas"].append(f"**{'VENTA EJECUTADA' if cerrada else 'VENTA PARCIAL EJECUTADA'} ({r['modo']})** — {pos['token']} `{pos['contract']}` · "
+                            f"recibido neto ${ingreso:.4f} · P&L neto ${pnl:+.4f} · motivo: {motivo}")
     if cerrada:
         pos["qty"] = 0.0
         if pos["realized_pnl"] < 0:

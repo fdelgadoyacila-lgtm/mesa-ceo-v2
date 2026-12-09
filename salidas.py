@@ -35,6 +35,7 @@ def revisar(state, pos, now):
             motivo = f"stop duro -{LIMITES['stop_pct']:.0f}% (valor ejecutable ${valor:.3f} vs costo ${rem:.3f})"
         if pnl >= LIMITES["objetivo_pct"] / 100 and not pos.get("trail_on"):
             pos["trail_on"] = True
+            pos["parcial_pendiente"] = True     # cierre parcial 50% al llegar a +30%; el resto sigue con trailing
             registro.evento("salida_info", token=pos["token"], nota=f"objetivo +{LIMITES['objetivo_pct']:.0f}% alcanzado: trailing {LIMITES['trailing_pct']:.0f}% activo")
         if not motivo and pos.get("trail_on") and valor <= pos["valor_pico"] * (1 - LIMITES["trailing_pct"] / 100):
             motivo = f"trailing {LIMITES['trailing_pct']:.0f}% desde pico ${pos['valor_pico']:.3f} (tras +{LIMITES['objetivo_pct']:.0f}%)"

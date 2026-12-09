@@ -98,8 +98,10 @@ def factor_riesgo(state, P):
 def permitido(state, P, c, sector, narr):
     """Límites de cupos y correlación. Devuelve motivo o None."""
     ab = state["open_positions"]
+    if any(p["contract"].lower() == (c.get("contract") or "").lower() for p in ab):
+        return "ya hay una posición abierta en este activo (no se recompra)"
     if len(ab) >= P["max_pos"]:
-        return "sin cupos (5 posiciones)"
+        return f"sin cupos ({P['max_pos']} posiciones)"
     if sum(1 for p in ab if p["chain"] == c["chain"]) >= P["max_por_cadena"] and c["chain"] != "cg":
         return f"correlación: ya hay {P['max_por_cadena']} posiciones en {c['chain']}"
     if c["chain"] == "cg" and sum(1 for p in ab if p["chain"] == "cg") >= P["max_cg"]:

@@ -90,8 +90,8 @@ class TestTicket(unittest.TestCase):
         self.assertTrue(any("capital" in m for m in r["motivos"]))
 
     def test_max_posiciones(self):
-        s = estado(open_positions=[{"ejec": True, "cost_total": 1.0}, {"ejec": True, "cost_total": 1.0}])
-        self.assertTrue(any("máximo 2 posiciones" in m for m in mesa.ejecutar(s, ticket(), 15)["motivos"]))
+        s = estado(open_positions=[{"ejec": True, "cost_total": 1.0}] * LIMITES["max_posiciones"])
+        self.assertTrue(any(f"máximo {LIMITES['max_posiciones']} posiciones" in m for m in mesa.ejecutar(s, ticket(), 15)["motivos"]))
 
     def test_orden_previa_sin_confirmar(self):
         s = estado(orden_pendiente={"firma": "abc"})

@@ -93,6 +93,22 @@ def generar(state, D, info):
                      f"{'activo' if p.get('trail_on') else 'no'} | ${p.get('liq_actual') or p.get('liq_entrada') or 0:,.0f} | {'ATASCADA' if p.get('atascada') else 'ok'} |")
     else:
         L.append("Ninguna.")
+    invertido = sum(p.get("cost_total", 0) * p["qty"] / p["qty_initial"] for p in ab)
+    L += ["", "## Criptomonedas operadas y capital invertido",
+          f"- **Capital invertido ahora: ${invertido:.3f}** en {len(ab)} posición(es) · disponible en USDC: ${state['cash']:.3f}"]
+    ops = state.get("operadas") or {}
+    if ops:
+        L.append("| Token | Categoría | Compras | Ventas | Comprado $ | Vendido $ |")
+        L.append("|---|---|---|---|---|---|")
+        for mint, o in sorted(ops.items(), key=lambda kv: -kv[1]["comprado_usd"]):
+            L.append(f"| {o['token']} (`{mint[:6]}…`) | {o.get('categoria', 'desconocida')} | {o['compras']} | {o['ventas']} | {o['comprado_usd']:.3f} | {o['vendido_usd']:.3f} |")
+    else:
+        L.append("Ninguna todavía.")
+    cats = {}
+    for c in RONDA["candidatos"]:
+        k = c.get("categoria") or "desconocida"
+        cats[k] = cats.get(k, 0) + 1
+    L += ["", "Categorías de los candidatos explorados (si no hay dato: desconocida): " + (", ".join(f"{k} {v}" for k, v in sorted(cats.items(), key=lambda kv: -kv[1])) or "ninguno")]
     L += ["", "## Candidatos de la ronda", ", ".join(info.get("candidatos") or []) or "ninguno", "", "## Veredictos del Guardián"]
     L += [f"- {t}: **{v}** — {r}" for t, v, r in RONDA["guardian"]] or ["Sin revisiones esta ronda."]
     L += ["", "## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)"]

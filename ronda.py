@@ -24,7 +24,7 @@ import cazador, clasificar, costos, datos, grafico, guardian, investigador, metr
 import estrategias, tesorero as tz, ventaja, indicadores, wallets, temprana  # noqa: E402
 import gobierno, operativa, salidas, dashboard, benchmark  # noqa: E402
 from ejecutor import mesa  # noqa: E402
-from config import CHAINS, CHAIN_ORDER, DIRS, LIMA, PERFILES  # noqa: E402
+from config import CHAINS, CHAIN_ORDER, DIRS, LIMA, PERFILES, LIMITES  # noqa: E402
 
 JOURNAL_COLS = ["hora_lima", "ronda", "token", "contrato", "cadena", "sector", "estrategia", "clase", "lado", "precio",
                 "tamano_usd", "objetivo", "stop", "riesgo_usd", "costos_usd", "pnl_neto", "motivo", "posicion_id", "p_exito", "ev_neto_usd", "ev_R", "rr_neto", "metodo_p"]
@@ -187,6 +187,16 @@ def revisar_abiertas(state, P, now, rnd, con_velas, cerrar_todo=None):
                 pos["last_price"] = price
         else:
             evs, cerrada = tz.gestionar(state, P, pos, velas, price, now)
+            if (pos.get("ejec") and not cerrada and pos.get("parcial_pendiente") and not pos.get("parcial_hecha")
+                    and not any(e["lado"] == "FALLO_VENTA" for e in evs)):
+                e, cer2 = tz.vender(state, pos, LIMITES["cierre_parcial_frac"], price, now,
+                                    f"cierre parcial {LIMITES['cierre_parcial_frac']:.0%} al llegar a +{LIMITES['objetivo_pct']:.0f}% (resto con trailing)")
+                evs.append(e)
+                if e["lado"] != "FALLO_VENTA":
+                    pos["parcial_pendiente"] = False
+                    pos["parcial_hecha"] = True
+                    pos["parcial"] = True
+                cerrada = cerrada or cer2
         pos["last_check_ts"] = now.timestamp()
         for e in evs:
             filas.append(fila_evento(now, rnd, e))
