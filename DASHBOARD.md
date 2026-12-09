@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 14:44 (hora de Lima) · ronda 9 · última ronda procesada 9
+Última ejecución: 2026-12-09 14:48 (hora de Lima) · ronda 10 · última ronda procesada 10
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.972** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.976** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.834
+- Reserva SOL: 0.03 SOL ≈ $1.838
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.171 (SOL $62.07 → $61.36)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.222 (SOL $62.07 → $61.16)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,25 +46,29 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 32, desconocida 17, ia 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 49, desconocida 20, ia 2, gaming 1
 
 ## Candidatos de la ronda
-TOWN(solana), UBF(solana)
+FUNNY(solana), UBF(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- NAUGHTY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 431
-- volumen: 39
-- mcap: 33
-- scalping:volumen: 7
+- liquidez: 489
+- volumen: 43
+- mcap: 35
+- scalping:volumen: 9
 - sin_velas: 6
-- scalping:sin_velas_1m: 4
+- scalping:sin_velas_1m: 5
 - clase_C:debil: 3
+- actividad: 3
 - veto:concentracion: 2
 - ventaja: 2
 - no_trade: 2
@@ -72,4 +76,3 @@ Ninguna.
 - scalping:momentum: 2
 - sin_datos: 1
 - costo: 1
-- actividad: 1
