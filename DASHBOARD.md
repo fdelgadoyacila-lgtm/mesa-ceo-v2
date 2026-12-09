@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 14:37 (hora de Lima) · ronda 7 · última ronda procesada 7
+Última ejecución: 2026-12-09 14:40 (hora de Lima) · ronda 8 · última ronda procesada 8
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.974** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.966** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.836
+- Reserva SOL: 0.03 SOL ≈ $1.828
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.000 · operaciones 0/20 · fallidas 0
 - Total realizado: **$+0.000** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 0.3% · actual 0.2%
+- Drawdown máx: 0.3% · actual 0.3%
 - Operaciones cerradas: 0 · ganadoras 0 · perdedoras 0 · órdenes fallidas/expiradas 0
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.313 (SOL $62.07 → $60.78)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.170 (SOL $62.07 → $61.37)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,30 +46,34 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 36, desconocida 14, ia 2, defi 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 73, desconocida 24, consolidado 6, ia 2, defi 2
 
 ## Candidatos de la ronda
-ZAP(solana), UBF(solana)
+TWO(solana), swordcat(solana)
 
 ## Veredictos del Guardián
-- ZAP: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- TWO: **CLEARED** — sin riesgos críticos
+- swordcat: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Buttcoin: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- BITCOINER: **CLEARED** — sin riesgos críticos
+- ACT: **REJECTED** — wallet no-LP con 41.1% del supply (> 20%); top 10 (sin LP) con 75.6% del supply (> 60%: riesgo alto)
+- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-Ninguna.
+- TWO: **NO TRADE** — datos en conflicto: Jupiter $0.000739866 vs DEX $0.000684415 (8%)
 
 ## Rechazos de hoy por motivo
-- liquidez: 339
-- volumen: 29
-- mcap: 23
+- liquidez: 399
+- volumen: 33
+- mcap: 29
+- scalping:volumen: 7
 - sin_velas: 6
-- scalping:volumen: 5
+- scalping:sin_velas_1m: 4
 - clase_C:debil: 3
-- scalping:sin_velas_1m: 3
+- veto:concentracion: 2
 - ventaja: 2
+- no_trade: 2
 - veto:clusters: 2
-- veto:concentracion: 1
+- scalping:momentum: 2
 - sin_datos: 1
 - costo: 1
-- no_trade: 1
-- scalping:momentum: 1
