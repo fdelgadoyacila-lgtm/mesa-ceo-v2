@@ -180,3 +180,55 @@ hora_lima,ronda,token,contrato,cadena,etapa,categoria,motivo
 2026-12-09 14:16:29,3,mihao,4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump,solana,scalping,scalping:volumen,volumen 1m no creciente (x0.32); momentum 3 min -0.84% no favorable; compras m5 2 vs ventas 1: actividad compradora no verificable; estructura 1m no favorable
 2026-12-09 14:16:29,3,SI,DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP,solana,scalping,scalping:sin_velas_1m,menos de 8 velas de 1 min
 2026-12-09 14:16:29,3,RUMORS,CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump,solana,gobierno,no_trade,NO TRADE: datos en conflicto: Jupiter $0.000121967 vs DEX $0.00014137 (14%)
+2026-12-09 14:24:17,4,ch,5LVhN8hyD4igJGFrE4otcUtNkN2k2M2J55DWxxBbpump,solana,cazador,liquidez,"liquidez $1,475 < $20,000"
+2026-12-09 14:24:17,4,MERGE,3Gg1RSHfuHwZERzJZU9UNEk8bdVXp5fuEJ7rHFh6pump,solana,cazador,liquidez,"liquidez $1,442 < $20,000"
+2026-12-09 14:24:17,4,Stable,4ECsdpXLxcee8u58VP3LtFpsaZDshnUxZ1Lkar54djWK,solana,cazador,liquidez,"liquidez $3,451 < $20,000"
+2026-12-09 14:24:17,4,WISHES,CVCHzrGiG85cMD7nRWAMyj3qkCiAY6rK4HbfGjPNpump,solana,cazador,liquidez,"liquidez $1,012 < $20,000"
+2026-12-09 14:24:17,4,SHARK,85DtcVwsLqie1Nbcwoog9oC523Ln5jrLnGn8K6cSHARK,solana,cazador,liquidez,"liquidez $2,937 < $20,000"
+2026-12-09 14:24:17,4,pistache,4BFzX7pABPHfdK5H2hxtXYtqFxyNwXYGkPbAC166pump,solana,cazador,liquidez,"liquidez $1,356 < $20,000"
+2026-12-09 14:24:17,4,Grumpy,2JEgwnG9svvyW2wwfNZATA5z9DaT2NXgGYaGCS9qpump,solana,cazador,liquidez,"liquidez $1,428 < $20,000"
+2026-12-09 14:24:17,4,TARD,AMEkuTvv5UevHMc5fPCPgCp8NRmfnPGiHWyJRArqpump,solana,cazador,liquidez,"liquidez $672 < $20,000"
+2026-12-09 14:24:17,4,DOOYET,6zj41G86WrQhmbyJhz1x27kgcZ2KMMMFZBYcQhPKpump,solana,cazador,liquidez,"liquidez $845 < $20,000"
+2026-12-09 14:24:17,4,SATSANTA,c93aQMC3Dywrx2cv4emiR1u8YJC1oaTyVXeuv7opump,solana,cazador,liquidez,"liquidez $1,433 < $20,000"
+2026-12-09 14:24:17,4,Larry,FM5cSfDtAaRDEk6NtXmekdunWVQRD1w3k4MxKP5spKCY,solana,cazador,mcap,"mcap $13,372 fuera de rango"
+2026-12-09 14:24:17,4,DXY6900,AFGB1KMRWeAHsc4pJM3kHc7gBY8YXqwmQmeZMUMmpump,solana,cazador,liquidez,"liquidez $4,521 < $20,000"
+2026-12-09 14:24:17,4,BUCK,GGCGnurXs6RjGb6e31os81yhc2KwUqKKbyH4ajpxpump,solana,cazador,liquidez,"liquidez $3,836 < $20,000"
+2026-12-09 14:24:17,4,fiat,DBWG5rATBuoJEJu91qew4Tvtjwe2R3b9GhkU1oBmj39X,solana,cazador,liquidez,"liquidez $5,294 < $20,000"
+2026-12-09 14:24:17,4,JIM,DK3LqvvnMFJdtB7CssKTFYR6SSq3d8WmbXEygRBA9bLT,solana,cazador,liquidez,"liquidez $17,457 < $20,000"
+2026-12-09 14:24:17,4,GrenCAT,8bsBnSh6uAg7XeHtxg2GWbHYZNojdtZdgL8hct6opump,solana,cazador,liquidez,"liquidez $324 < $20,000"
+2026-12-09 14:24:17,4,DXY6900,4rn8hz4TTd6SpAnSKX3F8SdxWbwkw4fX5KP23foppump,solana,cazador,liquidez,"liquidez $5,709 < $20,000"
+2026-12-09 14:24:17,4,WOTS,5pNLjN8yQsZzhm3mGic1sfnejH3RBzmX3DV6F2VuuJqT,solana,cazador,liquidez,"liquidez $2,727 < $20,000"
+2026-12-09 14:24:17,4,gwekko,EocTZuoCnFivqBBDTxdsExwDqtkoiQRtvuoWgvGHpump,solana,cazador,liquidez,"liquidez $1,358 < $20,000"
+2026-12-09 14:24:17,4,CASH,CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH,solana,cazador,liquidez,"liquidez $0 < $20,000"
+2026-12-09 14:24:17,4,QTC,Ez29Nigg172XU8VpZaZ6bH3t3hkTcpBFQqe8wUFrpump,solana,cazador,liquidez,"liquidez $1,245 < $20,000"
+2026-12-09 14:24:17,4,SPCX,AyRvJPCTVrhbUjcKABN7ZTXwyrKnexJBtKvMSDoGpump,solana,cazador,liquidez,"liquidez $1,257 < $20,000"
+2026-12-09 14:24:17,4,Clownflare,8Tb6GxQByqYfq9R4rh2F5hYPVkNtrsDERMmWXBtFpump,solana,cazador,liquidez,"liquidez $19,758 < $20,000"
+2026-12-09 14:24:17,4,SATINU,wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump,solana,cazador,liquidez,"liquidez $2,292 < $20,000"
+2026-12-09 14:24:17,4,GTAVI,FddDvX9guDButVvXiPDf7JmzGfgPVrMKw5a3tZ3Qpump,solana,cazador,liquidez,"liquidez $1,262 < $20,000"
+2026-12-09 14:24:17,4,AGENT,HhRSohRKqacUmsNRhJ1USAnbgSMMfgHaCXQQRLj2uxTQ,solana,cazador,liquidez,"liquidez $1,208 < $20,000"
+2026-12-09 14:24:17,4,QRL,7M4j4mexwEoXVsVxbLa36rixybJh7uBf2fVesv6Fw1m3,solana,cazador,liquidez,"liquidez $0 < $20,000"
+2026-12-09 14:24:17,4,AU79,8ZHp6Q9K4bf6yTdkQmdMVTEipUag8cdkMDeaAht3ar6s,solana,cazador,liquidez,"liquidez $0 < $20,000"
+2026-12-09 14:24:17,4,DOF,3mJBCKFgUHa8UHGt1bY388tk2yPkv53cvb5DjQp8pump,solana,cazador,mcap,"mcap $114,236,235 fuera de rango"
+2026-12-09 14:24:17,4,AU79,dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump,solana,cazador,liquidez,"liquidez $1,100 < $20,000"
+2026-12-09 14:24:17,4,NAUGHTY,24wZwCMRFeqrgt7CyBsALmFgx3LxXWKEKZwPkQjYpump,solana,cazador,volumen,"vol24h $13,585 bajo"
+2026-12-09 14:24:17,4,UBF,7ydEGFVw6HPRU6MteaHAroexy88dX3AUWDwdue8spump,solana,cazador,mcap,"mcap $253,881,174 fuera de rango"
+2026-12-09 14:24:17,4,Retail,28zAkNxA9LSK5Jxi4zrNs4QDNoFb5RvrNQEeB7Ujpump,solana,cazador,liquidez,"liquidez $7,467 < $20,000"
+2026-12-09 14:24:17,4,ForeFork,9FqpY62e1HqSqDvXXnx4DhTqErS27ngrvXsJVzhtpump,solana,cazador,liquidez,"liquidez $1,971 < $20,000"
+2026-12-09 14:24:17,4,1000XMAS,MeszkDPUmF5mvnHnK66hTZ2j8A5DaUXbuBq31Awpump,solana,cazador,liquidez,"liquidez $6,676 < $20,000"
+2026-12-09 14:24:17,4,Wheel,5MzF4oHZyG6uzyLDeXtoNb8JoTZLfVUvoFpDYPFvpump,solana,cazador,liquidez,"liquidez $16,544 < $20,000"
+2026-12-09 14:24:17,4,PQC,Do9a3cTwTgUXEGmGeAQyWANeM5FkiNwabMf6xb3mYmef,solana,cazador,liquidez,"liquidez $1,883 < $20,000"
+2026-12-09 14:24:17,4,GITCHECKR,FzSxyXnvYBSNTeAwM4AXAH7Co49HhwZy9kzXFKcxpump,solana,cazador,liquidez,"liquidez $6,346 < $20,000"
+2026-12-09 14:24:17,4,vaporwave,6E3JFy7g8QSw6qSnUXMPX6WQj2EGKaM9zYNETiuWWAVE,solana,cazador,liquidez,"liquidez $4,437 < $20,000"
+2026-12-09 14:24:17,4,Jim,5soaDW18ggpzxGgWPAHJ1otyGzZnF96m8zodaoT1pump,solana,cazador,liquidez,"liquidez $0 < $20,000"
+2026-12-09 14:24:17,4,SOLAI,SoLY6UDwTEofVqVfqsnW9RskGz8GfHyRJE8P5NntFAi,solana,cazador,liquidez,"liquidez $0 < $20,000"
+2026-12-09 14:24:17,4,JACK,9iKLhkPgrzdvFMZYKsuQdYjj52oTGPeNz2WTpMh5gcMP,solana,cazador,volumen,vol24h $127 bajo
+2026-12-09 14:24:17,4,PLAY,PLAYs3GSSadH2q2JLS7djp7yzeT75NK78XgrE5YLrfq,solana,cazador,volumen,vol24h $182 bajo
+2026-12-09 14:24:17,4,NPCS,5ToDNkiBAK6k697RRyngTburU7yZNFZFx7jzsD1Uc7pK,solana,cazador,volumen,vol24h $391 bajo
+2026-12-09 14:24:17,4,Solana,6Dyz9eEBoQaXMcU3SNhAva1rZ1EsfjADsaYJFMGnK52G,solana,cazador,mcap,"mcap $1,558,858,295 fuera de rango"
+2026-12-09 14:24:17,4,ꓓΟGE,3na62iQViLkj52y8GRqb4agaPP2JyoGtEgDLzKry3A7y,solana,cazador,volumen,"vol24h $9,534 bajo"
+2026-12-09 14:24:17,4,ΤR︀X ,ALPD9TNdyN8wgkNbkcR2LKCUdgZ4tBeXgwH4tBkTzH6h,solana,cazador,volumen,"vol24h $10,125 bajo"
+2026-12-09 14:24:17,4,chomik,EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM,solana,guardian,veto:clusters,3 wallets del top10 con 1.683%-1.693% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+2026-12-09 14:24:17,4,LIANG,h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump,solana,guardian,veto:clusters,3 wallets del top10 con 1.783%-1.789% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+2026-12-09 14:24:17,4,LC,43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump,solana,scalping,scalping:volumen,volumen 1m no creciente (x1.01); momentum 3 min -0.12% no favorable; estructura 1m no favorable; movimiento restante esperado 0.61% (hasta resistencia previa (máx 10 velas)) no supera costos 1.00% + margen 0.30%
+2026-12-09 14:24:17,4,FUNNY,GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump,solana,scalping,scalping:momentum,momentum 3 min -0.37% no favorable; estructura 1m no favorable; movimiento restante esperado 1.97% (hasta resistencia previa (máx 10 velas)) no supera costos 2.52% + margen 0.30%
+2026-12-09 14:24:17,4,CBUCKS,DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump,solana,scalping,scalping:volumen,volumen 1m no creciente (x0.56); momentum 3 min -0.88% no favorable; compras m5 2 vs ventas 3: actividad compradora no verificable; estructura 1m no favorable
