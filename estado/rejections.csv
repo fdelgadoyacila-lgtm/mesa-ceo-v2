@@ -2443,3 +2443,31 @@ hora_lima,ronda,token,contrato,cadena,etapa,categoria,motivo
 2026-12-09 17:33:10,43,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,solana,scalping,scalping:sin_velas_1m,menos de 5 velas de 1 min
 2026-12-09 17:33:10,43,STRN,BbDNAy6X1B9XpSaSt6NG5HiUvbaKjkWEZLPRn5ZdcgXG,solana,scalping,scalping:sin_velas_1m,menos de 5 velas de 1 min
 2026-12-09 17:33:10,43,CATE,Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump,solana,scalping,scalping:sin_velas_1m,menos de 5 velas de 1 min
+2026-12-09 17:37:14,44,Spiderman,HooAEmLSfZGsQnv4wdWELGZp7LTdc2gCrtRh2kkppump,solana,cazador,liquidez,"liquidez $1,584 < $10,000"
+2026-12-09 17:37:14,44,GTA$$$$$,3kxLAUXj9boNtqxsPHChfcU9jzWdjMoUwMPYQfzopump,solana,cazador,liquidez,"liquidez $3,181 < $10,000"
+2026-12-09 17:37:14,44,PILL,E4Pt7si5Esk3yTF7HEwygi4JAQb8K2vVPEbGrgYapump,solana,cazador,liquidez,"liquidez $3,835 < $10,000"
+2026-12-09 17:37:14,44,PANDA,5XWp2voyppGr45mNAxqi1Fkrnh3fwMVS46Uz2E64LgLY,solana,cazador,liquidez,"liquidez $1,187 < $10,000"
+2026-12-09 17:37:14,44,WINNER,HQQcVxTPXLgbMxFNpMKaPqY2JkWHGUEAN8rSRDrjpump,solana,cazador,liquidez,"liquidez $1,104 < $10,000"
+2026-12-09 17:37:14,44,Maplewin,8B7Kce52B6r1PfxfoJbZy1ZzdozucnWs7AfgSevzmoon,solana,cazador,volumen,vol24h $225 bajo
+2026-12-09 17:37:14,44,minis,D5HXwyw7cdwzVekWS5EjqkWdUaAVporhzhj8PDcmpump,solana,cazador,liquidez,"liquidez $2,988 < $10,000"
+2026-12-09 17:37:14,44,PILL,28egeKYsmqh2y9gSvdMKF1GWzRgwpeLH8q5RCQPVpump,solana,cazador,liquidez,"liquidez $2,477 < $10,000"
+2026-12-09 17:37:14,44,PRISON,4yoWBxD4WKKC29PEN8Majo385qJPfVqACbZBW6Zspump,solana,cazador,liquidez,"liquidez $3,506 < $10,000"
+2026-12-09 17:37:14,44,GETPAID,CdzBVFN6iUsfmzYqXFZyqTN5zAxSRCdVo6n7WcYhpump,solana,cazador,liquidez,"liquidez $1,285 < $10,000"
+2026-12-09 17:37:14,44,[invalid],HZ5fRC7pYCSMPeC7qR2wYbY3AcEELwUP3YBmCtL9pump,solana,cazador,liquidez,"liquidez $1,447 < $10,000"
+2026-12-09 17:37:14,44,suna,9ofv5Nf83P9gAQJwZDUKThCxV9JfToJaHGXqhr79pump,solana,cazador,liquidez,"liquidez $97 < $10,000"
+2026-12-09 17:37:14,44,GNB,5kk1Ppac3m1fWrygQP1Y9B8vpsWjm52u95KqYjrtpump,solana,cazador,liquidez,"liquidez $216 < $10,000"
+2026-12-09 17:37:14,44,Miles,6Ub48QHAFZd5asmdFmdfGngWFDSCPAVxF2jyDoh8pump,solana,cazador,liquidez,"liquidez $1,630 < $10,000"
+2026-12-09 17:37:14,44,HNR,Hod8ZrdkanSfgnXnWCTYSt7JmFciYmphJWXjFc6ppump,solana,cazador,liquidez,"liquidez $3,192 < $10,000"
+2026-12-09 17:37:14,44,CAT,7Zc9pFAd8GhBUAy7AFLG6hijWRqASTdzrgU4pvuxbn1Q,solana,cazador,volumen,"vol24h $11,111 bajo"
+2026-12-09 17:37:14,44,READ,BEEdrFHtP7MuS28xgNFscDdVTpP1vLXCwzLyrVacTgeA,solana,cazador,liquidez,"liquidez $1,387 < $10,000"
+2026-12-09 17:37:14,44,GETPAID,FSwjGTGPZwSWCmGiM4JLEimZnmSWgiZdV1JRtrENpump,solana,cazador,liquidez,"liquidez $1,088 < $10,000"
+2026-12-09 17:37:14,44,DOGE PAID,45zsWVQRkd3yodgfmFu7pvk7QndMWb7Maz3A25aCpump,solana,cazador,liquidez,"liquidez $1,941 < $10,000"
+2026-12-09 17:37:14,44,Retail,28zAkNxA9LSK5Jxi4zrNs4QDNoFb5RvrNQEeB7Ujpump,solana,cazador,liquidez,"liquidez $5,316 < $10,000"
+2026-12-09 17:37:14,44,ForeFork,9FqpY62e1HqSqDvXXnx4DhTqErS27ngrvXsJVzhtpump,solana,cazador,liquidez,"liquidez $1,919 < $10,000"
+2026-12-09 17:37:14,44,Wheel,5MzF4oHZyG6uzyLDeXtoNb8JoTZLfVUvoFpDYPFvpump,solana,cazador,volumen,"vol24h $15,843 bajo"
+2026-12-09 17:37:14,44,RUNSANTA,8v6QPLVosppiwts7DEhfqz4EdTXyGnSBny1yS5HCpump,solana,cazador,liquidez,"liquidez $0 < $10,000"
+2026-12-09 17:37:14,44,PQC,Do9a3cTwTgUXEGmGeAQyWANeM5FkiNwabMf6xb3mYmef,solana,cazador,liquidez,"liquidez $1,755 < $10,000"
+2026-12-09 17:37:14,44,GITCHECKR,FzSxyXnvYBSNTeAwM4AXAH7Co49HhwZy9kzXFKcxpump,solana,cazador,liquidez,"liquidez $3,619 < $10,000"
+2026-12-09 17:37:14,44,CATMAS,GLD4EL1xa9aFScbAiCys2Ej2T3bJhSYANfGyDxYipump,solana,cazador,liquidez,"liquidez $0 < $10,000"
+2026-12-09 17:37:14,44,$1,JGDJd1E1oLq3znvoGkLTgXLFM4HAbiNz8TJcz1t3yhR,solana,scalping,scalping:sin_velas_1m,menos de 5 velas de 1 min
+2026-12-09 17:37:14,44,Jesus,4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump,solana,scalping,scalping:sin_velas_1m,movimiento restante esperado 1.97% (hasta resistencia previa (máx 10 velas)) no supera costos 2.74% + margen 0.10%
