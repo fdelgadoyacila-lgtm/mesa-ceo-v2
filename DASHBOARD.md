@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 16:49 (hora de Lima) · ronda 31 · última ronda procesada 31
+Última ejecución: 2026-12-09 16:53 (hora de Lima) · ronda 32 · última ronda procesada 32
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.002** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.998** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.865
+- Reserva SOL: 0.03 SOL ≈ $1.860
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $+0.005 (SOL $62.07 → $62.09)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.014 (SOL $62.07 → $62.02)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,26 +46,26 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 60, desconocida 25, consolidado 2, ia 2, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 88, desconocida 29, consolidado 6, ia 2, defi 1
 
 ## Candidatos de la ronda
-Fartcoin(solana), mihao(solana)
+STRN(solana), STONK(solana)
 
 ## Veredictos del Guardián
-- Fartcoin: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, rugcheck_score_mod)
-- mihao: **CLEARED** — sin riesgos críticos
+- STRN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo)
 - STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- SI: **CLEARED** — sin riesgos críticos
-- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
+- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1357
-- mcap: 124
-- volumen: 67
-- scalping:sin_velas_1m: 55
+- liquidez: 1431
+- mcap: 131
+- volumen: 69
+- scalping:sin_velas_1m: 60
 - scalping:volumen: 38
 - actividad: 14
 - scalping:momentum: 9
