@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 16:37 (hora de Lima) · ronda 28 · última ronda procesada 28
+Última ejecución: 2026-12-09 16:41 (hora de Lima) · ronda 29 · última ronda procesada 29
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.997** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.002** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.860
+- Reserva SOL: 0.03 SOL ≈ $1.864
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $+0.033 (SOL $62.07 → $62.21)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.084 (SOL $62.07 → $61.73)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,28 +46,28 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 56, desconocida 21, consolidado 6, ia 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 67, desconocida 38, consolidado 6, gaming 1
 
 ## Candidatos de la ronda
-Pois(solana), STONK(solana)
+STRN(solana), AU79(solana)
 
 ## Veredictos del Guardián
-- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- STRN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo)
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
 - STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- mihao: **CLEARED** — sin riesgos críticos
 - Fartcoin: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, rugcheck_score_mod)
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1203
-- mcap: 113
-- volumen: 63
-- scalping:sin_velas_1m: 50
-- scalping:volumen: 31
-- actividad: 12
+- liquidez: 1262
+- mcap: 120
+- volumen: 64
+- scalping:sin_velas_1m: 54
+- scalping:volumen: 32
+- actividad: 13
 - scalping:momentum: 7
 - sin_velas: 6
 - veto:clusters: 6
