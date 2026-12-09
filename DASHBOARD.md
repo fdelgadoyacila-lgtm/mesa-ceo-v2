@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 18:06 (hora de Lima) · ronda 50 · última ronda procesada 50
+Última ejecución: 2026-12-09 18:10 (hora de Lima) · ronda 51 · última ronda procesada 51
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $16.255** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $16.252** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $14.389
-- Reserva SOL: 0.03 SOL ≈ $1.866
+- Reserva SOL: 0.03 SOL ≈ $1.863
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -0.47023 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (5 cerradas): $-4.435 · mantener SOL (sobre $15): $-0.007 (SOL $62.07 → $62.05)
+- Compra al azar (5 cerradas): $-4.435 · mantener SOL (sobre $15): $+0.004 (SOL $62.07 → $62.09)
 
 ## Posiciones abiertas
 Ninguna.
@@ -58,27 +58,21 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | TWO (`7jHGjf…`) | memecoin | 1 | 1 | 3.910 | 4.476 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 58, desconocida 19, ia 5, consolidado 2, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 32, desconocida 16, ia 1
 
 ## Candidatos de la ronda
-VCITY(solana), Cupsey(solana)
+Buttcoin(solana)
 
 ## Veredictos del Guardián
-- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Cupsey: **REJECTED** — 4 wallets del top10 con 2.249%-2.260% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- Patchup: **REJECTED** — 6 wallets del top10 con 0.957%-0.969% del supply (porcentaje casi idéntico: patrón de wallets controladas)
 - Buttcoin: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- CATE: **CLEARED** — sin riesgos críticos
-- LDR: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 2241
-- mcap: 201
-- volumen: 141
+- liquidez: 2270
+- mcap: 207
+- volumen: 147
 - scalping:sin_velas_1m: 86
 - scalping:volumen: 38
 - actividad: 21
