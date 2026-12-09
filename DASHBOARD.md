@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 18:10 (hora de Lima) · ronda 51 · última ronda procesada 51
+Última ejecución: 2026-12-09 18:14 (hora de Lima) · ronda 52 · última ronda procesada 52
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $16.252** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $16.249** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $14.389
-- Reserva SOL: 0.03 SOL ≈ $1.863
+- Reserva SOL: 0.03 SOL ≈ $1.860
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+1.251 · operaciones 10/20 · fallidas 1
 - Total realizado: **$+1.251** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 3.1% · actual 0.0%
+- Drawdown máx: 3.1% · actual 0.1%
 - Operaciones cerradas: 5 · ganadoras 3 · perdedoras 2 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | -0.47023 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (5 cerradas): $-4.435 · mantener SOL (sobre $15): $+0.004 (SOL $62.07 → $62.09)
+- Compra al azar (5 cerradas): $-4.435 · mantener SOL (sobre $15): $-0.016 (SOL $62.07 → $62.01)
 
 ## Posiciones abiertas
 Ninguna.
@@ -58,21 +58,21 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | TWO (`7jHGjf…`) | memecoin | 1 | 1 | 3.910 | 4.476 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 32, desconocida 16, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 41, desconocida 9, ia 2
 
 ## Candidatos de la ronda
-Buttcoin(solana)
+Wheel(solana), Clownflare(solana)
 
 ## Veredictos del Guardián
-- Buttcoin: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 2270
-- mcap: 207
-- volumen: 147
+- liquidez: 2308
+- mcap: 209
+- volumen: 151
 - scalping:sin_velas_1m: 86
 - scalping:volumen: 38
 - actividad: 21

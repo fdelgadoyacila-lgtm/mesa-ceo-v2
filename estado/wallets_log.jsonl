@@ -1631,3 +1631,4 @@
 {"hora": "2026-12-09T23:07:02.047263+00:00", "estado": "sombra_resuelta", "wallet": "7X46r9uGH1MDCKybVcf2t7M3PY1GBQPWRJrfkF1dEpST", "token": "JOB", "verificable": false, "res": "timeout", "r_reglas": -0.3}
 {"hora": "2026-12-09T23:07:02.047263+00:00", "estado": "sombra_resuelta", "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51", "token": "mihao", "verificable": true, "res": "timeout", "r_reglas": -0.23}
 {"hora": "2026-12-09T23:07:02.047263+00:00", "estado": "sombra_resuelta", "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT", "token": "TWO", "verificable": true, "res": "win", "r_reglas": 1.33}
+{"hora": "2026-12-09T23:11:37.686976+00:00", "estado": "sombra_resuelta", "wallet": "dmuXAmcXJcdNuK264vsJQNBpVBPAx4JLujBzBMahJ6C", "token": "CATE", "verificable": false, "res": "timeout", "r_reglas": -0.18}
