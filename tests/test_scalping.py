@@ -67,8 +67,8 @@ class TestReglasScalping(unittest.TestCase):
     def test_reglas_antiguas_eliminadas_y_limites_spec(self):
         for k in ("objetivo_pct", "trailing_pct", "cierre_parcial_frac", "stop_pct", "stop_tiempo_h"):
             self.assertNotIn(k, LIMITES)
-        self.assertEqual(LIMITES["puntaje_min"], 70)
-        self.assertEqual(LIMITES["liquidez_min_usd"], 20_000)
+        self.assertEqual(LIMITES["puntaje_min"], 55)
+        self.assertEqual(LIMITES["liquidez_min_usd"], 8_000)
         self.assertEqual(SCALPING["max_hold_min"], 5)
         self.assertEqual((LIMITES["max_posiciones"], LIMITES["max_operaciones_dia"], LIMITES["perdida_diaria_max_usd"]), (3, 20, 2.0))
 

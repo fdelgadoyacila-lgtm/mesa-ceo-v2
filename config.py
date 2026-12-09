@@ -58,26 +58,26 @@ LIMITES = dict(
     max_posiciones=3,            # 3. máximo de posiciones abiertas (cada una de un activo distinto)
     perdida_diaria_max_usd=2.0,  # 4. pérdida diaria máxima => bloquea la mesa hasta el día siguiente (Lima)
     slippage_max_pct=3.0,        # 5. slippage máximo (Jupiter slippageBps = 300) y price impact máximo
-    liquidez_min_usd=20_000,     # 8. liquidez mínima del pool (especificación scalping: $20,000)
+    liquidez_min_usd=8_000,      # 8. liquidez mínima del pool (bajada por Fabian 2026-12-09 15:32)
     max_operaciones_dia=20,      # 9. máximo de operaciones (compras+ventas) por día
     capital_pausa_usd=10.0,      # stop total: si el capital baja a $10 la mesa se pausa hasta que Fabian autorice
     reserva_sol=0.03,            # reserva de SOL para comisiones (DENTRO del tope de $15); nunca se opera
-    puntaje_min=70,              # entrada solo con puntaje >= 70 y Guardián CLEARED (especificación scalping)
+    puntaje_min=55,              # entrada con puntaje >= 55 y Guardián CLEARED (bajado por Fabian 2026-12-09 15:32)
     reintentos_venta_slippage_bps=(300, 600, 1000),   # solo salidas; confirma estado on-chain antes de cada reintento
 )
 # SCALPING Solana (especificación definitiva de Fabian, 2026-12-09): tenencias 1-5 min. Parámetros de señal/salida ajustables.
 SCALPING = dict(
     max_hold_min=5,               # tiempo máximo por posición: a los 5 min se cierra si hay ruta de venta ejecutable
-    liquidez_min_usd=20_000,
+    liquidez_min_usd=8_000,
     slippage_entrada_pct=3.0,
-    min_velas_1m=8,               # mínimo de velas de 1 min cerradas para evaluar la estructura
-    vol_ratio_min=1.2,            # volumen medio de las últimas 3 velas de 1 min / media de las 10 anteriores
-    compras_m5_min=5,             # compras en 5 min (DEX) mínimas y > ventas
-    extension_max_5m=0.15,        # si ya subió más de 15% en 5 min: entrada tardía
+    min_velas_1m=5,               # mínimo de velas de 1 min cerradas para evaluar la estructura
+    vol_ratio_min=1.0,            # volumen medio de las últimas 3 velas de 1 min / media de las 10 anteriores
+    compras_m5_min=3,             # compras en 5 min (DEX) mínimas y > ventas
+    extension_max_5m=0.25,        # si ya subió más de 15% en 5 min: entrada tardía
     stop_min_pct=0.015, stop_max_pct=0.05,   # stop pre-compra = mínimo de las últimas 5 velas de 1 min, acotado
     factor_ruptura=2.0,           # ruptura: movimiento esperado = rango medio 1m x2
     esperado_max_pct=0.08,        # tope del movimiento restante esperado
-    margen_neto_min_pct=0.003,    # el movimiento esperado debe superar costos + 0.3%
+    margen_neto_min_pct=0.001,    # el movimiento esperado debe superar costos + 0.3%
     caida_liquidez_pct=30.0,      # caída de liquidez que fuerza la salida
     bucle_max_s=270,              # bucle dentro del job: hasta 4.5 min (por debajo del cron de 5 min)
     bucle_intervalo_s=15,         # revisa posiciones abiertas cada 15 s

@@ -110,8 +110,8 @@ def evaluar(c, monto_usd, ahora=None, sol_usd=None):
     s["volumen_creciente"] = ind["vol_ratio"] >= SCALPING["vol_ratio_min"]
     s["momentum_favorable"] = ind["ret_3m"] > 0
     b5, v5 = (c.get("buys") or {}).get("m5", 0) or 0, (c.get("sells") or {}).get("m5", 0) or 0
-    s["compras_verificables"] = b5 >= SCALPING["compras_m5_min"] and b5 > v5
-    s["estructura_favorable"] = ind["verdes_3"] >= 2 and (ind["ruptura"] or ind["ret_5m"] > 0)
+    s["compras_verificables"] = b5 >= SCALPING["compras_m5_min"] and b5 >= v5
+    s["estructura_favorable"] = ind["verdes_3"] >= 1 and (ind["ruptura"] or ind["ret_5m"] > -0.01)
     extendido = ind["ret_5m"] > SCALPING["extension_max_5m"]
     for k, txt in (("volumen_creciente", f"volumen 1m no creciente (x{ind['vol_ratio']:.2f})"),
                    ("momentum_favorable", f"momentum 3 min {ind['ret_3m']:+.2%} no favorable"),
