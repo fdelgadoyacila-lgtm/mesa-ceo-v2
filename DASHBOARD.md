@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 16:29 (hora de Lima) · ronda 26 · última ronda procesada 26
+Última ejecución: 2026-12-09 16:33 (hora de Lima) · ronda 27 · última ronda procesada 27
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.047 (SOL $62.07 → $61.88)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.009 (SOL $62.07 → $62.04)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,28 +46,29 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 76, desconocida 21, consolidado 6, ia 2, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 33, desconocida 18, ia 1
 
 ## Candidatos de la ronda
-Pois(solana), JOSE(solana)
+ALM(solana), RUMORS(solana)
 
 ## Veredictos del Guardián
-- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- JOSE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- OPCAT: **CLEARED** — sin riesgos críticos
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- QI: **CLEARED** — sin riesgos críticos
+- ALM: **REJECTED** — RugCheck score 67 > 60
+- RUMORS: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
+- WW: **CLEARED** — sin riesgos críticos
+- Wheel: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1137
-- mcap: 103
-- volumen: 59
-- scalping:sin_velas_1m: 43
+- liquidez: 1169
+- mcap: 106
+- volumen: 61
+- scalping:sin_velas_1m: 47
 - scalping:volumen: 29
-- actividad: 8
+- actividad: 10
 - scalping:momentum: 7
 - sin_velas: 6
 - veto:clusters: 6
