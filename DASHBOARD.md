@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 16:25 (hora de Lima) · ronda 25 · última ronda procesada 25
+Última ejecución: 2026-12-09 16:29 (hora de Lima) · ronda 26 · última ronda procesada 26
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.996** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.995** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.858
+- Reserva SOL: 0.03 SOL ≈ $1.857
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -46,25 +46,25 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 42, desconocida 28, consolidado 2, ia 1, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 76, desconocida 21, consolidado 6, ia 2, defi 1
 
 ## Candidatos de la ronda
-Punch(solana), CLAUDIA(solana)
+Pois(solana), JOSE(solana)
 
 ## Veredictos del Guardián
-- Punch: **CLEARED** — sin riesgos críticos
-- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- mihao: **CLEARED** — sin riesgos críticos
-- CATE: **CLEARED** — sin riesgos críticos
+- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- JOSE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- OPCAT: **CLEARED** — sin riesgos críticos
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- QI: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1083
-- mcap: 97
-- volumen: 57
+- liquidez: 1137
+- mcap: 103
+- volumen: 59
 - scalping:sin_velas_1m: 43
 - scalping:volumen: 29
 - actividad: 8
