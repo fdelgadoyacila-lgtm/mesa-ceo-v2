@@ -1,0 +1,88 @@
+"""Mesa CEO v2 — configuración. Por defecto MODO=papel. El ejecutor (ejecutor/) solo firma si MODO=real y existe SOLANA_PRIVATE_KEY."""
+import os
+from zoneinfo import ZoneInfo
+
+LIMA = ZoneInfo("America/Lima")
+BASE = os.path.dirname(os.path.abspath(__file__))
+
+# canónico: (id GeckoTerminal, id DexScreener, chainId GoPlus, ¿honeypot.is?)
+CHAINS = {
+    "solana":    ("solana",      "solana",    None,  False),
+    "ethereum":  ("eth",         "ethereum",  1,     True),
+    "bsc":       ("bsc",         "bsc",       56,    True),
+    "base":      ("base",        "base",      8453,  True),
+    "arbitrum":  ("arbitrum",    "arbitrum",  42161, False),
+    "optimism":  ("optimism",    "optimism",  10,    False),
+    "avalanche": ("avax",        "avalanche", 43114, False),
+    "polygon":   ("polygon_pos", "polygon",   137,   False),
+}
+# Etapa actual: SOLO Solana (MESA_CADENAS=solana por defecto). Para volver a multicadena: MESA_CADENAS=todas
+_CAD = os.environ.get("MESA_CADENAS", "solana")
+CHAIN_ORDER = list(CHAINS) if _CAD == "todas" else [c for c in _CAD.split(",") if c in CHAINS]
+SOLO_SOLANA = CHAIN_ORDER == ["solana"]
+GT2CAN = {v[0]: k for k, v in CHAINS.items()}
+DS2CAN = {v[1]: k for k, v in CHAINS.items()}
+
+# Gas por swap en USD: ESTIMACIONES FIJAS (no se consultan en vivo). Ajustables.
+GAS_USD = {"solana": 0.006, "ethereum": 0.60, "bsc": 0.05, "base": 0.02, "arbitrum": 0.03,
+           "optimism": 0.02, "avalanche": 0.03, "polygon": 0.02, "cg": 0.0}
+FALLO_ENTRADA_P = 0.03   # probabilidad simulada de que una orden no se llene (paga gas)
+FALLO_VENTA_P = 0.25     # probabilidad de fallo de venta si el Guardián marcó riesgo de venta
+
+DIRS = {"agresivo": os.environ.get("MESA_DIR", os.path.join(BASE, "estado")), "normal": os.path.join(BASE, "normal")}
+
+_comun = dict(
+    capital=5.0, max_pos=5, max_nuevas=2, tam_min=0.60, cooldown_min=45,
+    max_por_cadena=2, max_por_sector=2, max_por_narr=1, max_cg=2,
+    n_candidatos=5, n_reserva=6, max_guardian=9, cg_min_vol=2_000_000,
+    stop_min=0.04, stop_max=0.15, metas=[20.0, 25.0, 35.0], tiempo_max_ronda=230,
+)
+PERFILES = {
+    "agresivo": dict(_comun, capital=15.0, metas=[40.0, 45.0, 55.0], riesgo_A=0.05, tam_max=0.30, perdida_diaria=0.20, dd_max=0.35, dd_pausa_min=120,
+                     riesgo_abierto_max=0.30, min_liq=10_000, min_vol24=20_000, min_tx_h1=10,
+                     mcap_min=20_000, mcap_max=100_000_000, max_costo=0.07, rr_A=1.4, rr_B=1.0,
+                     score_A=6.5, score_B=5.0),
+    "normal": dict(_comun, riesgo_A=0.02, tam_max=0.25, perdida_diaria=0.15, dd_max=0.25, dd_pausa_min=180,
+                   riesgo_abierto_max=0.15, min_liq=25_000, min_vol24=50_000, min_tx_h1=20,
+                   mcap_min=50_000, mcap_max=50_000_000, max_costo=0.05, rr_A=1.6, rr_B=1.2,
+                   score_A=7.0, score_B=5.5),
+}
+if SOLO_SOLANA:   # sin monedas de CoinGecko (no son swaps Solana vía Jupiter)
+    for _p in PERFILES.values():
+        _p["max_cg"] = 0
+
+# ---------------------------------------------------------------- LÍMITES DEL OPERADOR (Fabian) — duros, en código
+LIMITES = dict(
+    capital_max_usd=15.0,        # 1. capital máximo de la mesa
+    max_por_operacion_usd=5.0,   # 2. máximo por operación
+    max_posiciones=2,            # 3. máximo de posiciones abiertas
+    perdida_diaria_max_usd=2.0,  # 4. pérdida diaria máxima => bloquea la mesa hasta el día siguiente (Lima)
+    slippage_max_pct=3.0,        # 5. slippage máximo (Jupiter slippageBps = 300) y price impact máximo
+    stop_pct=15.0,               # 6. stop duro -15% sobre el costo (además del stop del plan, si es más ajustado)
+    objetivo_pct=30.0,           # 7a. al llegar a +30% se activa trailing
+    trailing_pct=10.0,           # 7b. trailing 10% desde el pico
+    liquidez_min_usd=20_000,     # 8. liquidez mínima del pool
+    max_operaciones_dia=20,      # 9. máximo de operaciones (compras+ventas) por día
+    capital_pausa_usd=10.0,      # stop total: si el capital baja a $10 la mesa se pausa hasta que Fabian autorice
+    reserva_sol=0.03,            # reserva fija para comisiones; nunca se opera
+    stop_tiempo_h=4.0,           # stop por tiempo: a las 4 h, vender si P&L entre -5% y +5%
+    stop_tiempo_banda_pct=5.0,
+    puntaje_min=70,              # entrada solo con puntaje >= 70 y Guardián CLEARED
+    reintentos_venta_slippage_bps=(300, 600, 1000),   # solo salidas; confirma estado on-chain antes de cada reintento
+)
+# Puntaje de entrada 0-100 (pesos)
+PESOS_PUNTAJE = dict(investigador=25, grafico=30, termometro=15, liquidez_volumen=30)
+# Capital base: USDC (compras USDC->token, ventas token->USDC)
+BASE_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+BASE_DECIMALES = 6
+# Filtros del Guardián (Solana / RugCheck)
+GUARDIAN = dict(min_holders=100, max_insiders_pct=25.0, max_top10_pct=50.0,
+                rc_score_max=60, rc_score_cuestionar=30)
+# Monitoreo EXIT/RUG por posición abierta
+RUG = dict(caida_liquidez_pct=50.0, dev_vende_pct=50.0)
+
+_ag = PERFILES["agresivo"]
+_ag.update(capital=LIMITES["capital_max_usd"], max_pos=LIMITES["max_posiciones"],
+           min_liq=max(_ag["min_liq"], LIMITES["liquidez_min_usd"]),
+           stop_max=min(_ag["stop_max"], LIMITES["stop_pct"] / 100),
+           perdida_diaria=LIMITES["perdida_diaria_max_usd"] / LIMITES["capital_max_usd"])

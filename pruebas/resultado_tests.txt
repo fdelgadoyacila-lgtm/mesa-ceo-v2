@@ -1,0 +1,33 @@
+test_codigo_sin_funciones_de_transferencia (tests.test_sin_transferencias.TestSinTransferencias.test_codigo_sin_funciones_de_transferencia) ... ok
+test_el_detector_funciona (tests.test_sin_transferencias.TestSinTransferencias.test_el_detector_funciona) ... ok
+test_approve_delegacion_rechazado (tests.test_seguridad.TestVerificacion.test_approve_delegacion_rechazado) ... ok
+test_close_account_a_la_misma_wallet_aceptado (tests.test_seguridad.TestVerificacion.test_close_account_a_la_misma_wallet_aceptado) ... ok
+test_close_account_a_tercero_rechazado (tests.test_seguridad.TestVerificacion.test_close_account_a_tercero_rechazado) ... ok
+test_pagador_ajeno_rechazado (tests.test_seguridad.TestVerificacion.test_pagador_ajeno_rechazado) ... ok
+test_programa_desconocido_rechazado (tests.test_seguridad.TestVerificacion.test_programa_desconocido_rechazado) ... ok
+test_set_authority_rechazado (tests.test_seguridad.TestVerificacion.test_set_authority_rechazado) ... ok
+test_transfer_checked_a_tercero_rechazado (tests.test_seguridad.TestVerificacion.test_transfer_checked_a_tercero_rechazado) ... ok
+test_transfer_sol_a_tercero_rechazado (tests.test_seguridad.TestVerificacion.test_transfer_sol_a_tercero_rechazado) ... ok
+test_transfer_sol_a_wsol_propia_aceptado (tests.test_seguridad.TestVerificacion.test_transfer_sol_a_wsol_propia_aceptado) ... ok
+test_transfer_spl_a_tercero_rechazado (tests.test_seguridad.TestVerificacion.test_transfer_spl_a_tercero_rechazado) ... ok
+test_cotizacion_vencida_devuelta (tests.test_ticket.TestTicket.test_cotizacion_vencida_devuelta) ... ok
+test_falta_campo (tests.test_ticket.TestTicket.test_falta_campo) ... ok
+test_firma_bloqueada_en_papel (tests.test_ticket.TestTicket.test_firma_bloqueada_en_papel) ... ok
+test_guardian_challenged_devuelto (tests.test_ticket.TestTicket.test_guardian_challenged_devuelto) ... ok
+test_kill_switch (tests.test_ticket.TestTicket.test_kill_switch) ... ok
+test_max_operaciones_dia (tests.test_ticket.TestTicket.test_max_operaciones_dia) ... ok
+test_max_posiciones (tests.test_ticket.TestTicket.test_max_posiciones) ... ok
+test_modo_papel_por_defecto (tests.test_ticket.TestTicket.test_modo_papel_por_defecto) ... ok
+test_monto_cambiado_devuelto (tests.test_ticket.TestTicket.test_monto_cambiado_devuelto) ... ok
+test_monto_mayor_a_5_devuelto (tests.test_ticket.TestTicket.test_monto_mayor_a_5_devuelto) ... ok
+test_orden_previa_sin_confirmar (tests.test_ticket.TestTicket.test_orden_previa_sin_confirmar) ... ok
+test_perdida_diaria_bloquea (tests.test_ticket.TestTicket.test_perdida_diaria_bloquea) ... ok
+test_puntaje_bajo_devuelto (tests.test_ticket.TestTicket.test_puntaje_bajo_devuelto) ... ok
+test_stop_total_a_10 (tests.test_ticket.TestTicket.test_stop_total_a_10) ... ok
+test_tesorero_solo_reduce (tests.test_ticket.TestTicket.test_tesorero_solo_reduce) ... ok
+test_tope_capital_15 (tests.test_ticket.TestTicket.test_tope_capital_15) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.030s
+
+OK

@@ -1,0 +1,14 @@
+=== Mesa CEO v2 [agresivo] · ronda 2 · 12:20 Lima · PAPEL ===
+DECISIONES:
+  Sin operaciones. Qué se buscó/encontró: 48 tokens, 21 pasan filtros, 2 prioritarios, 5 analizados (A1/B0/C4). Bloqueos: liquidez 23, clase_C:debil 3, volumen 2, mcap 2
+  Detección temprana: BTC 24h +9.47% · SOL 24h +4.97% (ventana fija 24h, CoinGecko) → mercado permite entradas · 20 pools <30 min (solana), 2 con trades leídos, 2 con compra ≥$100, 0 vetos críticos, 0 candidatas · descartes: liquidez $2,911 < $5,000 1, liquidez $1,733 < $5,000 1, actividad artificial probable 2, liquidez $656 < $5,000 1, liquidez $1,525 < $5,000 1, liquidez $1,351 < $5,000 1, liquidez $0 < $5,000 1
+  Wallets: 4 pools, 1200 trades, 35 compras>=$100 nuevas, 4 pendientes, 2 en sombra, 0 listas; base 2858 wallets observadas, 4 con historial verificable · descartes: duplicada en el mismo pool (se evalúa 1 por pool/ronda) 31, wallet sin historial verificable (regla 1): solo seguimiento en sombra 2
+  Escéptico: 0/1 candidatos aprobados
+    ✗ mihao (low_cap): estrategia low_cap sin backtest fiel (depende de datos no históricos): p desconocida
+Capital $15.000 (+0.0%) · realizado $+0.000 · no realizado $+0.000 · efectivo $15.00
+Exploración: solana 48 · 48 tokens examinados · régimen tendencia_alcista (BTC 24h +9.5%, 1h +0.4%, rango 24h 7.9%, amplitud 81% suben)
+Candidatos: CBUCKS(solana), FUNNY(solana) · Vetos: 0
+Análisis: CBUCKS(solana) C: ninguna estrategia aplica con los datos técnicos actuales | FUNNY(solana) C volumen_inusual R/R neto 0.62 | ALM(solana) C retroceso R/R neto 0.95 | mihao(solana) A low_cap R/R neto 1.45 | LC(solana) C retroceso R/R neto 0.53
+Sentimiento: sin sentimiento.json · Fuentes: GeckoTerminal:100 pools; DexScreener:43 listados, 10 nuevos; CoinGecko:150 monedas (0 elegibles)
+Duración 66.0s · rondas sin operar: 2 · relajación no crítica: nivel 0
+CAMBIOS=no

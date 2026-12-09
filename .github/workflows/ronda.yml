@@ -1,0 +1,59 @@
+name: Mesa CEO v2 - ronda
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"      # GitHub puede retrasar u omitir ejecuciones programadas (ver README)
+  workflow_dispatch:
+
+permissions:
+  contents: write              # commit del estado/registro
+  issues: write                # alertas (Issue) ante stop, error, bloqueo o posición atascada
+
+concurrency:
+  group: mesa-ceo-ronda
+  cancel-in-progress: false    # nunca dos rondas a la vez; la siguiente espera
+
+jobs:
+  ronda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      MODO: ${{ vars.MODO || 'papel' }}          # real SOLO si la variable MODO=real Y existe el secreto SOLANA_PRIVATE_KEY
+      WALLET_PUBKEY: ${{ vars.WALLET_PUBKEY }}
+      PAUSA: ${{ vars.PAUSA }}                    # kill switch: 1 = no compra · total = no compra ni vende
+      ALERTA_FILE: /tmp/alerta_ronda.md
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pruebas de seguridad (anti-transferencias y tickets)
+        run: python -m unittest tests.test_sin_transferencias tests.test_seguridad tests.test_ticket
+      - name: Ronda
+        env:
+          SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}   # vacío hasta que Fabian lo cargue; sin él, siempre papel
+        run: python ronda.py --perfil agresivo | tee /tmp/ronda.txt
+      - name: Guardar estado y registro
+        if: always()
+        run: |
+          git config user.name "mesa-ceo-bot"
+          git config user.email "mesa-ceo-bot@users.noreply.github.com"
+          git add estado registro DASHBOARD.md || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "ronda $(TZ=America/Lima date '+%Y-%m-%d %H:%M') Lima [${MODO}]"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
+      - name: Alerta (Issue)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s "$ALERTA_FILE" ] && [ "${{ job.status }}" != "failure" ]; then exit 0; fi
+          [ -s "$ALERTA_FILE" ] || echo "- **ERROR** — la ronda falló: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > "$ALERTA_FILE"
+          gh label create alerta-mesa --color B60205 --description "Alertas automáticas de la Mesa CEO" 2>/dev/null || true
+          n=$(gh issue list --label alerta-mesa --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file "$ALERTA_FILE";
+          else gh issue create --title "Mesa CEO: alertas" --label alerta-mesa --body-file "$ALERTA_FILE"; fi

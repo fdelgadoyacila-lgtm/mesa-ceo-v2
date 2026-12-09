@@ -1,0 +1,166 @@
+{
+ "fecha_utc": "2026-12-09T17:23:02.760126+00:00",
+ "hora_lima": "2026-12-09 12:23:02",
+ "wallet_publica_simulada": "CBEADkb8TZAXHjVE3zwad4L995GZE7rJcacJ7asebkVG",
+ "precios_jupiter_usd": {
+  "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": 0.11560436348891069,
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 0.9998844652582162,
+  "So11111111111111111111111111111111111111112": 61.799778634845865
+ },
+ "cotizaciones": {
+  "0.01 SOL -> USDC": {
+   "in": 0.01,
+   "out": 0.618004,
+   "out_minimo": 0.611824,
+   "price_impact_pct": 0.0,
+   "slippage_bps": 100,
+   "ruta": [
+    "Meteora DLMM"
+   ],
+   "slot": 479479188
+  },
+  "0.01 SOL -> WIF": {
+   "in": 0.01,
+   "out": 5.366069,
+   "out_minimo": 5.205087,
+   "price_impact_pct": 0.0,
+   "slippage_bps": 300,
+   "ruta": [
+    "Meteora DLMM",
+    "Scorch",
+    "Whirlpool"
+   ],
+   "slot": 479479190
+  },
+  "5 USDC -> WIF": {
+   "in": 5.0,
+   "out": 43.377568,
+   "out_minimo": 42.076241,
+   "price_impact_pct": 0.0,
+   "slippage_bps": 300,
+   "ruta": [
+    "Byreal",
+    "BisonFi",
+    "Whirlpool"
+   ],
+   "slot": 479479192
+  },
+  "1 WIF -> USDC": {
+   "in": 1.0,
+   "out": 0.115254,
+   "out_minimo": 0.111797,
+   "price_impact_pct": 0.3334537231872291,
+   "slippage_bps": 300,
+   "ruta": [
+    "Whirlpool",
+    "Whirlpool",
+    "Meteora DLMM"
+   ],
+   "slot": 479479194
+  }
+ },
+ "simulaciones": [
+  {
+   "prueba": "COMPRA 5 USDC -> WIF",
+   "cotizacion": {
+    "in": 5.0,
+    "out": 43.377568,
+    "out_minimo": 42.076241,
+    "price_impact_pct": 0.0,
+    "slippage_bps": 300,
+    "ruta": [
+     "Byreal",
+     "BisonFi",
+     "Whirlpool"
+    ],
+    "slot": 479479192
+   },
+   "swap": {
+    "bytes_tx": 792,
+    "prioridad_lamports": 199999,
+    "compute_unit_limit": 240196,
+    "ultimo_bloque_valido": 457487446
+   },
+   "verificacion_anti_transferencias": {
+    "aceptada": true,
+    "observaciones": [
+     "ix 2: swap Jupiter con destino propio OK"
+    ]
+   },
+   "simulacion": {
+    "pasa": true,
+    "error": null,
+    "unidades_computo": 195446,
+    "salida_simulada": 43.35316,
+    "n_logs": 59,
+    "logs_inicio": [
+     "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+     "Program ComputeBudget111111111111111111111111111111 success",
+     "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+     "Program ComputeBudget111111111111111111111111111111 success",
+     "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [1]",
+     "Program log: Instruction: SharedAccountsRoute"
+    ],
+    "logs_final": [
+     "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+     "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 44953 compute units",
+     "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+     "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 195146 of 239896 compute units",
+     "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 SISVAgAAAAA=",
+     "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success"
+    ]
+   }
+  },
+  {
+   "prueba": "VENTA 1 WIF -> USDC",
+   "cotizacion": {
+    "in": 1.0,
+    "out": 0.115254,
+    "out_minimo": 0.111797,
+    "price_impact_pct": 0.3334537231872291,
+    "slippage_bps": 300,
+    "ruta": [
+     "Whirlpool",
+     "Whirlpool",
+     "Meteora DLMM"
+    ],
+    "slot": 479479194
+   },
+   "swap": {
+    "bytes_tx": 1035,
+    "prioridad_lamports": 878,
+    "compute_unit_limit": 183952,
+    "ultimo_bloque_valido": 457487511
+   },
+   "verificacion_anti_transferencias": {
+    "aceptada": true,
+    "observaciones": [
+     "ix 2: swap Jupiter con destino propio OK"
+    ]
+   },
+   "simulacion": {
+    "pasa": true,
+    "error": null,
+    "unidades_computo": 148657,
+    "salida_simulada": 0.115033,
+    "n_logs": 62,
+    "logs_inicio": [
+     "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+     "Program ComputeBudget111111111111111111111111111111 success",
+     "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+     "Program ComputeBudget111111111111111111111111111111 success",
+     "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [1]",
+     "Program log: Instruction: SharedAccountsRoute"
+    ],
+    "logs_final": [
+     "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+     "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 35498 compute units",
+     "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+     "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 148357 of 183652 compute units",
+     "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 WcEBAAAAAAA=",
+     "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success"
+    ]
+   }
+  }
+ ]
+}

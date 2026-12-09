@@ -1,0 +1,114 @@
+"""El Ejecutor no decide: devuelve tickets incompletos, vencidos o sin aprobación; respeta límites duros y kill switch."""
+import os
+import sys
+import time
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.environ["MESA_REGISTRO"] = "/tmp/mesa_test_registro"
+os.environ.pop("SOLANA_PRIVATE_KEY", None)
+os.environ["MODO"] = "papel"
+from config import BASE_MINT, LIMITES  # noqa: E402
+from ejecutor import jupiter, mesa  # noqa: E402
+from ejecutor.ajustes import modo  # noqa: E402
+import gobierno  # noqa: E402
+
+MINT = "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+
+
+def ticket(**kw):
+    q = {"inputMint": BASE_MINT, "outputMint": MINT, "inAmount": "5000000", "outAmount": "43000000",
+         "otherAmountThreshold": "41700000", "priceImpactPct": "0.0004", "slippageBps": 300, "routePlan": [], "_ts": time.time()}
+    t = {"id": "T1", "token": "WIF", "mint": MINT, "lado": "COMPRA", "monto_usd": 5.0, "monto_aprobado_usd": 5.0,
+         "slippage_max_bps": 300, "stop": 0.098, "objetivo": 0.15, "precio_ref": 0.115, "guardian": "CLEARED",
+         "tesorero_ok": True, "puntaje": 75, "cotizacion": q}
+    t.update(kw)
+    return t
+
+
+def estado(**kw):
+    s = {"open_positions": [], "cash": 15.0}
+    s.update(kw)
+    return s
+
+
+class TestTicket(unittest.TestCase):
+    def test_modo_papel_por_defecto(self):
+        self.assertEqual(modo(), "papel")
+        os.environ["MODO"] = "real"            # sin clave sigue en papel
+        self.assertEqual(modo(), "papel")
+        os.environ["MODO"] = "papel"
+
+    def test_firma_bloqueada_en_papel(self):
+        with self.assertRaises(PermissionError):
+            jupiter._keypair()
+
+    def test_falta_campo(self):
+        r = mesa.ejecutar(estado(), ticket(stop=None), 15)
+        self.assertEqual(r["estado"], "DEVUELTO"); self.assertIn("falta campo 'stop'", r["motivos"])
+
+    def test_guardian_challenged_devuelto(self):
+        r = mesa.ejecutar(estado(), ticket(guardian="CHALLENGED"), 15)
+        self.assertEqual(r["estado"], "DEVUELTO")
+
+    def test_puntaje_bajo_devuelto(self):
+        self.assertEqual(mesa.ejecutar(estado(), ticket(puntaje=69), 15)["estado"], "DEVUELTO")
+
+    def test_monto_mayor_a_5_devuelto(self):
+        self.assertEqual(mesa.ejecutar(estado(), ticket(monto_usd=6.0, monto_aprobado_usd=6.0), 15)["estado"], "DEVUELTO")
+
+    def test_cotizacion_vencida_devuelta(self):
+        t = ticket(); t["cotizacion"]["_ts"] -= 60
+        r = mesa.ejecutar(estado(), t, 15)
+        self.assertEqual(r["estado"], "DEVUELTO"); self.assertTrue(any("vencida" in m for m in r["motivos"]))
+
+    def test_monto_cambiado_devuelto(self):
+        t = ticket(); t["cotizacion"]["inAmount"] = "4000000"
+        self.assertEqual(mesa.ejecutar(estado(), t, 15)["estado"], "DEVUELTO")
+
+    def test_kill_switch(self):
+        os.environ["PAUSA"] = "1"
+        try:
+            r = mesa.ejecutar(estado(), ticket(), 15)
+        finally:
+            os.environ.pop("PAUSA")
+        self.assertTrue(any("kill switch" in m for m in r["motivos"]))
+
+    def test_perdida_diaria_bloquea(self):
+        s = estado(); d = mesa.cuadre_del_dia(s); d["realizado_usd"] = -2.0
+        r = mesa.ejecutar(s, ticket(), 15)
+        self.assertTrue(any("pérdida diaria" in m for m in r["motivos"]))
+
+    def test_stop_total_a_10(self):
+        s = estado()
+        r = mesa.ejecutar(s, ticket(), 9.99)
+        self.assertTrue(any("STOP TOTAL" in m for m in r["motivos"])); self.assertTrue(s.get("stop_total"))
+
+    def test_tope_capital_15(self):
+        s = estado(open_positions=[{"ejec": True, "cost_total": 11.0}])
+        r = mesa.ejecutar(s, ticket(), 15)
+        self.assertTrue(any("capital" in m for m in r["motivos"]))
+
+    def test_max_posiciones(self):
+        s = estado(open_positions=[{"ejec": True, "cost_total": 1.0}, {"ejec": True, "cost_total": 1.0}])
+        self.assertTrue(any("máximo 2 posiciones" in m for m in mesa.ejecutar(s, ticket(), 15)["motivos"]))
+
+    def test_orden_previa_sin_confirmar(self):
+        s = estado(orden_pendiente={"firma": "abc"})
+        self.assertTrue(any("sin estado confirmado" in m for m in mesa.ejecutar(s, ticket(), 15)["motivos"]))
+
+    def test_max_operaciones_dia(self):
+        s = estado(); mesa.cuadre_del_dia(s)["operaciones"] = LIMITES["max_operaciones_dia"]
+        self.assertTrue(any("operaciones/día" in m for m in mesa.ejecutar(s, ticket(), 15)["motivos"]))
+
+    def test_tesorero_solo_reduce(self):
+        m, rech, notas = gobierno.tesorero_revisar(estado(), 9.0, "CLEARED")
+        self.assertEqual(m, 5.0); self.assertIsNone(rech)
+        m, rech, _ = gobierno.tesorero_revisar(estado(), 3.0, "CLEARED")
+        self.assertEqual(m, 3.0)
+        m, rech, _ = gobierno.tesorero_revisar(estado(), 3.0, "CHALLENGED")
+        self.assertEqual(m, 0.0); self.assertIn("CHALLENGED", rech)
+
+
+if __name__ == "__main__":
+    unittest.main()

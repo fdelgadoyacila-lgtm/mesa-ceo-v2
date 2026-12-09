@@ -1,0 +1,152 @@
+[
+ {
+  "ts_utc": "2026-12-09T17:20:00.112369+00:00",
+  "hora_lima": "2026-12-09 12:20:00",
+  "tipo": "ticket",
+  "id": "T1796836800-EKpQGS",
+  "token": "WIF",
+  "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+  "lado": "COMPRA",
+  "monto_usd": 5.0,
+  "monto_aprobado_usd": 5.0,
+  "slippage_max_bps": 300,
+  "stop": 0.105524,
+  "objetivo": 0.13763999999999998,
+  "precio_ref": 0.11550963745300524,
+  "guardian": "CLEARED",
+  "tesorero_ok": true,
+  "puntaje": 76.5,
+  "notas_tesorero": [],
+  "cotizacion": {
+   "inAmount": "5000000",
+   "outAmount": "43415024",
+   "otherAmountThreshold": "42112574",
+   "priceImpactPct": "0",
+   "slippageBps": 300
+  }
+ },
+ {
+  "ts_utc": "2026-12-09T17:20:01.222384+00:00",
+  "hora_lima": "2026-12-09 12:20:01",
+  "tipo": "operacion",
+  "ticket": "T1796836800-EKpQGS",
+  "token": "WIF",
+  "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+  "lado": "COMPRA",
+  "modo": "papel",
+  "in_raw": "5000000",
+  "out_raw": "43415024",
+  "out_min_raw": "42112574",
+  "price_impact_pct": 0.0,
+  "slippage_bps": 300,
+  "ruta": [
+   "Scorch",
+   "PancakeSwap",
+   "Whirlpool"
+  ],
+  "costos_red": {
+   "prioridad_lamports": 199999,
+   "base_lamports": 5000,
+   "renta_ata_sol": 0.00203928,
+   "total_sol": 0.002244279,
+   "total_usd": 0.13910642778998242,
+   "sol_usd": 61.98268031291226
+  },
+  "sol_usd": 61.98268031291226,
+  "estado": "EJECUTADA_PAPEL",
+  "nota": "cifras = cotización real de Jupiter; nada enviado a la red"
+ },
+ {
+  "ts_utc": "2026-12-09T17:20:01.222675+00:00",
+  "hora_lima": "2026-12-09 12:20:01",
+  "tipo": "decision",
+  "ronda": 1,
+  "token": "WIF",
+  "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+  "estrategia": "PRUEBA_TUBERIA",
+  "puntaje": 76.5,
+  "desglose": {
+   "investigador": 25.0,
+   "grafico": 28.5,
+   "termometro": 7.5,
+   "termometro_neutro": true,
+   "liquidez_volumen": 15.5
+  },
+  "guardian": "CLEARED",
+  "guardian_resumen": "prueba",
+  "evidencia_en_contra": [],
+  "invalidacion": "precio <= 0.10323",
+  "tam_propuesto_usd": 5.0,
+  "precio_dex": 0.1147,
+  "precio_jupiter": 0.11550963745300524,
+  "decision": "COMPRA",
+  "monto_usd": 5.0,
+  "qty_raw": 43415024,
+  "fill_usd": 0.1151675051475268,
+  "costos_usd": 0.13910642778998242,
+  "modo": "papel",
+  "firma": null
+ },
+ {
+  "ts_utc": "2026-12-09T17:20:03.033018+00:00",
+  "hora_lima": "2026-12-09 12:20:03",
+  "tipo": "operacion",
+  "ticket": "V1796836801-EKpQGS",
+  "token": "WIF",
+  "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+  "lado": "VENTA",
+  "modo": "papel",
+  "in_raw": "43415024",
+  "out_raw": "4995962",
+  "out_min_raw": "4846084",
+  "price_impact_pct": 0.3873144490432951,
+  "slippage_bps": 300,
+  "ruta": [
+   "Whirlpool",
+   "Deriverse"
+  ],
+  "costos_red": {
+   "prioridad_lamports": 199999,
+   "base_lamports": 5000,
+   "renta_ata_sol": 0.0,
+   "total_sol": 0.000204999,
+   "total_usd": 0.012706387481466701,
+   "sol_usd": 61.98268031291226
+  },
+  "sol_usd": 61.98268031291226,
+  "estado": "EJECUTADA_PAPEL",
+  "nota": "cifras = cotización real de Jupiter; nada enviado a la red"
+ },
+ {
+  "ts_utc": "2026-12-09T17:20:03.033254+00:00",
+  "hora_lima": "2026-12-09 12:20:03",
+  "tipo": "salida",
+  "token": "WIF",
+  "motivo": "venta de prueba (cierre del ciclo)",
+  "modo": "papel",
+  "firma": null,
+  "intento": 1,
+  "slippage_bps": 300,
+  "usdc_recibido": 4.995962,
+  "costos_usd": 0.013016300883031262,
+  "renta_recuperada_usd": 0.1264000403085157,
+  "pnl_neto_usd": -0.029760688364497412,
+  "cerrada": true
+ },
+ {
+  "ts_utc": "2026-12-09T17:20:03.033305+00:00",
+  "hora_lima": "2026-12-09 12:20:03",
+  "tipo": "leccion",
+  "posicion": "solana:EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm:1796836798",
+  "token": "WIF",
+  "pnl_neto_usd": -0.029761,
+  "supuesto": "candidato forzado de prueba",
+  "evidencia_en_contra": [],
+  "invalidacion": "precio <= 0.10323",
+  "veredicto_guardian": "CLEARED",
+  "motivo_salida": "venta de prueba (cierre del ciclo)",
+  "bloquear_proxima_vez": [
+   "revisar manualmente: sin patrón claro"
+  ]
+ }
+]

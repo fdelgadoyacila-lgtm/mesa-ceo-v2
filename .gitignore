@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv*/
+alerta_ronda.md
+estado/.ronda.lock
+estado/loop.lock
+estado/loop.pid
+*.key
+*.pem
+id.json
+keypair*.json
+.env
+http_fallos.jsonl
