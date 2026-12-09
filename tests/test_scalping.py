@@ -1,0 +1,230 @@
+"""Scalping Solana (especificación de Fabian 2026-12-09): apertura/cierre, salidas por objetivo neto / stop / tiempo 5 min,
+rotación de capital, 3 posiciones, tope 20 operaciones/día, pérdida diaria $2, recuperación de estado, duplicados y
+ventas fallidas (reintentos -> ATASCADA). Todo con mocks: sin red, sin claves."""
+import json
+import os
+import tempfile
+import time
+import unittest
+from datetime import datetime, timedelta, timezone
+from unittest import mock
+
+os.environ["MESA_REGISTRO"] = "/tmp/mesa_test_registro"
+os.environ.pop("SOLANA_PRIVATE_KEY", None)
+os.environ["MODO"] = "papel"
+
+import operativa  # noqa: E402
+import ronda  # noqa: E402
+import salidas  # noqa: E402
+import scalping  # noqa: E402
+import tesorero as tz  # noqa: E402
+from config import LIMITES, PERFILES, SCALPING  # noqa: E402
+from ejecutor import mesa  # noqa: E402
+
+MINTS = ["MintA1111111111111111111111111111111111111", "MintB2222222222222222222222222222222222222",
+         "MintC3333333333333333333333333333333333333", "MintD4444444444444444444444444444444444444"]
+P = PERFILES["agresivo"]
+
+
+def venta_res(out_raw):
+    return {"estado": "EJECUTADA", "modo": "papel", "out_raw": out_raw, "in_raw": 1_000_000, "firma": None,
+            "costos_red": {"total_usd": 0.001, "renta_ata_sol": 0.0, "sol_usd": 62.0, "prioridad_lamports": 0},
+            "desglose": {k: 0.0 for k in operativa.COSTO_KEYS} | {"total_usd": 0.001},
+            "cotizado_out_raw": out_raw, "recibido_out_raw": None}
+
+
+def posicion(i=0, cost=5.0, edad_min=0.0, **kw):
+    now = datetime.now(timezone.utc)
+    p = {"id": f"solana:{MINTS[i]}:1", "token": f"T{i}", "contract": MINTS[i], "chain": "solana", "pool": "POOL", "sector": "s",
+         "ejec": True, "scalping": True, "cost_total": cost, "size_usd": cost, "qty": 10.0, "qty_initial": 10.0,
+         "qty_raw": 10_000_000, "decimales": 6, "gas_out": 0.001, "entry_price": 0.5, "entrada_ref": 0.5,
+         "stop": 0.5 * 0.97, "stop_pct": 0.03, "inval_px": 0.5 * 0.97, "objetivo": 0.53, "objetivo_neto_usd": 0.10,
+         "realized_pnl": 0.0, "costos_pagados": 0.0, "estrategia": "scalping_1m", "clase": "B", "riesgo_usd": 0.15, "opened_at": (now - timedelta(minutes=edad_min)).isoformat(),
+         "last_price": 0.5, "renta_ata_usd": 0.0, "modo": "papel"}
+    p.update(kw)
+    return p
+
+
+def estado(posiciones=()):
+    return {"open_positions": list(posiciones), "closed_positions": [], "cash": 13.14 - sum(p["cost_total"] for p in posiciones),
+            "reserva_usd": 1.86, "rounds": 1, "cooldowns": {}, "vetados": {}, "perfil": "agresivo"}
+
+
+def cerrar_con(state, valor_venta, px):
+    with mock.patch.object(salidas, "valorar", return_value=(valor_venta, px)), \
+            mock.patch.object(salidas.datos, "ds_token_pairs", return_value=[]), \
+            mock.patch.object(datos_rugcheck_mod(), "rugcheck", return_value={}), \
+            mock.patch.object(mesa, "vender_con_reintentos", side_effect=lambda s, t, eq: venta_res(int(round(valor_venta * 1e6)))):
+        return ronda.revisar_abiertas(state, P, datetime.now(timezone.utc), 1, False)
+
+
+def datos_rugcheck_mod():
+    import datos
+    return datos
+
+
+class TestReglasScalping(unittest.TestCase):
+    def test_reglas_antiguas_eliminadas_y_limites_spec(self):
+        for k in ("objetivo_pct", "trailing_pct", "cierre_parcial_frac", "stop_pct", "stop_tiempo_h"):
+            self.assertNotIn(k, LIMITES)
+        self.assertEqual(LIMITES["puntaje_min"], 70)
+        self.assertEqual(LIMITES["liquidez_min_usd"], 20_000)
+        self.assertEqual(SCALPING["max_hold_min"], 5)
+        self.assertEqual((LIMITES["max_posiciones"], LIMITES["max_operaciones_dia"], LIMITES["perdida_diaria_max_usd"]), (3, 20, 2.0))
+
+
+class TestSalidas(unittest.TestCase):
+    def test_cierre_por_objetivo_neto(self):
+        s = estado([posicion()])
+        _, cerradas, _, _, _ = cerrar_con(s, 5.20, 0.52)       # neto ≈ 5.20 - 0.001 - 5.0 = +0.199 >= 0.10
+        self.assertEqual(len(cerradas), 1)
+        self.assertIn("objetivo neto", cerradas[0][2])
+        self.assertEqual(s["open_positions"], [])
+        self.assertAlmostEqual(s["closed_positions"][0]["realized_pnl"], 5.20 - 0.00131 - 5.0, places=6)
+
+    def test_cierre_por_stop_precompra(self):
+        s = estado([posicion()])
+        _, cerradas, _, _, _ = cerrar_con(s, 4.80, 0.48)       # -4% neto < -3% stop
+        self.assertEqual(len(cerradas), 1)
+        self.assertIn("stop", cerradas[0][2])
+
+    def test_cierre_por_tiempo_5_min(self):
+        s = estado([posicion(edad_min=5.2)])
+        _, cerradas, _, _, _ = cerrar_con(s, 5.01, 0.501)      # P&L casi plano pero pasaron 5 min
+        self.assertEqual(len(cerradas), 1)
+        self.assertIn("tiempo máximo 5 min", cerradas[0][2])
+
+    def test_no_cierra_antes_de_5_min_si_nada_se_cumple(self):
+        s = estado([posicion(edad_min=2.0)])
+        _, cerradas, _, _, _ = cerrar_con(s, 5.02, 0.502)
+        self.assertEqual(cerradas, [])
+        self.assertEqual(len(s["open_positions"]), 1)
+
+    def test_posicion_vieja_al_inicio_de_la_ejecucion_se_cierra(self):
+        s = estado([posicion(edad_min=12)])
+        _, cerradas, _, _, _ = cerrar_con(s, 4.99, 0.499)
+        self.assertEqual(len(cerradas), 1)
+
+
+class TestCapitalYLimites(unittest.TestCase):
+    def test_capital_vuelve_al_disponible_y_se_reutiliza(self):
+        s = estado([posicion(cost=5.0)])
+        cash0 = s["cash"]
+        _, cerradas, _, _, _ = cerrar_con(s, 5.20, 0.52)
+        self.assertEqual(len(cerradas), 1)
+        self.assertAlmostEqual(s["cash"], cash0 + 5.20 - 0.00131, places=6)
+        otra = {"chain": "solana", "contract": MINTS[1]}
+        self.assertIsNone(tz.permitido(s, P, otra, "s", None))
+
+    def test_tres_posiciones_y_no_recompra(self):
+        s = estado([posicion(0), posicion(1), posicion(2)])
+        self.assertIn("sin cupos", tz.permitido(s, P, {"chain": "solana", "contract": MINTS[3]}, "otro", None))
+        self.assertIn("no se recompra", tz.permitido(s, P, {"chain": "solana", "contract": MINTS[0]}, "s", None))
+        t = {"id": "C-x", "token": "D", "mint": MINTS[3], "lado": "COMPRA", "monto_usd": 3.0, "monto_aprobado_usd": 3.0,
+             "slippage_max_bps": 300, "stop": 0.1, "objetivo": 0.2, "precio_ref": 0.15, "guardian": "CLEARED",
+             "tesorero_ok": True, "puntaje": 80}
+        self.assertTrue(any("máximo 3" in b for b in mesa.limites(s, t, 15)))
+
+    def test_tope_20_operaciones_dia(self):
+        s = estado()
+        mesa.cuadre_del_dia(s)["operaciones"] = 20
+        t = {"id": "C-y", "token": "A", "mint": MINTS[0], "lado": "COMPRA", "monto_usd": 3.0, "monto_aprobado_usd": 3.0,
+             "slippage_max_bps": 300, "stop": 0.1, "objetivo": 0.2, "precio_ref": 0.15, "guardian": "CLEARED",
+             "tesorero_ok": True, "puntaje": 80}
+        self.assertTrue(any("20 operaciones" in b for b in mesa.limites(s, t, 15)))
+
+    def test_perdida_diaria_2_bloquea_entradas(self):
+        s = estado()
+        mesa.cuadre_del_dia(s)["realizado_usd"] = -2.0
+        t = {"id": "C-z", "token": "A", "mint": MINTS[0], "lado": "COMPRA", "monto_usd": 3.0, "monto_aprobado_usd": 3.0,
+             "slippage_max_bps": 300, "stop": 0.1, "objetivo": 0.2, "precio_ref": 0.15, "guardian": "CLEARED",
+             "tesorero_ok": True, "puntaje": 80}
+        self.assertTrue(any("pérdida diaria" in b for b in mesa.limites(s, t, 15)))
+        self.assertEqual(mesa.limites(s, dict(t, lado="VENTA", qty_raw=1), 15), [])   # salir siempre permitido
+
+
+class TestEstadoYDuplicados(unittest.TestCase):
+    def test_estado_se_recupera_entre_rondas(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = estado([posicion(edad_min=1)])
+            ronda.save_json(os.path.join(d, "estado.json"), s)
+            s2 = ronda.load_json(os.path.join(d, "estado.json"), None)
+            self.assertEqual(s2["open_positions"][0]["contract"], MINTS[0])
+            self.assertEqual(s2["open_positions"][0]["objetivo_neto_usd"], 0.10)
+
+    def test_orden_duplicada_no_se_ejecuta(self):
+        s = estado()
+        s["ordenes"] = {"C-R1-dup": {"estado": "EJECUTADA"}}
+        t = {"id": "C-R1-dup", "token": "A", "mint": MINTS[0], "lado": "COMPRA", "monto_usd": 3.0}
+        r = mesa.ejecutar(s, t, 15)
+        self.assertEqual(r["estado"], "DEVUELTO")
+        self.assertTrue(any("duplicada" in m for m in r["motivos"]))
+
+
+class TestVentasFallidasScalping(unittest.TestCase):
+    def test_fallo_reintentos_y_atascada_con_alerta(self):
+        s = estado([posicion(edad_min=6)])
+        intentos = []
+        def falla(st, t, eq):
+            intentos.append(t["slippage_max_bps"])
+            return {"estado": "FALLIDA", "motivos": ["slippage"]}
+        with mock.patch.object(salidas, "valorar", return_value=(5.0, 0.5)), \
+                mock.patch.object(salidas.datos, "ds_token_pairs", return_value=[]), \
+                mock.patch.object(mesa, "cotizar_venta", return_value={"outAmount": "5000000", "inAmount": "1", "priceImpactPct": "0", "slippageBps": 300}), \
+                mock.patch.object(mesa, "ejecutar", side_effect=falla), \
+                mock.patch.object(mesa, "estado_posicion_onchain", return_value=("simulada", None)):
+            _, cerradas, _, fallos, _ = ronda.revisar_abiertas(s, P, datetime.now(timezone.utc), 1, False)
+        self.assertEqual(cerradas, [])
+        self.assertEqual(intentos, [300, 600, 1000])
+        self.assertTrue(s["open_positions"][0].get("atascada"))
+        self.assertTrue(any("ATASCADA" in a for a in operativa.RONDA["alertas"]))
+
+    def test_papel_marca_fill_simulado(self):
+        import inspect
+        src = inspect.getsource(mesa)
+        self.assertIn("PAPEL: las cifras son la cotización real de Jupiter", src)
+
+
+class TestSenalScalping(unittest.TestCase):
+    def velas(self, n=20, subida=0.002, vol_final=3.0):
+        base = int(time.time() // 60) * 60 - 60 * (n + 1)
+        out, px = [], 1.0
+        for i in range(n):
+            o = px
+            px = px * (1 + subida)
+            v = 100.0 * (vol_final if i >= n - 3 else 1.0)
+            out.append((base + 60 * i, o, max(o, px) * 1.001, min(o, px) * 0.999, px, v))
+        return out
+
+    def test_senal_ok_con_costos_bajos(self):
+        c = {"chain": "solana", "contract": MINTS[0], "pool": "P", "token": "T", "liquidity": 100_000,
+             "buys": {"m5": 30}, "sells": {"m5": 10}}
+        cs = {"costos_totales_pct": 0.004, "qc": {}, "qv": {}}
+        with mock.patch.object(scalping, "velas_1m", return_value=self.velas()), \
+                mock.patch.object(scalping, "costos_ida_vuelta", return_value=cs):
+            r = scalping.evaluar(c, 5.0)
+        self.assertTrue(r["ok"], r["motivos"])
+        self.assertLessEqual(r["plan"]["stop_pct"], SCALPING["stop_max_pct"])
+        self.assertGreater(r["plan"]["objetivo_neto_pct"], 0)
+
+    def test_rechaza_si_movimiento_no_cubre_costos(self):
+        c = {"chain": "solana", "contract": MINTS[0], "pool": "P", "token": "T", "liquidity": 100_000,
+             "buys": {"m5": 30}, "sells": {"m5": 10}}
+        cs = {"costos_totales_pct": 0.20, "qc": {}, "qv": {}}
+        with mock.patch.object(scalping, "velas_1m", return_value=self.velas()), \
+                mock.patch.object(scalping, "costos_ida_vuelta", return_value=cs):
+            r = scalping.evaluar(c, 5.0)
+        self.assertFalse(r["ok"])
+        self.assertTrue(any("no supera costos" in m for m in r["motivos"]))
+
+    def test_rechaza_liquidez_baja(self):
+        c = {"chain": "solana", "contract": MINTS[0], "pool": "P", "token": "T", "liquidity": 5_000,
+             "buys": {"m5": 30}, "sells": {"m5": 10}}
+        with mock.patch.object(scalping, "velas_1m", return_value=self.velas()), \
+                mock.patch.object(scalping, "costos_ida_vuelta", return_value={"costos_totales_pct": 0.004}):
+            r = scalping.evaluar(c, 5.0)
+        self.assertFalse(r["ok"])
+
+
+if __name__ == "__main__":
+    unittest.main()

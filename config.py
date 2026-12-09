@@ -56,21 +56,34 @@ LIMITES = dict(
     capital_max_usd=15.0,        # 1. capital máximo de la mesa
     max_por_operacion_usd=5.0,   # 2. máximo por operación
     max_posiciones=3,            # 3. máximo de posiciones abiertas (cada una de un activo distinto)
-    cierre_parcial_frac=0.50,    # al llegar a +30%: vende 50% y deja el resto con trailing 10%
     perdida_diaria_max_usd=2.0,  # 4. pérdida diaria máxima => bloquea la mesa hasta el día siguiente (Lima)
     slippage_max_pct=3.0,        # 5. slippage máximo (Jupiter slippageBps = 300) y price impact máximo
-    stop_pct=15.0,               # 6. stop duro -15% sobre el costo (además del stop del plan, si es más ajustado)
-    objetivo_pct=30.0,           # 7a. al llegar a +30% se activa trailing
-    trailing_pct=10.0,           # 7b. trailing 10% desde el pico
-    liquidez_min_usd=10_000,     # 8. liquidez mínima del pool (bajada de 20k a 10k, pedido de Fabian)
+    liquidez_min_usd=20_000,     # 8. liquidez mínima del pool (especificación scalping: $20,000)
     max_operaciones_dia=20,      # 9. máximo de operaciones (compras+ventas) por día
     capital_pausa_usd=10.0,      # stop total: si el capital baja a $10 la mesa se pausa hasta que Fabian autorice
     reserva_sol=0.03,            # reserva de SOL para comisiones (DENTRO del tope de $15); nunca se opera
-    stop_tiempo_h=4.0,           # stop por tiempo: a las 4 h, vender si P&L entre -5% y +5%
-    stop_tiempo_banda_pct=5.0,
-    puntaje_min=60,              # entrada solo con puntaje >= 60 y Guardián CLEARED
+    puntaje_min=70,              # entrada solo con puntaje >= 70 y Guardián CLEARED (especificación scalping)
     reintentos_venta_slippage_bps=(300, 600, 1000),   # solo salidas; confirma estado on-chain antes de cada reintento
 )
+# SCALPING Solana (especificación definitiva de Fabian, 2026-12-09): tenencias 1-5 min. Parámetros de señal/salida ajustables.
+SCALPING = dict(
+    max_hold_min=5,               # tiempo máximo por posición: a los 5 min se cierra si hay ruta de venta ejecutable
+    liquidez_min_usd=20_000,
+    slippage_entrada_pct=3.0,
+    min_velas_1m=8,               # mínimo de velas de 1 min cerradas para evaluar la estructura
+    vol_ratio_min=1.2,            # volumen medio de las últimas 3 velas de 1 min / media de las 10 anteriores
+    compras_m5_min=5,             # compras en 5 min (DEX) mínimas y > ventas
+    extension_max_5m=0.15,        # si ya subió más de 15% en 5 min: entrada tardía
+    stop_min_pct=0.015, stop_max_pct=0.05,   # stop pre-compra = mínimo de las últimas 5 velas de 1 min, acotado
+    factor_ruptura=2.0,           # ruptura: movimiento esperado = rango medio 1m x2
+    esperado_max_pct=0.08,        # tope del movimiento restante esperado
+    margen_neto_min_pct=0.003,    # el movimiento esperado debe superar costos + 0.3%
+    caida_liquidez_pct=30.0,      # caída de liquidez que fuerza la salida
+    bucle_max_s=270,              # bucle dentro del job: hasta 4.5 min (por debajo del cron de 5 min)
+    bucle_intervalo_s=15,         # revisa posiciones abiertas cada 15 s
+    bucle_entradas_cada_s=60,     # busca nuevas entradas dentro del bucle como mucho cada 60 s
+)
+
 # Puntaje de entrada 0-100 (pesos)
 PESOS_PUNTAJE = dict(investigador=25, grafico=30, termometro=15, liquidez_volumen=30)
 # Capital base: USDC (compras USDC->token, ventas token->USDC)
@@ -87,5 +100,5 @@ RUG = dict(caida_liquidez_pct=50.0, dev_vende_pct=50.0)
 _ag = PERFILES["agresivo"]
 _ag.update(capital=LIMITES["capital_max_usd"], max_pos=LIMITES["max_posiciones"],
            min_liq=max(_ag["min_liq"], LIMITES["liquidez_min_usd"]),
-           stop_max=min(_ag["stop_max"], LIMITES["stop_pct"] / 100),
+           stop_max=min(_ag["stop_max"], SCALPING["stop_max_pct"]),
            perdida_diaria=LIMITES["perdida_diaria_max_usd"] / LIMITES["capital_max_usd"])

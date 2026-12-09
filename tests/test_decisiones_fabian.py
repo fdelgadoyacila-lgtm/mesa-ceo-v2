@@ -95,36 +95,23 @@ class TestPosiciones(unittest.TestCase):
         self.assertEqual(s["operadas"][A]["ventas"], 1)
 
 
-class TestCierreParcial(unittest.TestCase):
+class TestScalpingSinParcial(unittest.TestCase):
+    """La regla antigua (+30% con cierre parcial 50% y trailing) fue eliminada: el scalping cierra el 100%."""
+
     def p(self):
-        return dict(pos(A), opened_at=datetime.now(timezone.utc).isoformat(), valor_pico=4.0, qty_raw=10_000_000, decimales=6)
+        return dict(pos(A), opened_at=datetime.now(timezone.utc).isoformat(), qty_raw=10_000_000, decimales=6,
+                    objetivo_neto_usd=0.05, stop_pct=0.03, entrada_ref=1.0)
 
-    def test_marca_parcial_al_llegar_a_30(self):
+    def test_objetivo_neto_cierra_todo_sin_parcial(self):
         p = self.p()
-        with mock.patch.object(salidas, "valorar", return_value=(5.3, 0.53)):       # +32.5%
+        with mock.patch.object(salidas, "valorar", return_value=(4.2, 0.42)), \
+                mock.patch.object(datos, "ds_token_pairs", return_value=[]):
             motivo, _ = salidas.revisar({}, p, datetime.now(timezone.utc))
-        self.assertIsNone(motivo); self.assertTrue(p["parcial_pendiente"]); self.assertTrue(p["trail_on"])
-        with mock.patch.object(salidas, "valorar", return_value=(5.0, 0.5)):        # +25%
-            salidas.revisar({}, p, datetime.now(timezone.utc))
-
-    def test_sin_parcial_bajo_30(self):
-        p = self.p()
-        with mock.patch.object(salidas, "valorar", return_value=(4.8, 0.48)):
-            salidas.revisar({}, p, datetime.now(timezone.utc))
+        self.assertIsNotNone(motivo); self.assertIn("objetivo neto", motivo)
         self.assertFalse(p.get("parcial_pendiente"))
 
-    def test_venta_parcial_50_no_cierra_la_cuenta(self):
-        s = {"open_positions": [], "cash": 9.0, "reserva_usd": 1.86}
-        p = self.p(); p["renta_ata_usd"] = 0.12
-        res = {"estado": "EJECUTADA", "modo": "papel", "out_raw": 2_650_000, "in_raw": 5_000_000, "firma": None,
-               "costos_red": {"total_usd": 0.005, "renta_ata_sol": 0.0, "sol_usd": 62.0, "prioridad_lamports": 0},
-               "desglose": {k: 0.0 for k in operativa.COSTO_KEYS} | {"total_usd": 0.005}, "cotizado_out_raw": 2_650_000, "recibido_out_raw": None}
-        with mock.patch.object(mesa, "vender_con_reintentos", return_value=res) as v, \
-                mock.patch.object(__import__("ejecutor.jupiter", fromlist=["x"]), "cerrar_cuenta_vacia", side_effect=AssertionError("no cerrar cuenta en parcial")):
-            e, cerrada = tz.vender(s, p, LIMITES["cierre_parcial_frac"], 0.53, datetime.now(timezone.utc), "cierre parcial 50%")
-        self.assertEqual(v.call_args[0][1]["qty_raw"], 5_000_000)                 # 50% de 10,000,000
-        self.assertFalse(cerrada); self.assertEqual(p["qty_raw"], 5_000_000)
-        self.assertIn("VENTA PARCIAL EJECUTADA", " ".join(operativa.RONDA["alertas"]))
+    def test_venta_parcial_sigue_siendo_posible_en_el_ejecutor_pero_no_se_usa(self):
+        self.assertNotIn("cierre_parcial_frac", LIMITES)
 
 
 if __name__ == "__main__":

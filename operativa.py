@@ -4,7 +4,8 @@ import time
 
 import gobierno
 import benchmark
-from config import BASE_DECIMALES, LIMITES
+from config import BASE_DECIMALES, LIMITES, SCALPING
+import scalping
 from ejecutor import jupiter, mesa, registro
 from ejecutor.ajustes import SOL_MINT, modo
 
@@ -81,7 +82,8 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
         conexion("cotizar_compra", e)
         registro.evento("decision", **base, decision="NO TRADE", motivos=[f"API: cotización falló: {e}"])
         return _no("NO_TRADE", f"NO TRADE: cotización Jupiter falló ({e})")
-    stop = max(plan["stop"], px_jup * (1 - LIMITES["stop_pct"] / 100))
+    # stop definido ANTES de comprar (estructura de velas de 1 min), aplicado sobre el precio de referencia de Jupiter
+    stop = px_jup * (1 - plan["stop_pct"]) if plan.get("stop_pct") else plan["stop"]
     ticket = {"id": f"C-R{ronda}-{mint[:10]}", "token": c["token"], "mint": mint, "lado": "COMPRA", "monto_usd": monto,
               "monto_aprobado_usd": monto, "slippage_max_bps": int(LIMITES["slippage_max_pct"] * 100), "stop": stop,
               "objetivo": plan["objetivo"], "precio_ref": px_jup, "guardian": ver, "tesorero_ok": True, "puntaje": score,
@@ -109,9 +111,9 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
         "sector": sector, "narrativa": narr, "estrategia": plan["estrategia"], "clase": clase, "establecida": False,
         "opened_at": now.isoformat(), "ronda_apertura": ronda, "entry_price": fill, "entry_fill": fill, "size_usd": usd_in,
         "cost_total": usd_in + fee_usd, "qty": qty, "qty_initial": qty, "stop": stop, "stop_pct": 1 - stop / px_jup,
-        "objetivo": plan["objetivo"], "tp1": px_jup * (1 + 0.55 * plan["target_pct"]), "inval_px": plan["invalidacion_px"],
+        "objetivo": plan["objetivo"], "tp1": px_jup * (1 + 0.55 * plan["target_pct"]),
         "horizonte_min": plan["horizonte_min"], "peak": fill, "parcial": False,
-        "trail_pct": max(0.02, min(0.10, 0.5 * plan["target_pct"])), "riesgo_usd": usd_in * LIMITES["stop_pct"] / 100 + fee_usd,
+        "riesgo_usd": usd_in * (1 - stop / px_jup) + fee_usd,
         "slip_in": r["price_impact_pct"] / 100, "slip_out": slip_out, "buy_tax": 0.0, "sell_tax": 0.0, "gas_in": fee_usd,
         "gas_out": gas_out, "riesgo_venta": bool(guard.get("riesgo_venta")), "realized_pnl": 0.0, "last_price": fill,
         "motivo": plan["motivo"], "temporalidad": plan["temporalidad"], "invalidacion": inval, "rr_plan": plan["rr"],
@@ -122,6 +124,12 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
         "renta_ata_usd": r["costos_red"]["renta_ata_sol"] * r["costos_red"]["sol_usd"],
         "puntaje": score, "desglose": desglose, "veredicto": ver, "contra": contra,
         "guardian_flags": [f["cod"] for f in guard.get("flags") or []],
+        # ---- scalping
+        "scalping": True, "entrada_ref": px_jup, "max_hold_min": SCALPING["max_hold_min"], "inval_px": stop,
+        "costos_previos": c.get("costos_scalp"),
+        "objetivo_neto_pct": plan.get("objetivo_neto_pct"),
+        "objetivo_neto_usd": round((usd_in + fee_usd) * (plan.get("objetivo_neto_pct") or 0.0), 6),
+        "movimiento_esperado_pct": plan.get("esperado_pct"), "senales": c.get("senales_scalp"),
         "liq_entrada": c.get("liquidity"), "dev": ev.get("dev"), "dev_balance_entrada": ev.get("dev_balance"),
         "valor_pico": usd_in, "trail_on": False,
     }

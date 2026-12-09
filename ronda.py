@@ -22,7 +22,8 @@ sys.path.insert(0, BASE)
 
 import cazador, clasificar, costos, datos, grafico, guardian, investigador, metricas  # noqa: E402
 import estrategias, tesorero as tz, ventaja, indicadores, wallets, temprana  # noqa: E402
-import gobierno, operativa, salidas, dashboard, benchmark  # noqa: E402
+import gobierno, operativa, salidas, dashboard, benchmark, scalping  # noqa: E402
+from config import SCALPING  # noqa: E402
 from ejecutor import mesa  # noqa: E402
 from config import CHAINS, CHAIN_ORDER, DIRS, LIMA, PERFILES, LIMITES  # noqa: E402
 
@@ -33,6 +34,20 @@ REJECT_COLS = ["hora_lima", "ronda", "token", "contrato", "cadena", "etapa", "ca
 
 def now_utc():
     return datetime.now(timezone.utc)
+
+
+def _cat_scalp(m):
+    m = m.lower()
+    for k, cat in (("liquidez", "liquidez"), ("velas", "sin_velas_1m"), ("volumen", "volumen"), ("momentum", "momentum"),
+                   ("compras", "compras"), ("estructura", "estructura"), ("tardía", "extendido"), ("ruta", "sin_ruta_salida"),
+                   ("jupiter", "sin_ruta_salida"), ("costos", "no_cubre_costos")):
+        if k in m:
+            return cat
+    return "otro"
+
+
+def _fmt(x, f):
+    return "" if x is None else format(x, f)
 
 
 def lima(dt):
@@ -161,6 +176,8 @@ def revisar_abiertas(state, P, now, rnd, con_velas, cerrar_todo=None):
             velas = datos.gt_ohlcv(CHAINS[pos["chain"]][0], pos["pool"], "minute", 5, 40) if con_velas else []
             if not price and velas:
                 price = velas[-1][4]
+        if not price and pos.get("ejec"):
+            price = pos.get("last_price") or pos["entry_price"]   # la decisión de salida usa la cotización de venta de Jupiter
         if not price:
             pos["sin_precio"] = pos.get("sin_precio", 0) + 1
             sin_precio.append(pos["token"])
@@ -185,18 +202,10 @@ def revisar_abiertas(state, P, now, rnd, con_velas, cerrar_todo=None):
                 pass
             else:
                 pos["last_price"] = price
+        elif pos.get("ejec"):
+            evs, cerrada = [], False     # scalping: las salidas las decide solo salidas.revisar (sin parciales ni trailing)
         else:
             evs, cerrada = tz.gestionar(state, P, pos, velas, price, now)
-            if (pos.get("ejec") and not cerrada and pos.get("parcial_pendiente") and not pos.get("parcial_hecha")
-                    and not any(e["lado"] == "FALLO_VENTA" for e in evs)):
-                e, cer2 = tz.vender(state, pos, LIMITES["cierre_parcial_frac"], price, now,
-                                    f"cierre parcial {LIMITES['cierre_parcial_frac']:.0%} al llegar a +{LIMITES['objetivo_pct']:.0f}% (resto con trailing)")
-                evs.append(e)
-                if e["lado"] != "FALLO_VENTA":
-                    pos["parcial_pendiente"] = False
-                    pos["parcial_hecha"] = True
-                    pos["parcial"] = True
-                cerrada = cerrada or cer2
         pos["last_check_ts"] = now.timestamp()
         for e in evs:
             filas.append(fila_evento(now, rnd, e))
@@ -239,7 +248,7 @@ def auditoria_inactividad(state, D, razones_hist, now, rnd):
           f"R/R mínimo B -{0.1*nivel:.1f} (piso 0.8); score mínimo B -{0.5*nivel:.1f} (piso 4.0); costo máximo +{0.5*nivel:.1f}pp; "
           "búsqueda ampliada a página 2 de trending desde el nivel 2.",
           "**Alternativas:** rotar a cadenas con menos candidatos, mirar nuevos pools en las 8 cadenas, evaluar estrategias de otro régimen. "
-          "**Puerta de ventaja demostrable (El Escéptico): INTOCABLE.** El anti-parálisis solo relaja filtros secundarios de búsqueda; "
+          "**Scalping: la antigua puerta de ventaja (El Escéptico) fue sustituida por la comprobación de costos reales de Jupiter: el movimiento restante esperado debe superar todos los costos.** El anti-parálisis solo relaja filtros secundarios de búsqueda; "
           "p demostrada con datos reales, EV neto >= 0.15R, R/R neto >= 1.5, confirmación técnica con volumen y liquidez de salida NO se relajan. "
           "Si el mercado no da ventaja neta tras costos, la mesa se queda en efectivo (no fabrica operaciones).", ""]
     with open(os.path.join(D, "auditorias.md"), "a", encoding="utf-8") as f:
@@ -382,42 +391,32 @@ def ronda(perfil, D, P, args):
             c["nota_sent"] = nota_sent(sent, c)
         pesos = metricas.pesos_aprendidos(state)
 
-        # 6) Gráfico + 7) clasificación
+        # 6) SCALPING: señales de 1 min + costos reales de ida y vuelta (Jupiter) + ruta de salida
         evaluados = []
         for c in pasaron:
             if time.time() - t0 > P["tiempo_max_ronda"] * 0.80:
                 razones["tiempo_agotado"] = razones.get("tiempo_agotado", 0) + 1
                 break
-            an = grafico.analizar(c, now.timestamp())
-            if not an:
-                razones["sin_velas"] = razones.get("sin_velas", 0) + 1
-                rechazos.append({"hora_lima": lima(now), "ronda": rnd, "token": c["token"], "contrato": c["contract"], "cadena": c["chain"],
-                                 "etapa": "grafico", "categoria": "sin_velas", "motivo": "menos de 12 velas o API sin datos"})
-                continue
-            c["an"] = an
-            plan, opciones = grafico.proponer(c, an, P, regimen, P_NOMBRE[0], pesos, now)
-            atr = an["s"]["atr_pct"]
-            size_nom = max(P["tam_min"], P["capital"] * P["tam_max"])
-            cst = costos.estimar(c, size_nom, atr, c["guardian"]["buy_tax"], c["guardian"]["sell_tax"])
-            clase, motivos, rr = clasificar.clasificar(c, c["guardian"], c["inv"], c["nota_sent"], plan, cst, P, state.get("relax", 0))
-            clases[clase] += 1
-            c["plan"], c["clase"], c["clase_motivos"], c["rr_neto"], c["cst_nom"] = plan, clase, motivos, rr, cst
-            planes_info.append(f"{c['token']}({c['chain']}) {clase}" + (f" {plan['estrategia']} R/R neto {rr:.2f}" if plan and rr is not None else f": {motivos[0][:70]}"))
-            if clase == "C":
-                cat = "clase_C:" + ("sin_estrategia" if plan is None else "costo" if "costo" in motivos[0] or "expectativa neta" in motivos[0] else "debil")
+            monto_eval = min(LIMITES["max_por_operacion_usd"], max(1.0, state.get("cash", 0.0) - 0.05))
+            ev = scalping.evaluar(c, monto_eval, now.timestamp())
+            c["scalp"] = ev
+            if not ev["ok"]:
+                cat = "scalping:" + _cat_scalp(ev["motivos"][0] if ev["motivos"] else "sin señal")
                 razones[cat] = razones.get(cat, 0) + 1
                 rechazos.append({"hora_lima": lima(now), "ronda": rnd, "token": c["token"], "contrato": c["contract"], "cadena": c["chain"],
-                                 "etapa": "clasificacion", "categoria": cat, "motivo": "; ".join(motivos)})
+                                 "etapa": "scalping", "categoria": cat, "motivo": "; ".join(ev["motivos"])[:600]})
+                planes_info.append(f"{c['token']}({c['chain']}) NO: {(ev['motivos'] or ['?'])[0][:70]}")
                 continue
+            plan = ev["plan"]
+            c["plan"], c["clase"], c["clase_motivos"], c["rr_neto"] = plan, "B", [], plan["rr"]
+            c["an"] = {"s": {"atr_pct": plan["atr_pct"]}, "l": None}
+            c["costos_scalp"] = {k: v for k, v in (ev["costos"] or {}).items() if k not in ("qc", "qv")}
+            c["senales_scalp"] = ev["senales"]
+            clases["B"] += 1
+            planes_info.append(f"{c['token']}({c['chain']}) SCALP ok · esperado {plan['esperado_pct']:.2%} vs costos {plan['costo_pct']:.2%}")
             evaluados.append(c)
 
-        for c in wl_listos + tp_listos:   # estrategia adicional: entra por la misma tubería (puerta de ventaja + tesorero)
-            c["inv"] = investigador.investigar(c, P, state["cache_inv"], now, now.timestamp())
-            c["sector"] = (c.get("inv") or {}).get("sector") or c.get("sector") or "desconocido"
-            c["nota_sent"] = nota_sent(sent, c)
-            c["clase"], c["clase_motivos"], c["rr_neto"] = "B", [], (2.4 if c["plan"]["estrategia"] == temprana.EST else 1.8)
-            clases["B"] += 1
-            evaluados.append(c)
+        # Estrategias adicionales (seguimiento de wallets / detección temprana) quedan fuera: la mesa es de scalping 1-5 min.
 
         # 8) Tesorero: entradas
         evaluados.sort(key=lambda c: (c["plan"]["estrategia"] == temprana.EST, c["clase"] == "A", c["plan"]["score"] * max(c["rr_neto"], 0)), reverse=True)
@@ -448,25 +447,32 @@ def ronda(perfil, D, P, args):
                                  "etapa": "tesorero", "categoria": "tamano", "motivo": why})
                 continue
             cst = costos.estimar(c, size, c["plan"]["atr_pct"], c["guardian"]["buy_tax"], c["guardian"]["sell_tax"])
-            if cst["total_pct"] > P["max_costo"] + 0.005 * min(state.get("relax", 0), 3):
-                razones["clase_C:costo"] = razones.get("clase_C:costo", 0) + 1
-                rechazos.append({"hora_lima": lima(now), "ronda": rnd, "token": c["token"], "contrato": c["contract"], "cadena": c["chain"],
-                                 "etapa": "tesorero", "categoria": "costo", "motivo": f"costo real con ${size:.2f} = {cst['total_pct']:.1%} (gas fijo pesa)"})
-                continue
-            # --- PUERTA DE VENTAJA DEMOSTRABLE (El Escéptico): sin p demostrada con datos reales, NO se opera
+            # --- SCALPING: costos con cotizaciones REALES de Jupiter (ida y vuelta) para el tamaño final; el movimiento
+            #     restante esperado debe superar todos los costos (+ margen). Sustituye a la antigua puerta de ventaja.
+            gate = {"ok": False, "p": None, "ev_R": None, "ev_usd": None, "rr_neto": None, "metodo": "scalping: costos reales Jupiter", "motivos": []}
             try:
-                hist_v = ventaja.historia(c, now.timestamp())
-                gate = ventaja.evaluar(c, c["plan"], c["an"], cst, size, P, store_v, hist_v, now.timestamp())
+                cs = scalping.costos_ida_vuelta(c["contract"], size)
             except Exception as e:
-                gate = {"ok": False, "p": None, "ev_R": None, "ev_usd": None, "rr_neto": None, "metodo": "",
-                        "motivos": [f"puerta falló ({type(e).__name__}: {e}); sin evidencia, se rechaza"], "estrategia": c["plan"]["estrategia"]}
-            gate_log.append({"token": c["token"], "cadena": c["chain"], "estrategia": gate.get("estrategia"), "ok": gate["ok"],
-                             "p": gate.get("p"), "ev_R": gate.get("ev_R"), "rr_neto": gate.get("rr_neto"), "n": gate.get("n"),
-                             "motivos": gate["motivos"][:3]})
+                cs = None
+                gate["motivos"] = [f"cotización Jupiter falló ({type(e).__name__}: {e})"]
+            if cs is None:
+                gate["motivos"] = gate["motivos"] or ["sin ruta real de salida (Jupiter no cotiza la venta)"]
+            else:
+                plan = c["plan"]
+                neto_esp = plan["esperado_pct"] - cs["costos_totales_pct"]
+                c["costos_scalp"] = {k: v for k, v in cs.items() if k not in ("qc", "qv")}
+                plan["costo_pct"] = cs["costos_totales_pct"]
+                plan["objetivo_neto_pct"] = max(neto_esp, SCALPING["margen_neto_min_pct"])
+                gate["ok"] = neto_esp >= SCALPING["margen_neto_min_pct"]
+                gate["ev_usd"] = size * neto_esp
+                if not gate["ok"]:
+                    gate["motivos"] = [f"movimiento esperado {plan['esperado_pct']:.2%} no supera costos reales {cs['costos_totales_pct']:.2%} + margen"]
+            gate_log.append({"token": c["token"], "cadena": c["chain"], "estrategia": c["plan"]["estrategia"], "ok": gate["ok"],
+                             "p": None, "ev_R": None, "rr_neto": None, "n": None, "motivos": gate["motivos"][:3]})
             if not gate["ok"]:
-                razones["ventaja"] = razones.get("ventaja", 0) + 1
+                razones["scalping:no_cubre_costos"] = razones.get("scalping:no_cubre_costos", 0) + 1
                 rechazos.append({"hora_lima": lima(now), "ronda": rnd, "token": c["token"], "contrato": c["contract"], "cadena": c["chain"],
-                                 "etapa": "escéptico", "categoria": "ventaja", "motivo": "; ".join(gate["motivos"])[:600]})
+                                 "etapa": "scalping", "categoria": "scalping:no_cubre_costos", "motivo": "; ".join(gate["motivos"])[:600]})
                 continue
             pos, fallo = tz.abrir(state, P, c, c["plan"], c["clase"], size, cst, now, rnd, c["guardian"], c["inv"], c["sector"],
                                   c.get("narrativa"), c.get("nota_sent"))
@@ -496,8 +502,8 @@ def ronda(perfil, D, P, args):
                           "costos_usd": f"{pos['costos_pagados']:.4f}", "pnl_neto": "",
                           "motivo": f"{pos['motivo']} | Guardián: {pos['guardian']} | Inv: {pos['investigador']} | "
                                     f"{pos['invalidacion']} | R/R plan {pos['rr_plan']:.2f} | régimen {regimen['nombre']}",
-                          "posicion_id": pos["id"], "p_exito": f"{gate['p']:.3f}", "ev_neto_usd": f"{gate['ev_usd']:.4f}",
-                          "ev_R": f"{gate['ev_R']:.3f}", "rr_neto": f"{gate['rr_neto']:.2f}", "metodo_p": gate["metodo"]})
+                          "posicion_id": pos["id"], "p_exito": "", "ev_neto_usd": _fmt(gate.get("ev_usd"), ".4f"),
+                          "ev_R": "", "rr_neto": _fmt(pos.get("rr_plan"), ".2f"), "metodo_p": gate.get("metodo", "")})
     except Exception as e:
         import traceback
         errores.append(f"flujo: {type(e).__name__}: {e} @ {traceback.format_exc().splitlines()[-3].strip()}")
@@ -671,7 +677,9 @@ def main():
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--precios", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="ronda completa sin guardar estado ni abrir nada (prueba de la puerta)")
+    ap.add_argument("--sin-bucle", action="store_true", help="no ejecutar el bucle scalping dentro del job")
     args = ap.parse_args()
+    t_inicio = time.time()
     P_NOMBRE[0] = args.perfil
     P, D = PERFILES[args.perfil], DIRS[args.perfil]
     os.makedirs(D, exist_ok=True)
@@ -693,7 +701,105 @@ def main():
         precios(args.perfil, D, P)
     else:
         ronda(args.perfil, D, P, args)
+        if not args.dry_run and not args.sin_bucle and os.environ.get("MESA_BUCLE", "1") != "0":
+            try:
+                bucle_scalping(args.perfil, D, P, t_inicio)
+            except Exception as e:
+                print(f"Bucle scalping: error {type(e).__name__}: {e}")
 
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------- bucle scalping dentro del job (GitHub Actions)
+def _entradas_scalping(state, D, P, now, rnd, t0):
+    """Busca nuevas entradas de scalping (Cazador -> Guardián -> señales 1m -> costos reales -> puntaje/Tesorero/Ejecutor).
+    Devuelve (abiertas, rechazos, razones)."""
+    abiertas, rechazos, razones = [], [], {}
+    if state.get("pausa") or state.get("stop_total"):
+        return abiertas, rechazos, razones
+    vet = {k for k, v in state["vetados"].items() if (datos.parse_iso(v["hasta"]) or now) > now}
+    tenidos = {p["contract"].lower() for p in state["open_positions"]}
+    cds = {k: v for k, v in state["cooldowns"].items() if (datos.parse_iso(v) or now) > now}
+    cands, info = cazador.explorar(state, P, rnd, now, deadline=time.time() + 40)
+    prio, reserva, rech, razones, _ = cazador.seleccionar(cands, state, P, rnd, now, tenidos, set(cds), vet)
+    operativa.RONDA["candidatos"].extend(cands)
+    checks = 0
+    for c in list(prio) + list(reserva):
+        if checks >= P["max_guardian"] or len(state["open_positions"]) >= LIMITES["max_posiciones"]:
+            break
+        checks += 1
+        g = guardian.revisar(c, P, state["cache_guardian"], now.timestamp())
+        c["guardian"] = g
+        if g.get("veredicto") != "CLEARED":
+            continue
+        c["inv"] = investigador.investigar(c, P, state["cache_inv"], now, now.timestamp())
+        c["sector"] = (c.get("inv") or {}).get("sector") or c.get("sector") or "desconocido"
+        monto_eval = min(LIMITES["max_por_operacion_usd"], max(1.0, state.get("cash", 0.0) - 0.05))
+        ev = scalping.evaluar(c, monto_eval, now.timestamp())
+        if not ev["ok"]:
+            continue
+        if tz.permitido(state, P, c, c["sector"], c.get("narrativa")):
+            continue
+        plan = ev["plan"]
+        c["plan"] = plan
+        c["costos_scalp"] = {k: v for k, v in (ev["costos"] or {}).items() if k not in ("qc", "qv")}
+        c["senales_scalp"] = ev["senales"]
+        cst = costos.estimar(c, monto_eval, plan["atr_pct"], g["buy_tax"], g["sell_tax"])
+        size, _ = tz.dimensionar(state, P, "B", plan, cst)
+        if size <= 0:
+            size = monto_eval
+        pos, fallo = tz.abrir(state, P, c, plan, "B", size, cst, now, rnd, g, c["inv"], c["sector"], c.get("narrativa"), None)
+        if pos and not fallo:
+            abiertas.append(pos)
+            mesa._persistir()
+    return abiertas, rechazos, razones
+
+
+def bucle_scalping(perfil, D, P, t_inicio):
+    """Tras la ronda normal, sigue vivo hasta SCALPING['bucle_max_s'] desde el inicio del job: revisa posiciones abiertas
+    cada SCALPING['bucle_intervalo_s'] con cotizaciones nuevas de Jupiter y cierra por objetivo neto/stop/invalidación/5 min.
+    Busca nuevas entradas como mucho cada SCALPING['bucle_entradas_cada_s']. Guarda el estado tras cada acción."""
+    fin = t_inicio + SCALPING["bucle_max_s"]
+    ciclos, cerradas_tot, abiertas_tot = 0, [], []
+    ult_entradas = time.time()
+    while time.time() + SCALPING["bucle_intervalo_s"] < fin:
+        time.sleep(SCALPING["bucle_intervalo_s"])
+        ciclos += 1
+        now = now_utc()
+        state = load_json(os.path.join(D, "estado.json"), None)
+        if not state:
+            break
+        rnd = state["rounds"]
+        cambios = False
+        if state["open_positions"]:
+            filas, cerradas, parciales, fallos, _ = revisar_abiertas(state, P, now, rnd, False)
+            if filas or fallos:          # incluye ventas fallidas / ATASCADA: se persiste siempre
+                cambios = True
+                cerradas_tot += cerradas
+                append_csv(os.path.join(D, "journal.csv"), JOURNAL_COLS, filas)
+                for t, pnl, mot in cerradas:
+                    print(f"  [bucle {hhmm(now)}] CERRÓ {t} · P&L neto ${pnl:+.4f} · {mot}")
+        if time.time() - ult_entradas >= SCALPING["bucle_entradas_cada_s"] and len(state["open_positions"]) < LIMITES["max_posiciones"]:
+            ult_entradas = time.time()
+            try:
+                ab, _, _ = _entradas_scalping(state, D, P, now, rnd, t_inicio)
+            except Exception as e:
+                ab = []
+                print(f"  [bucle] entradas: error {type(e).__name__}: {e}")
+            if ab:
+                cambios = True
+                abiertas_tot += ab
+                for p in ab:
+                    print(f"  [bucle {hhmm(now)}] ABRIÓ {p['token']} · ${p['size_usd']:.2f} · objetivo neto ${p.get('objetivo_neto_usd', 0):.4f}")
+        if cambios:
+            gobierno.chequear_paros(state, tz.equity(state))
+            save_json(os.path.join(D, "estado.json"), state)
+            try:
+                dashboard.generar(state, D, {"errores": []})
+            except Exception as e:
+                print(f"  [bucle] dashboard: {type(e).__name__}: {e}")
+    print(f"Bucle scalping: {ciclos} revisiones · cerró {len(cerradas_tot)} · abrió {len(abiertas_tot)} · "
+          f"duración total del job {time.time() - t_inicio:.0f}s")
+    return abiertas_tot, cerradas_tot

@@ -9,6 +9,7 @@ import tesorero as tz
 from config import DIRS, LIMA, LIMITES
 from ejecutor import mesa, registro
 from ejecutor.ajustes import modo, pausa
+from config import SCALPING
 from operativa import RONDA
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
@@ -31,6 +32,28 @@ def _dd(curva):
         pico = e if pico is None else max(pico, e)
         dd = max(dd, 1 - e / pico if pico else 0)
     return dd
+
+
+def _dt(x):
+    try:
+        return datetime.fromisoformat(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def _hl(x):
+    d = _dt(x)
+    return d.astimezone(LIMA).strftime("%H:%M:%S") if d else "?"
+
+
+def _edad(p, now):
+    d = _dt(p.get("opened_at"))
+    return (now - d.astimezone(now.tzinfo)).total_seconds() / 60 if d else 0.0
+
+
+def _dur(p):
+    a, b = _dt(p.get("opened_at")), _dt(p.get("closed_at"))
+    return f"{(b - a).total_seconds() / 60:.1f} min" if a and b else "?"
 
 
 def generar(state, D, info):
@@ -85,14 +108,25 @@ def generar(state, D, info):
          + (f" (SOL ${bm['sol_inicio']:.2f} → ${bm['sol_ahora']:.2f})" if bm.get("sol_inicio") and bm.get("sol_ahora") else ""), "",
          "## Posiciones abiertas"]
     if ab:
-        L.append("| Token | Costo $ | Valor conservador $ | P&L | Stop | Objetivo | Trailing | Liquidez | Estado |")
-        L.append("|---|---|---|---|---|---|---|---|---|")
+        L.append("| Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado |")
+        L.append("|---|---|---|---|---|---|---|---|---|---|")
         for p in ab:
             rem = p["cost_total"] * p["qty"] / p["qty_initial"]
-            L.append(f"| {p['token']} | {rem:.3f} | {p.get('valor_actual', 0):.3f} | {p.get('pnl_pct', 0):+.1%} | {p['stop']:.6g} | {p['objetivo']:.6g} | "
-                     f"{'activo' if p.get('trail_on') else 'no'} | ${p.get('liq_actual') or p.get('liq_entrada') or 0:,.0f} | {'ATASCADA' if p.get('atascada') else 'ok'} |")
+            L.append(f"| {p['token']} | {rem:.3f} | {p.get('valor_actual', 0):.3f} | {p.get('pnl_pct', 0):+.2%} | {_edad(p, now):.1f} min | "
+                     f"{p.get('max_hold_min', SCALPING['max_hold_min'])} min | {p['stop']:.6g} (-{p.get('stop_pct', 0):.1%}) | "
+                     f"{p.get('objetivo_neto_usd', 0):.4f} | ${p.get('liq_actual') or p.get('liq_entrada') or 0:,.0f} | {'ATASCADA' if p.get('atascada') else 'ok'} |")
     else:
         L.append("Ninguna.")
+    L += ["", "## Operaciones cerradas (scalping) — P&L neto tras costos y duración"]
+    if cerr:
+        L.append("| Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo |")
+        L.append("|---|---|---|---|---|---|---|---|")
+        for p in cerr[-30:][::-1]:
+            L.append(f"| {p['token']} | {_hl(p.get('opened_at'))} | {_hl(p.get('closed_at'))} | {_dur(p)} | {p['realized_pnl']:+.4f} | "
+                     f"{p.get('costos_pagados', 0):.4f} | {(p.get('exit_reason') or '')[:80]} | "
+                     f"{'PAPEL (fill simulado con cotización real de Jupiter)' if p.get('modo') != 'real' else 'REAL'} |")
+    else:
+        L.append("Ninguna todavía.")
     invertido = sum(p.get("cost_total", 0) * p["qty"] / p["qty_initial"] for p in ab)
     L += ["", "## Criptomonedas operadas y capital invertido",
           f"- **Capital invertido ahora: ${invertido:.3f}** en {len(ab)} posición(es) · disponible en USDC: ${state['cash']:.3f}"]

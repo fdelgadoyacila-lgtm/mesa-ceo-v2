@@ -1,3 +1,23 @@
+# Mesa CEO v2 — SCALPING Solana (especificación definitiva de Fabian, 2026-12-09)
+
+Tenencias de **1 a 5 minutos**. Aplica a papel ahora y a real más adelante (misma mesa, mismos 6 roles en el código, solo Solana).
+
+- **Entradas:** puntaje ≥ 70/100 **y** Guardián CLEARED. Señales con velas de **1 min** (GeckoTerminal): volumen creciente, liquidez ≥ $20k,
+  momentum 3 min positivo, compras verificables en 5 min (compras ≥ 5 y > ventas), estructura favorable (≥2 de 3 velas verdes y ruptura o subida en 5 min),
+  **ruta real de salida** (Jupiter cotiza la venta). No se compra solo porque sube: si ya subió >15% en 5 min se descarta, y el
+  **movimiento restante esperado** (hasta la resistencia previa; en ruptura, rango medio 1m ×2) debe superar **todos los costos + 0.3%**.
+- **Costos antes de comprar:** cotización real de compra USDC→token y de venta inmediata token→USDC (incluye price impact y comisión del pool),
+  comisión de red ×2, priority fee ×2 (tope configurado), renta de la cuenta de token (se recupera al cerrarla). Se guardan en la posición (`costos_previos`).
+- **Al abrir** cada posición guarda: objetivo **neto** tras costos (`objetivo_neto_usd`), stop definido antes de comprar (mínimo de las últimas 5 velas de 1 min,
+  acotado 1.5%–5%), invalidación técnica y máximo 5 min.
+- **Salidas (100%):** objetivo neto alcanzado (cotización real de venta de Jupiter − costo de salida) · stop pre-compra · invalidación técnica ·
+  caída de liquidez ≥30% o el dev vende · **5 min** desde la entrada.
+- **Bucle dentro del job:** tras la ronda normal, la ejecución sigue viva hasta 4.5 min desde el inicio (`SCALPING.bucle_max_s`), revisa posiciones
+  cada 15 s con cotizaciones nuevas y busca entradas cada 60 s. El estado se guarda tras cada acción. Posiciones con más de 5 min al iniciar se cierran.
+  Desactivar: `--sin-bucle` o `MESA_BUCLE=0`.
+- **Ventas fallidas:** se consulta el estado on-chain, se recotiza y se reintenta con 3%/6%/10%; si no, ATASCADA + alerta por Issue.
+  En papel la venta es un **fill simulado con la cotización real de Jupiter** (registrado así); solo en real hay confirmación on-chain.
+
 # Mesa CEO v2 — Solana + Jupiter (real-ready, hoy en PAPEL)
 
 Motor de trading automático de la Mesa CEO con sus seis roles. **Modo por defecto: `papel`**: usa cotizaciones
@@ -23,8 +43,8 @@ evidencia vencida (>15 min) o API caída ⇒ no se opera (no operar es válido).
 
 ## Límites del operador (`config.py` → `LIMITES`, duros en código)
 Capital máx **$15** · máx **$5** por operación · máx **3** posiciones · pérdida diaria máx **$2** (bloquea hasta el día siguiente, Lima) ·
-slippage/impacto máx **3%** · stop **−15%** · al llegar a **+30%** se activa **trailing 10%** · liquidez mín **$20k** · máx **20** operaciones/día ·
-**stop por tiempo**: a las 4 h si el P&L está entre −5% y +5% · **stop total**: si el capital baja a **$10** la mesa se pausa hasta que Fabian autorice ·
+slippage/impacto máx **3%** · liquidez mín **$20k** · máx **20** operaciones/día · puntaje mín **70** y Guardián **CLEARED** ·
+**stop total**: si el capital baja a **$10** la mesa se pausa hasta que Fabian autorice ·
 capital base **USDC** (compras USDC→token, ventas token→USDC). **El tope de $15 INCLUYE la reserva de SOL (0.03 SOL, nunca se opera)**: el USDC operativo es ≈ $15 − reserva; si la reserva no cabe, no se opera. Patrimonio = USDC + reserva SOL + valor conservador de las posiciones (cotización real de venta de Jupiter − costo de salida). El capital nunca aumenta solo.
 **PAUSA** (variable/archivo `PAUSA`): sin nuevas entradas, las salidas siguen. **STOP TOTAL** (patrimonio ≤ $10 o variable `STOP_TOTAL`): queda en el estado, sin nuevas entradas hasta que Fabian lo borre; es un mecanismo separado.
 En modo real, si la wallet vale más de $16.50 el Ejecutor **se niega a operar** (protege contra usar la wallet principal).
@@ -46,9 +66,9 @@ Valora cada posición con una **cotización real de venta** de Jupiter y vende p
 **retiro de liquidez** (caída ≥50% vs entrada, DexScreener) o **venta del dev** (≥50% de su saldo, RugCheck). Luego aplica las salidas
 del plan del Tesorero (stop del plan, parcial, objetivo, invalidación, time stops).
 
-> ⚠️ **Un stop evaluado cada 5 minutos NO está garantizado.** Entre rondas el precio puede caer en gap, un rug puede vaciar el pool en
+> ⚠️ **Un stop evaluado cada 15 s (bucle) / 5 min (cron) NO está garantizado.** Entre rondas el precio puede caer en gap, un rug puede vaciar el pool en
 > segundos y puede no haber liquidez para vender. Jupiter no ofrece stop-loss on-chain garantizado: el stop es una venta a mercado
-> que se intenta en la siguiente ronda. La pérdida real puede ser mayor que −15% (incluso −100%).
+> que se intenta en la siguiente revisión. La pérdida real puede ser mayor que el stop pre-compra (incluso −100%).
 
 ## Registro (append-only, versionado)
 `registro/eventos.jsonl` (en la rama `estado`; decisiones, puntajes, tickets, cotizaciones, operaciones, salidas, errores, alertas, resumen de cada ronda) ·
@@ -68,7 +88,7 @@ añadir dependencias ni archivos binarios.
   Al cerrar, el USDC vuelve al disponible y se puede reinvertir dentro del tope de $15 (incluida la reserva de SOL).
   Nota: sigue vigente el límite de correlación de la estrategia (máx. 2 posiciones del mismo sector y 1 por narrativa), así que 3 posiciones
   solo se alcanzan con activos de sectores distintos.
-- **Cierre parcial:** al llegar a +30% se vende el **50%** y el resto sigue con trailing 10%.
+- ~~Cierre parcial +30% / trailing 10% / stop −15% / stop por tiempo 4 h~~: **eliminados** (contradecían el scalping).
 - **Alertas por Issue** también para **compra ejecutada** y **venta (parcial o total) ejecutada**.
 - **Dashboard:** criptomonedas operadas (compras/ventas y montos) y capital invertido.
 
