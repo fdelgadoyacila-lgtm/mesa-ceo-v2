@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 14:27 (hora de Lima) · ronda 4 · última ronda procesada 4
+Última ejecución: 2026-12-09 14:30 (hora de Lima) · ronda 5 · última ronda procesada 5
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.965** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.975** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.827
+- Reserva SOL: 0.03 SOL ≈ $1.837
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.000 · operaciones 0/20 · fallidas 0
 - Total realizado: **$+0.000** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 0.3% · actual 0.3%
+- Drawdown máx: 0.3% · actual 0.2%
 - Operaciones cerradas: 0 · ganadoras 0 · perdedoras 0 · órdenes fallidas/expiradas 0
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.223 (SOL $62.07 → $61.15)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.272 (SOL $62.07 → $60.95)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,25 +46,21 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 33, desconocida 17, ia 2, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 52, desconocida 20, consolidado 1, gaming 1
 
 ## Candidatos de la ronda
-chomik(solana), LC(solana)
+TWO(solana), ANT(solana)
 
 ## Veredictos del Guardián
-- chomik: **REJECTED** — 3 wallets del top10 con 1.683%-1.693% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-- LC: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, top10_moderado)
-- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- LIANG: **REJECTED** — 3 wallets del top10 con 1.783%-1.789% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 171
-- volumen: 22
-- mcap: 16
+- liquidez: 232
+- volumen: 25
+- mcap: 18
 - sin_velas: 6
 - scalping:volumen: 4
 - clase_C:debil: 3
