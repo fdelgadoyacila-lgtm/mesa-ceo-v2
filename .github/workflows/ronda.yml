@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write              # push de la rama de estado
   issues: write                # alertas (Issue)
+  actions: write               # encadenar la siguiente ronda (el cron de GitHub se salta ejecuciones)
 
 concurrency:
   group: mesa-ceo-ronda
@@ -86,3 +87,14 @@ jobs:
           n=$(gh issue list --label alerta-mesa --state open --json number --jq '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --body-file "$ALERTA_FILE";
           else gh issue create --title "Mesa CEO: alertas" --label alerta-mesa --body-file "$ALERTA_FILE"; fi
+      - name: Encadenar siguiente ronda
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CADENA: ${{ vars.CADENA }}             # 0 = no encadenar (solo cron)
+        run: |
+          if [ "$STOP_TOTAL" = "1" ] || [ "$CADENA" = "0" ]; then echo "Cadena detenida"; exit 0; fi
+          if [ -f estado_wt/estado/stop_total ] ; then echo "STOP TOTAL activo"; exit 0; fi
+          pend=$(gh run list --workflow ronda.yml --json status --jq '[.[]|select(.status=="queued" or .status=="pending" or .status=="waiting")]|length')
+          if [ "${pend:-0}" -gt 0 ]; then echo "Ya hay una ronda en cola"; exit 0; fi
+          gh workflow run ronda.yml --ref main && echo "Siguiente ronda lanzada"
