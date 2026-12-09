@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 17:48 (hora de Lima) · ronda 46 · última ronda procesada 46
+Última ejecución: 2026-12-09 17:52 (hora de Lima) · ronda 47 · última ronda procesada 47
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.038** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.147** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $4.153
-- Reserva SOL: 0.03 SOL ≈ $1.866
-- Posiciones (valor conservador): $9.019
+- Reserva SOL: 0.03 SOL ≈ $1.867
+- Posiciones (valor conservador): $9.126
 
 ## P&L y riesgo
 - Hoy: realizado $+0.515 · operaciones 8/20 · fallidas 1
-- Total realizado: **$+0.515** · no realizado: **$-0.480**
+- Total realizado: **$+0.515** · no realizado: **$-0.368**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 3.1% · actual 0.0%
+- Drawdown máx: 3.1% · actual 2.4%
 - Operaciones cerradas: 3 · ganadoras 2 · perdedoras 1 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,13 +34,13 @@
 | **Total salida** | -0.30471 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (3 cerradas): $+0.082 · mantener SOL (sobre $15): $+0.048 (SOL $62.07 → $62.27)
+- Compra al azar (3 cerradas): $+0.082 · mantener SOL (sobre $15): $+0.067 (SOL $62.07 → $62.35)
 
 ## Posiciones abiertas
 | Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| JOSE | 4.791 | 0.000 | +0.00% | 3.3 min | 5 min | 2.69153e-05 (-5.0%) | 0.1088 | $11,620 | ok |
-| STONK | 4.708 | 0.000 | +0.00% | 3.3 min | 5 min | 0.0633982 (-1.5%) | 0.0496 | $974,430 | ok |
+| JOSE | 4.791 | 4.551 | -2.45% | 7.5 min | 5 min | 2.69153e-05 (-5.0%) | 0.1088 | $11,527 | ok |
+| STONK | 4.708 | 4.581 | -0.03% | 7.5 min | 5 min | 0.0633982 (-1.5%) | 0.0496 | $1,039,554 | ok |
 
 ## Operaciones cerradas (scalping) — P&L neto tras costos y duración
 | Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo |
@@ -59,26 +59,21 @@
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | TWO (`7jHGjf…`) | memecoin | 1 | 1 | 3.910 | 4.476 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 53, desconocida 20, consolidado 1, defi 1, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 53, desconocida 19, consolidado 2
 
 ## Candidatos de la ronda
-SI(solana), STONK(solana)
+ALT(solana), Fartcoin(solana)
 
 ## Veredictos del Guardián
-- SI: **CLEARED** — sin riesgos críticos
-- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- LDR: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- JOSE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- JOSE: **COMPRA $4.66 (papel)** — puntaje 71.2
-- STONK: **COMPRA $4.58 (papel)** — puntaje 81.5
+Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 2064
-- mcap: 192
-- volumen: 128
+- liquidez: 2108
+- mcap: 196
+- volumen: 129
 - scalping:sin_velas_1m: 82
 - scalping:volumen: 38
 - actividad: 21
@@ -91,7 +86,3 @@ SI(solana), STONK(solana)
 - no_trade: 3
 - ventaja: 2
 - veto:mint: 2
-
-## Alertas de la ronda
-- **COMPRA EJECUTADA (papel)** — JOSE `nHNRQxyPyqb5DJrKgV9e3rkgqUgZ2wW1iqm3tkMaFDJ` · $4.66 USDC · 159397.779272 tokens · costos $0.1309 · puntaje 71.2 · Guardián CHALLENGED · categoría desconocida
-- **COMPRA EJECUTADA (papel)** — STONK `6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx` · $4.58 USDC · 70.793700 tokens · costos $0.1283 · puntaje 81.5 · Guardián CHALLENGED · categoría desconocida

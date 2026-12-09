@@ -53,7 +53,7 @@
    "guardian": "sin riesgos críticos (alertas: clusters_mod)",
    "investigador": "pool creado hace 12.8 h en pumpswap (solana); mcap $29,141, FDV $29,141 (FDV/mcap 1.0x) | alertas: 1",
    "sentimiento": null,
-   "last_check_ts": 1796856310.281097,
+   "last_check_ts": 1796856596.800288,
    "fallos_venta": 0,
    "costos_pagados": 0.13091391046178955,
    "ejec": true,
@@ -124,7 +124,11 @@
     "pools": null,
     "riesgo_usd": null,
     "ganancia_usd": null
-   }
+   },
+   "liq_actual": 11526.77,
+   "valor_actual": 4.550535,
+   "pnl_pct": -0.024514234723865127,
+   "pnl_neto_usd": -0.11744558814289086
   },
   {
    "id": "solana:6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx:1796856310",
@@ -169,7 +173,7 @@
    "guardian": "sin riesgos críticos (alertas: clusters_mod)",
    "investigador": "pool creado hace 3042.8 h en orca (solana); mcap $48,747,820, FDV $48,744,265 (FDV/mcap 1.0x) | alertas: 1",
    "sentimiento": null,
-   "last_check_ts": 1796856310.281097,
+   "last_check_ts": 1796856596.800288,
    "fallos_venta": 0,
    "costos_pagados": 0.12830175774951807,
    "ejec": true,
@@ -240,7 +244,12 @@
     "pools": null,
     "riesgo_usd": null,
     "ganancia_usd": null
-   }
+   },
+   "liq_actual": 1039553.59,
+   "valor_actual": 4.581097,
+   "pnl_pct": -0.0003250824525405486,
+   "pnl_neto_usd": -0.001530586282710189,
+   "dev_balance_actual": 26108508757356
   }
  ],
  "closed_positions": [
@@ -698,10 +707,6 @@
    "veces": 1,
    "ult": 33
   },
-  "solana|gvzhpxhxlnbvv7jqjbba5rvzgexxm6pxce2ngohlpump": {
-   "veces": 1,
-   "ult": 22
-  },
   "solana|ry6jnmyuz4behgeg64igkvjjww4mmwuuxhfadegpump": {
    "veces": 1,
    "ult": 29
@@ -724,11 +729,7 @@
   },
   "solana|9bb6nfecjbctnnlfko2fqvqbq8hhm13kcyycdqbgpump": {
    "veces": 1,
-   "ult": 31
-  },
-  "solana|24wzwcmrfeqrgt7cybsalmfgx3lxxwkekzwpkqjypump": {
-   "veces": 1,
-   "ult": 22
+   "ult": 47
   },
   "solana|nhnrqxypyqb5djrkgv9e3rkgqugz2ww1iqm3tkmafdj": {
    "veces": 2,
@@ -793,10 +794,14 @@
   "solana|dew9dsn6qpwynthphcpmmabzp1q4cekr9xqxari98wdp": {
    "veces": 1,
    "ult": 46
+  },
+  "solana|hjmjv7kgmqqhinx41zr9vmcwnaqyd5unupsc2hdhsh1p": {
+   "veces": 1,
+   "ult": 47
   }
  },
- "rounds": 46,
- "sin_operar": 0,
+ "rounds": 47,
+ "sin_operar": 1,
  "relax": 0,
  "consec_perdidas": 0,
  "costos": {
@@ -988,6 +993,10 @@
   {
    "t": "2026-12-09 17:45:10",
    "equity": 15.038
+  },
+  {
+   "t": "2026-12-09 17:49:56",
+   "equity": 15.1467
   }
  ],
  "cache_guardian": {
@@ -4843,119 +4852,18 @@
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.865712652913736,
+ "reserva_usd": 1.8670719315798616,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 6.56758360859655e-05,
+ "drawdown_actual": 0.02400550934035961,
  "pausa": null,
  "regimen": {
   "nombre": "tendencia_alcista",
-  "detalle": "BTC 24h +5.7%, 1h -0.2%, rango 24h 8.2%, amplitud 74% suben"
+  "detalle": "BTC 24h +6.0%, 1h -0.2%, rango 24h 8.2%, amplitud 75% suben"
  },
  "wallets": {
-  "pend": [
-   {
-    "token": "SI",
-    "cadena": "solana",
-    "contrato": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
-    "pool": "B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
-    "wallet": "A9HTYYhdXFx9LJ2v8g8Y1SsBYLk8bFUqHU2MACxpBEoZ",
-    "compra_usd": 865.39,
-    "tx": "3Xva6s3wpH913nejqiBDvDjVeDKmUoFWerK3G1vvPDSFaXhNAdyDJb1SZ8z4W9Ac9r2TFfRBqvKkRfG8p26isTzt",
-    "hist": {
-     "pools": 1,
-     "round_trips": 0,
-     "pnl_obs": 0,
-     "ganadores": 0,
-     "verificable": false
-    },
-    "t_sig": 1796856270.0,
-    "t_vista": 1796856310.281097,
-    "px_sig": 0.017465074086104544,
-    "liq_sig": 509347.6598,
-    "vol5_sig": 2245.3277249515,
-    "verificable": false
-   },
-   {
-    "token": "STONK",
-    "cadena": "solana",
-    "contrato": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
-    "pool": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
-    "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
-    "compra_usd": 913.44,
-    "tx": "4D6i4iRxYpjYrmLZqsrnvyaYXTPTTJxKT4me3pbAcULJPV4JCQn8PedxnZQgsndQincUDrXimQUcTaXNFh6XrppV",
-    "hist": {
-     "pools": 28,
-     "round_trips": 22,
-     "pnl_obs": 8811.68,
-     "ganadores": 17,
-     "verificable": true
-    },
-    "t_sig": 1796855441.0,
-    "t_vista": 1796856310.281097,
-    "px_sig": 0.06345850315408066,
-    "liq_sig": 974430.3518,
-    "vol5_sig": 17529.2614475013,
-    "verificable": true
-   },
-   {
-    "token": "LDR",
-    "cadena": "solana",
-    "contrato": "63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump",
-    "pool": "BwmG7qfCbcLVMnJ2b2uNeUbYKkmbY4gXazSN4qRwL7LJ",
-    "wallet": "Fgej4SPuW282TdrQRfizRHAeRasNqCtAWZizL3jDqMdS",
-    "compra_usd": 144.4,
-    "tx": "4aiSBUgmvh4botZXtLguR6WxSQD3T2AGgXFQoMtGn1uVJGnohTCScWeEm5Rheg3ojYquDFrx43kWqCAGyWQwhLvZ",
-    "hist": {
-     "pools": 8,
-     "round_trips": 4,
-     "pnl_obs": 617.51,
-     "ganadores": 3,
-     "verificable": true
-    },
-    "t_sig": 1796856165.0,
-    "t_vista": 1796856310.281097,
-    "px_sig": 0.00013597670274794965,
-    "liq_sig": 25443.6273,
-    "vol5_sig": 484.7069201416,
-    "verificable": true
-   },
-   {
-    "token": "JOSE",
-    "cadena": "solana",
-    "contrato": "nHNRQxyPyqb5DJrKgV9e3rkgqUgZ2wW1iqm3tkMaFDJ",
-    "pool": "DooKsMJL138KtXmumQ14rrupLFPXwTDyn1azRzUXHcWH",
-    "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
-    "compra_usd": 244.25,
-    "tx": "3LMj4MtV3xbDZfYE7zXWbGexqMCWN47fmRvqd6tnLBWtLESYhvDToC8P1hA1Nw1YRxAu5ic4Jat2UC15sPGCPqd",
-    "hist": {
-     "pools": 30,
-     "round_trips": 25,
-     "pnl_obs": 6122.81,
-     "ganadores": 14,
-     "verificable": false
-    },
-    "t_sig": 1796855306.0,
-    "t_vista": 1796856310.281097,
-    "px_sig": 3.368779113706733e-05,
-    "liq_sig": 11620.3354,
-    "vol5_sig": 868.7430000678,
-    "verificable": false
-   }
-  ],
+  "pend": [],
   "sombra": [
-   {
-    "k": "solana:CaysL4cjU1BuB9ECvhQ4yNQBVt7eug3GcZjndcJdf5JU",
-    "t": 1796852766.479571,
-    "px": 0.001157798387751873,
-    "ver": false,
-    "token": "LC",
-    "wallet": "7iVCXQn4u6tiTEfNVqbWSEsRdEi69E9oYsSMiepuECwi",
-    "net": "solana",
-    "pool": "CaysL4cjU1BuB9ECvhQ4yNQBVt7eug3GcZjndcJdf5JU",
-    "liq": 133770.042,
-    "cadena": "solana"
-   },
    {
     "k": "solana:Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
     "t": 1796853012.118841,
@@ -5206,6 +5114,30 @@
     "net": "solana",
     "pool": "6QBZTrQjWFe5o57yVivdHbjizXoWRV4pw5nZ9iCSgBby",
     "liq": 38132.847,
+    "cadena": "solana"
+   },
+   {
+    "k": "solana:B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
+    "t": 1796856596.800288,
+    "px": 0.01818820308520681,
+    "ver": false,
+    "token": "SI",
+    "wallet": "A9HTYYhdXFx9LJ2v8g8Y1SsBYLk8bFUqHU2MACxpBEoZ",
+    "net": "solana",
+    "pool": "B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
+    "liq": 518054.1121,
+    "cadena": "solana"
+   },
+   {
+    "k": "solana:AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+    "t": 1796856596.800288,
+    "px": 0.06498427064137492,
+    "ver": true,
+    "token": "STONK",
+    "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+    "net": "solana",
+    "pool": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+    "liq": 1043639.2549,
     "cadena": "solana"
    }
   ],
@@ -5614,12 +5546,6 @@
  },
  "razones_hist": [
   {
-   "liquidez": 23,
-   "volumen": 3,
-   "vetado": 2,
-   "scalping:sin_velas_1m": 2
-  },
-  {
    "cooldown": 3,
    "vetado": 8,
    "mcap": 7,
@@ -5634,14 +5560,22 @@
    "volumen": 7,
    "scalping:no_cubre_costos": 1,
    "scalping:sin_velas_1m": 2
+  },
+  {
+   "cooldown": 3,
+   "vetado": 5,
+   "en_cartera": 2,
+   "mcap": 4,
+   "liquidez": 44,
+   "volumen": 1
   }
  ],
- "equity": 15.037974896930663,
- "last_round": "2026-12-09T22:45:10.281097+00:00",
- "ultima_ronda_procesada": 46,
+ "equity": 15.146711290796048,
+ "last_round": "2026-12-09T22:49:56.800288+00:00",
+ "ultima_ronda_procesada": 47,
  "regimen_actual": {
   "nombre": "tendencia_alcista",
-  "detalle": "BTC 24h +5.7%, 1h -0.2%, rango 24h 8.2%, amplitud 74% suben"
+  "detalle": "BTC 24h +6.0%, 1h -0.2%, rango 24h 8.2%, amplitud 75% suben"
  },
  "ejecutor": {
   "dia": "2026-12-09",
