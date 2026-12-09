@@ -72,6 +72,15 @@
    "cerrada": "2026-12-09T23:26:24.583839+00:00",
    "valor_salida_usd": 4.659332,
    "pnl_usd": -0.1406679999999998
+  },
+  "solana:8Tb6GxQByqYfq9R4rh2F5hYPVkNtrsDERMmWXBtFpump:1796859243": {
+   "token": "PQC",
+   "mint": "Do9a3cTwTgUXEGmGeAQyWANeM5FkiNwabMf6xb3mYmef",
+   "monto_usd": 3.35,
+   "qty_raw": 1722107137078,
+   "abierta": "2026-12-09T23:36:19.101214+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
   }
  }
 }
