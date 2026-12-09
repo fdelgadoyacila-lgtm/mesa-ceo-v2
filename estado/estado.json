@@ -84,8 +84,8 @@
    "ult": 3
   },
   "solana|7jhgjfwer6d7emjvpuhjdxprxsqk7tdz7bxvyhefpump": {
-   "veces": 5,
-   "ult": 17
+   "veces": 6,
+   "ult": 23
   },
   "solana|engayhhahjgpz4mqbndqtvrnhjjf1uoembpevbvfjdlm": {
    "veces": 1,
@@ -112,8 +112,8 @@
    "ult": 7
   },
   "solana|7ydegfvw6hpru6mteaharoexy88dx3auwdwdue8spump": {
-   "veces": 2,
-   "ult": 10
+   "veces": 1,
+   "ult": 23
   },
   "solana|5tcju6ynxhq5zra6tgndr6f7tk42mpufmee31csfpump": {
    "veces": 1,
@@ -180,8 +180,8 @@
    "ult": 22
   }
  },
- "rounds": 22,
- "sin_operar": 22,
+ "rounds": 23,
+ "sin_operar": 23,
  "relax": 3,
  "consec_perdidas": 0,
  "costos": {
@@ -277,6 +277,10 @@
   {
    "t": "2026-12-09 15:31:02",
    "equity": 14.9728
+  },
+  {
+   "t": "2026-12-09 15:34:02",
+   "equity": 14.97
   }
  ],
  "cache_guardian": {
@@ -2977,10 +2981,10 @@
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.8350629959442557,
+ "reserva_usd": 1.8322396872334432,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.002067239192347081,
+ "drawdown_actual": 0.0022554114564609096,
  "pausa": null,
  "regimen": {
   "nombre": "alta_volatilidad",
@@ -3451,13 +3455,6 @@
  },
  "razones_hist": [
   {
-   "vetado": 9,
-   "mcap": 6,
-   "liquidez": 37,
-   "scalping:volumen": 3,
-   "scalping:sin_velas_1m": 2
-  },
-  {
    "vetado": 10,
    "mcap": 6,
    "liquidez": 27,
@@ -3469,11 +3466,18 @@
    "mcap": 1,
    "scalping:momentum": 1,
    "scalping:volumen": 1
+  },
+  {
+   "liquidez": 32,
+   "vetado": 2,
+   "mcap": 1,
+   "scalping:volumen": 3,
+   "scalping:sin_velas_1m": 1
   }
  ],
- "equity": 14.972834969399239,
- "last_round": "2026-12-09T20:31:02.908175+00:00",
- "ultima_ronda_procesada": 22,
+ "equity": 14.970011660688426,
+ "last_round": "2026-12-09T20:34:02.610586+00:00",
+ "ultima_ronda_procesada": 23,
  "regimen_actual": {
   "nombre": "alta_volatilidad",
   "detalle": "(último conocido) BTC 24h +4.8%, 1h -2.0%, rango 24h 8.3%, amplitud 57% suben"

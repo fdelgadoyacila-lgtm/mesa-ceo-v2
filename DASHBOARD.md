@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 15:33 (hora de Lima) · ronda 22 · última ronda procesada 22
+Última ejecución: 2026-12-09 15:36 (hora de Lima) · ronda 23 · última ronda procesada 23
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.973** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.970** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.835
+- Reserva SOL: 0.03 SOL ≈ $1.832
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.224 (SOL $62.07 → $61.15)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.236 (SOL $62.07 → $61.10)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,24 +46,26 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 27, desconocida 7, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 31, desconocida 8
 
 ## Candidatos de la ronda
-FUNNY(solana), NAUGHTY(solana)
+TWO(solana), UBF(solana)
 
 ## Veredictos del Guardián
-- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- NAUGHTY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TWO: **CLEARED** — sin riesgos críticos
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 983
-- mcap: 90
+- liquidez: 1015
+- mcap: 91
 - volumen: 55
-- scalping:sin_velas_1m: 37
-- scalping:volumen: 26
+- scalping:sin_velas_1m: 38
+- scalping:volumen: 29
 - scalping:momentum: 7
 - actividad: 7
 - sin_velas: 6
