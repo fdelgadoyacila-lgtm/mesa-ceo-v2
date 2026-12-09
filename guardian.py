@@ -64,9 +64,9 @@ def _solana(c, P, r):
     if d.get("rugged"):
         _veto(r, "rugged", "RugCheck marca el token como rugged")
     if d.get("mintAuthority"):
-        _veto(r, "mint", f"mint authority activa ({d['mintAuthority'][:8]}…): puede imprimir supply")
+        _veto(r, "mint", f"mint authority activa ({str(d['mintAuthority'])[:8]}…): puede imprimir supply")
     if d.get("freezeAuthority"):
-        _veto(r, "freeze", f"freeze authority activa ({d['freezeAuthority'][:8]}…): puede congelar ventas")
+        _veto(r, "freeze", f"freeze authority activa ({str(d['freezeAuthority'])[:8]}…): puede congelar ventas")
     pools = set()
     for m in d.get("markets") or []:
         for k in ("pubkey", "liquidityA", "liquidityB"):
