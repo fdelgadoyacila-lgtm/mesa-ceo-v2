@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 17:17 (hora de Lima) · ronda 38 · última ronda procesada 38
+Última ejecución: 2026-12-09 17:20 (hora de Lima) · ronda 39 · última ronda procesada 39
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -34,7 +34,7 @@
 | **Total salida** | -0.11980 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (1 cerradas): $-0.016 · mantener SOL (sobre $15): $-0.018 (SOL $62.07 → $62.00)
+- Compra al azar (1 cerradas): $-0.016 · mantener SOL (sobre $15): $+0.005 (SOL $62.07 → $62.10)
 
 ## Posiciones abiertas
 Ninguna.
@@ -50,25 +50,21 @@ Ninguna.
 |---|---|---|---|---|---|
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 59, desconocida 23, consolidado 2, ia 2, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 55, desconocida 28, consolidado 2, ia 1
 
 ## Candidatos de la ronda
 TWO(solana), Pois(solana)
 
 ## Veredictos del Guardián
-- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- SI: **CLEARED** — sin riesgos críticos
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- TWO: **NO TRADE** — datos en conflicto: Jupiter $0.000574708 vs DEX $0.000522853 (10%)
+Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1715
-- mcap: 161
-- volumen: 87
+- liquidez: 1761
+- mcap: 167
+- volumen: 94
 - scalping:sin_velas_1m: 71
 - scalping:volumen: 38
 - actividad: 19
