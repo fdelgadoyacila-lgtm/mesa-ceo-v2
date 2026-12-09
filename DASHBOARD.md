@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 16:21 (hora de Lima) · ronda 24 · última ronda procesada 24
+Última ejecución: 2026-12-09 16:25 (hora de Lima) · ronda 25 · última ronda procesada 25
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.998** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.996** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.860
+- Reserva SOL: 0.03 SOL ≈ $1.858
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.000 · operaciones 0/20 · fallidas 0
 - Total realizado: **$+0.000** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 0.3% · actual 0.0%
+- Drawdown máx: 0.3% · actual 0.1%
 - Operaciones cerradas: 0 · ganadoras 0 · perdedoras 0 · órdenes fallidas/expiradas 0
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.026 (SOL $62.07 → $61.97)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.047 (SOL $62.07 → $61.88)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,29 +46,29 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 36, desconocida 17, consolidado 5
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 42, desconocida 28, consolidado 2, ia 1, defi 1
 
 ## Candidatos de la ronda
-JOB(solana), JOSE(solana)
+Punch(solana), CLAUDIA(solana)
 
 ## Veredictos del Guardián
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- JOSE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Punch: **CLEARED** — sin riesgos críticos
+- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- mihao: **CLEARED** — sin riesgos críticos
 - CATE: **CLEARED** — sin riesgos críticos
-- ALM: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
-- baton: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1036
-- mcap: 95
-- volumen: 55
-- scalping:sin_velas_1m: 38
+- liquidez: 1083
+- mcap: 97
+- volumen: 57
+- scalping:sin_velas_1m: 43
 - scalping:volumen: 29
+- actividad: 8
 - scalping:momentum: 7
-- actividad: 7
 - sin_velas: 6
 - veto:clusters: 6
 - veto:concentracion: 4
