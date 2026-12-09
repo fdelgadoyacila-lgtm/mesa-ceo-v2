@@ -1,5 +1,15 @@
 {
  "inicio": "2026-12-09T18:24:45.732423+00:00",
  "sol_inicio": 62.074267551500554,
- "aleatorias": {}
+ "aleatorias": {
+  "solana:4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump:1796853505": {
+   "token": "CATE",
+   "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+   "monto_usd": 4.5,
+   "qty_raw": 222731920,
+   "abierta": "2026-12-09T22:00:53.889295+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
+  }
+ }
 }
