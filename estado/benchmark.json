@@ -51,6 +51,24 @@
    "cerrada": "2026-12-09T22:54:14.954946+00:00",
    "valor_salida_usd": 0.308768,
    "pnl_usd": -4.271232
+  },
+  "solana:7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump:1796858288": {
+   "token": "Capuccina",
+   "mint": "3zB8kTPZ4mtDhYK2JhXiB4nA3W2gsRxSFrEQRE7upump",
+   "monto_usd": 4.87,
+   "qty_raw": 2722510762633,
+   "abierta": "2026-12-09T23:20:54.662027+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
+  },
+  "solana:Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump:1796858288": {
+   "token": "ForeFork",
+   "mint": "9FqpY62e1HqSqDvXXnx4DhTqErS27ngrvXsJVzhtpump",
+   "monto_usd": 4.8,
+   "qty_raw": 2309881900393,
+   "abierta": "2026-12-09T23:21:06.828392+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
   }
  }
 }
