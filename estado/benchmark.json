@@ -38,8 +38,9 @@
    "monto_usd": 4.66,
    "qty_raw": 1476508722459,
    "abierta": "2026-12-09T22:48:16.574432+00:00",
-   "cerrada": null,
-   "valor_salida_usd": null
+   "cerrada": "2026-12-09T22:54:03.706666+00:00",
+   "valor_salida_usd": 4.41429,
+   "pnl_usd": -0.24570999999999987
   },
   "solana:6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx:1796856310": {
    "token": "JOHNNY",
@@ -47,8 +48,9 @@
    "monto_usd": 4.58,
    "qty_raw": 337028260603,
    "abierta": "2026-12-09T22:48:28.994976+00:00",
-   "cerrada": null,
-   "valor_salida_usd": null
+   "cerrada": "2026-12-09T22:54:14.954946+00:00",
+   "valor_salida_usd": 0.308768,
+   "pnl_usd": -4.271232
   }
  }
 }
