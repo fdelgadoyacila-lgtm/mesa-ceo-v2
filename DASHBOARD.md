@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 15:10 (hora de Lima) · ronda 16 · última ronda procesada 16
+Última ejecución: 2026-12-09 15:14 (hora de Lima) · ronda 17 · última ronda procesada 17
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.996** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.984** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.858
+- Reserva SOL: 0.03 SOL ≈ $1.846
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.101 (SOL $62.07 → $61.66)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.129 (SOL $62.07 → $61.54)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,31 +46,31 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 62, desconocida 22, consolidado 5, ia 2, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 38, desconocida 14, consolidado 1, gaming 1
 
 ## Candidatos de la ronda
-mihao(solana), JOB(solana)
+TWO(solana), AU79(solana)
 
 ## Veredictos del Guardián
-- mihao: **CLEARED** — sin riesgos críticos
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - TWO: **CLEARED** — sin riesgos críticos
-- LAURA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- RUMORS: **CLEARED** — sin riesgos críticos
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 776
-- mcap: 66
-- volumen: 54
+- liquidez: 817
+- mcap: 68
+- volumen: 55
+- scalping:sin_velas_1m: 23
 - scalping:volumen: 19
-- scalping:sin_velas_1m: 18
+- actividad: 7
 - sin_velas: 6
 - veto:clusters: 6
 - scalping:momentum: 6
-- actividad: 6
 - veto:concentracion: 4
 - clase_C:debil: 3
 - ventaja: 2
