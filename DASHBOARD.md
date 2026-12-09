@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 13:27 (hora de Lima) · ronda 1 · última ronda procesada 1
+Última ejecución: 2026-12-09 13:31 (hora de Lima) · ronda 2 · última ronda procesada 2
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.000** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.004** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.862
+- Reserva SOL: 0.03 SOL ≈ $1.866
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $+0.030 (SOL $62.07 → $62.20)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $+0.038 (SOL $62.07 → $62.23)
 
 ## Posiciones abiertas
 Ninguna.
@@ -43,27 +43,29 @@ Ninguna.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 44, desconocida 21, consolidado 3, ia 2, defi 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 57, desconocida 25, consolidado 3, ia 3, defi 2
 
 ## Candidatos de la ronda
-ACR(solana), Punch(solana)
+Punch(solana), CATE(solana)
 
 ## Veredictos del Guardián
-- ACR: **REJECTED** — wallet no-LP con 26.8% del supply (> 20%); 6 wallets del top10 con 0.889%-0.897% del supply (porcentaje casi idéntico: patrón de wallets controladas)
 - Punch: **CLEARED** — sin riesgos críticos
+- CATE: **CLEARED** — sin riesgos críticos
 - RUMORS: **CLEARED** — sin riesgos críticos
-- ALM: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
-- mihao: **CLEARED** — sin riesgos críticos
-- Clownflare: **CLEARED** — sin riesgos críticos
+- TWO: **CLEARED** — sin riesgos críticos
+- SPCX: **REJECTED** — error al revisar: KeyError: slice(None, 8, None)
+- P=NIS: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 39
-- volumen: 5
-- mcap: 4
+- liquidez: 99
+- volumen: 10
+- mcap: 8
+- sin_velas: 6
 - clase_C:debil: 3
+- ventaja: 2
 - veto:concentracion: 1
-- sin_velas: 1
-- ventaja: 1
+- sin_datos: 1
+- costo: 1
