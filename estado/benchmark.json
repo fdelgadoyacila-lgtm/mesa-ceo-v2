@@ -31,6 +31,24 @@
    "cerrada": "2026-12-09T22:41:14.359110+00:00",
    "valor_salida_usd": 4.779746,
    "pnl_usd": 0.12974599999999992
+  },
+  "solana:nHNRQxyPyqb5DJrKgV9e3rkgqUgZ2wW1iqm3tkMaFDJ:1796856310": {
+   "token": "SCAM",
+   "mint": "6QW4A88yXzWqFVAXf5fw8PkpPopd9qCZKHeBxcYvPkH8",
+   "monto_usd": 4.66,
+   "qty_raw": 1476508722459,
+   "abierta": "2026-12-09T22:48:16.574432+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
+  },
+  "solana:6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx:1796856310": {
+   "token": "JOHNNY",
+   "mint": "CU5NTgcaAuGxXrxFa9GAcgyh2ixoGkEHAN7MqmYmpump",
+   "monto_usd": 4.58,
+   "qty_raw": 337028260603,
+   "abierta": "2026-12-09T22:48:28.994976+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
   }
  }
 }
