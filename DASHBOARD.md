@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 18:01 (hora de Lima) · ronda 49 · última ronda procesada 49
+Última ejecución: 2026-12-09 18:06 (hora de Lima) · ronda 50 · última ronda procesada 50
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $16.256** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $16.255** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $14.389
-- Reserva SOL: 0.03 SOL ≈ $1.867
+- Reserva SOL: 0.03 SOL ≈ $1.866
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -0.47023 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (5 cerradas): $-4.435 · mantener SOL (sobre $15): $+0.030 (SOL $62.07 → $62.20)
+- Compra al azar (5 cerradas): $-4.435 · mantener SOL (sobre $15): $-0.007 (SOL $62.07 → $62.05)
 
 ## Posiciones abiertas
 Ninguna.
@@ -58,31 +58,33 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | TWO (`7jHGjf…`) | memecoin | 1 | 1 | 3.910 | 4.476 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 51, desconocida 20, consolidado 2, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 58, desconocida 19, ia 5, consolidado 2, defi 1
 
 ## Candidatos de la ronda
-AU79(solana), ZAP(solana)
+VCITY(solana), Cupsey(solana)
 
 ## Veredictos del Guardián
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo)
-- ZAP: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Cupsey: **REJECTED** — 4 wallets del top10 con 2.249%-2.260% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- Patchup: **REJECTED** — 6 wallets del top10 con 0.957%-0.969% del supply (porcentaje casi idéntico: patrón de wallets controladas)
 - Buttcoin: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- VINE: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
+- CATE: **CLEARED** — sin riesgos críticos
+- LDR: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 2191
-- mcap: 199
-- volumen: 136
+- liquidez: 2241
+- mcap: 201
+- volumen: 141
 - scalping:sin_velas_1m: 86
 - scalping:volumen: 38
 - actividad: 21
 - scalping:momentum: 9
+- veto:clusters: 8
 - sin_velas: 6
-- veto:clusters: 6
 - veto:concentracion: 5
 - scalping:no_cubre_costos: 5
 - clase_C:debil: 3
