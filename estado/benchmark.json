@@ -82,6 +82,15 @@
    "cerrada": "2026-12-09T23:37:25.635529+00:00",
    "valor_salida_usd": 3.252524,
    "pnl_usd": -0.0974759999999999
+  },
+  "solana:6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump:1796860167": {
+   "token": "👍",
+   "mint": "28f1frzUt9oaVBU47zQTjTQVzMLnrY3UvUgTwQP2pump",
+   "monto_usd": 4.72,
+   "qty_raw": 2658405016609,
+   "abierta": "2026-12-09T23:52:31.429018+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
   }
  }
 }
