@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 15:14 (hora de Lima) · ronda 17 · última ronda procesada 17
+Última ejecución: 2026-12-09 15:18 (hora de Lima) · ronda 18 · última ronda procesada 18
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.984** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.982** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.846
+- Reserva SOL: 0.03 SOL ≈ $1.844
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.129 (SOL $62.07 → $61.54)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.205 (SOL $62.07 → $61.22)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,26 +46,26 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 38, desconocida 14, consolidado 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 37, desconocida 11, consolidado 2
 
 ## Candidatos de la ronda
-TWO(solana), AU79(solana)
+STONK(solana), CLAUDIA(solana)
 
 ## Veredictos del Guardián
-- TWO: **CLEARED** — sin riesgos críticos
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
+- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CATE: **CLEARED** — sin riesgos críticos
+- ALM: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
+- SI: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 817
-- mcap: 68
+- liquidez: 841
+- mcap: 71
 - volumen: 55
-- scalping:sin_velas_1m: 23
+- scalping:sin_velas_1m: 28
 - scalping:volumen: 19
 - actividad: 7
 - sin_velas: 6
