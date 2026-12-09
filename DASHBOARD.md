@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 17:09 (hora de Lima) · ronda 36 · última ronda procesada 36
+Última ejecución: 2026-12-09 17:12 (hora de Lima) · ronda 37 · última ronda procesada 37
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.952** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.954** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.096
-- Reserva SOL: 0.03 SOL ≈ $1.856
+- Reserva SOL: 0.03 SOL ≈ $1.859
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -0.11980 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (1 cerradas): $-0.016 · mantener SOL (sobre $15): $-0.030 (SOL $62.07 → $61.95)
+- Compra al azar (1 cerradas): $-0.016 · mantener SOL (sobre $15): $-0.004 (SOL $62.07 → $62.06)
 
 ## Posiciones abiertas
 Ninguna.
@@ -50,24 +50,28 @@ Ninguna.
 |---|---|---|---|---|---|
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 74, desconocida 16, consolidado 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 49, desconocida 30, consolidado 2, ia 2, defi 1
 
 ## Candidatos de la ronda
-UBF(solana), TWO(solana)
+STRN(solana), LDR(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- STRN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo)
+- LDR: **CLEARED** — sin riesgos críticos
+- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CATE: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1613
-- mcap: 152
-- volumen: 80
-- scalping:sin_velas_1m: 62
+- liquidez: 1664
+- mcap: 157
+- volumen: 83
+- scalping:sin_velas_1m: 67
 - scalping:volumen: 38
-- actividad: 18
+- actividad: 19
 - scalping:momentum: 9
 - sin_velas: 6
 - veto:clusters: 6
@@ -77,6 +81,3 @@ Ninguna.
 - no_trade: 2
 - veto:mint: 2
 - scalping:no_cubre_costos: 2
-
-## Alertas de la ronda
-- **VENTA EJECUTADA (papel)** — mihao `4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump` · recibido neto $4.5894 · P&L neto $-0.0421 · motivo: tiempo máximo 5 min (8.0 min desde la entrada): cierre
