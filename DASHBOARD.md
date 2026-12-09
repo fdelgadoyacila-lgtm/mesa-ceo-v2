@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 17:12 (hora de Lima) · ronda 37 · última ronda procesada 37
+Última ejecución: 2026-12-09 17:17 (hora de Lima) · ronda 38 · última ronda procesada 38
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.954** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.957** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.096
-- Reserva SOL: 0.03 SOL ≈ $1.859
+- Reserva SOL: 0.03 SOL ≈ $1.861
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -0.11980 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (1 cerradas): $-0.016 · mantener SOL (sobre $15): $-0.004 (SOL $62.07 → $62.06)
+- Compra al azar (1 cerradas): $-0.016 · mantener SOL (sobre $15): $-0.018 (SOL $62.07 → $62.00)
 
 ## Posiciones abiertas
 Ninguna.
@@ -50,26 +50,26 @@ Ninguna.
 |---|---|---|---|---|---|
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 49, desconocida 30, consolidado 2, ia 2, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 59, desconocida 23, consolidado 2, ia 2, defi 1
 
 ## Candidatos de la ronda
-STRN(solana), LDR(solana)
+TWO(solana), Pois(solana)
 
 ## Veredictos del Guardián
-- STRN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo)
-- LDR: **CLEARED** — sin riesgos críticos
-- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- CATE: **CLEARED** — sin riesgos críticos
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- SI: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-Ninguna.
+- TWO: **NO TRADE** — datos en conflicto: Jupiter $0.000574708 vs DEX $0.000522853 (10%)
 
 ## Rechazos de hoy por motivo
-- liquidez: 1664
-- mcap: 157
-- volumen: 83
-- scalping:sin_velas_1m: 67
+- liquidez: 1715
+- mcap: 161
+- volumen: 87
+- scalping:sin_velas_1m: 71
 - scalping:volumen: 38
 - actividad: 19
 - scalping:momentum: 9
@@ -77,7 +77,7 @@ Ninguna.
 - veto:clusters: 6
 - veto:concentracion: 5
 - clase_C:debil: 3
+- no_trade: 3
 - ventaja: 2
-- no_trade: 2
 - veto:mint: 2
 - scalping:no_cubre_costos: 2
