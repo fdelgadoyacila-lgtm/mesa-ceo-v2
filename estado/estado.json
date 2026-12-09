@@ -120,8 +120,8 @@
    "ult": 20
   },
   "solana|vekxmm79kni46rd2j7mxkkqmcxsdvvops9xgauhpump": {
-   "veces": 2,
-   "ult": 12
+   "veces": 1,
+   "ult": 21
   },
   "solana|gvzhpxhxlnbvv7jqjbba5rvzgexxm6pxce2ngohlpump": {
    "veces": 1,
@@ -156,8 +156,8 @@
    "ult": 15
   },
   "solana|6gmafsys4gk3fdao5fzzysqppzawsa4rujhacpmpungx": {
-   "veces": 1,
-   "ult": 18
+   "veces": 2,
+   "ult": 21
   },
   "solana|2j5sas7xy776qcbpypqbzjyqsatkifgrwjferthnw2zm": {
    "veces": 1,
@@ -176,8 +176,8 @@
    "ult": 20
   }
  },
- "rounds": 20,
- "sin_operar": 20,
+ "rounds": 21,
+ "sin_operar": 21,
  "relax": 3,
  "consec_perdidas": 0,
  "costos": {
@@ -265,6 +265,10 @@
   {
    "t": "2026-12-09 15:23:08",
    "equity": 14.969
+  },
+  {
+   "t": "2026-12-09 15:27:04",
+   "equity": 14.9729
   }
  ],
  "cache_guardian": {
@@ -2369,6 +2373,35 @@
     "resumen": "sin riesgos críticos (alertas: clusters_mod)",
     "veredicto": "CHALLENGED"
    }
+  },
+  "solana:8timkgvsrat9tm2esko8zvtt99lzlpefum4snzazixaq": {
+   "ts": 1796848024.976187,
+   "res": {
+    "resultado": "PASA",
+    "flags": [],
+    "vetos": [],
+    "fuentes": [
+     "RugCheck"
+    ],
+    "notas": [],
+    "riesgo_venta": false,
+    "buy_tax": 0.0,
+    "sell_tax": 0.0,
+    "evidencia": {
+     "mayor_wallet_no_lp_pct": 3.53,
+     "insiders_pct": 0,
+     "cluster_wallets_iguales": 1,
+     "lp_bloqueada_pct": 100,
+     "holders": 38270,
+     "top10_no_lp_pct": 20.97,
+     "rugcheck_score": 1,
+     "dev": "HuAiV7DT7TDWvRekmi8YxMetbeyEpogzBu51SaWr1BjW",
+     "dev_balance": 0,
+     "liquidez_total": 111876.32129516065
+    },
+    "resumen": "sin riesgos críticos",
+    "veredicto": "CLEARED"
+   }
   }
  },
  "cache_inv": {
@@ -2899,15 +2932,47 @@
      "Pump Fun"
     ]
    }
+  },
+  "solana:8timkgvsrat9tm2esko8zvtt99lzlpefum4snzazixaq": {
+   "ts": 1796848024.976187,
+   "info": {
+    "imageUrl": "https://cdn.dexscreener.com/cms/images/99HPFmomEilae1Nd?width=800&height=800&quality=95&format=auto",
+    "header": "https://cdn.dexscreener.com/cms/images/QQg8owQ4vr9sQhZH?width=1500&height=500&quality=95&format=auto",
+    "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ?timestamp=1796847300000",
+    "websites": [
+     {
+      "url": "https://quantuminuofficial.com/",
+      "label": "Website"
+     }
+    ],
+    "socials": [
+     {
+      "url": "https://x.com/qiparodycto?s=11",
+      "type": "twitter"
+     },
+     {
+      "url": "https://t.me/QuantumInuOfficial",
+      "type": "telegram"
+     },
+     {
+      "url": "https://discord.gg/4JegP895A",
+      "type": "discord"
+     },
+     {
+      "url": "https://www.tiktok.com/@quantuminuofficial?_r=1&_t=ZP-9AgvNLich9L",
+      "type": "tiktok"
+     }
+    ]
+   }
   }
  },
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.831222811798239,
+ "reserva_usd": 1.8351110776639648,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.0023231857498745567,
+ "drawdown_actual": 0.0020640345672114924,
  "pausa": null,
  "regimen": {
   "nombre": "alta_volatilidad",
@@ -2916,18 +2981,6 @@
  "wallets": {
   "pend": [],
   "sombra": [
-   {
-    "k": "solana:FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb",
-    "t": 1796844257.055322,
-    "px": 0.00012279742035618295,
-    "ver": true,
-    "token": "RUMORS",
-    "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
-    "net": "solana",
-    "pool": "FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb",
-    "liq": 28502.2935,
-    "cadena": "solana"
-   },
    {
     "k": "solana:4MDTqV6NgYFtsudiq6uR3d3anmQQzGscU3u82wTuh4D4",
     "t": 1796845053.076333,
@@ -3391,12 +3444,6 @@
  "razones_hist": [
   {
    "vetado": 7,
-   "mcap": 3,
-   "liquidez": 24,
-   "scalping:sin_velas_1m": 5
-  },
-  {
-   "vetado": 7,
    "mcap": 6,
    "liquidez": 46,
    "scalping:sin_velas_1m": 5
@@ -3407,11 +3454,18 @@
    "liquidez": 37,
    "scalping:volumen": 3,
    "scalping:sin_velas_1m": 2
+  },
+  {
+   "vetado": 10,
+   "mcap": 6,
+   "liquidez": 27,
+   "scalping:volumen": 3,
+   "scalping:sin_velas_1m": 2
   }
  ],
- "equity": 14.968994785253223,
- "last_round": "2026-12-09T20:23:08.683975+00:00",
- "ultima_ronda_procesada": 20,
+ "equity": 14.972883051118949,
+ "last_round": "2026-12-09T20:27:04.976187+00:00",
+ "ultima_ronda_procesada": 21,
  "regimen_actual": {
   "nombre": "alta_volatilidad",
   "detalle": "(último conocido) BTC 24h +4.8%, 1h -2.0%, rango 24h 8.3%, amplitud 57% suben"

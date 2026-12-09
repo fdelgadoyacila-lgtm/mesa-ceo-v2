@@ -139,3 +139,4 @@
 {"hora_lima": "2026-12-09 15:23:08", "ronda": 20, "token": "SIAM", "cadena": "solana", "contrato": "jLUv9prLsEPbXW4PSS2Yt4rGUxKZqTKXgHyJHtYf6DG", "edad_min": 25.8, "estado": "descartada", "motivo": "liquidez $0 < $5,000", "metricas": null}
 {"hora_lima": "2026-12-09 15:23:08", "ronda": 20, "token": "VLX", "cadena": "solana", "contrato": "FhkiWnxbiaapADPkcAaYNv68w8x7tLtghy7Jdqjvpump", "edad_min": 27.6, "estado": "descartada", "motivo": "liquidez $0 < $5,000", "metricas": null}
 {"hora_lima": "2026-12-09 15:23:08", "ronda": 20, "token": "RIP AXIOM", "cadena": "solana", "contrato": "4e7YZDvoRsKD9ST64ANtXybZoBJcRMTC6eXakfNGpump", "edad_min": 27.7, "estado": "descartada", "motivo": "liquidez $0 < $5,000", "metricas": null}
+{"hora_lima": "2026-12-09 15:27:04", "ronda": 21, "token": "SIAM", "cadena": "solana", "contrato": "jLUv9prLsEPbXW4PSS2Yt4rGUxKZqTKXgHyJHtYf6DG", "edad_min": 29.8, "estado": "descartada", "motivo": "liquidez $0 < $5,000", "metricas": null}
