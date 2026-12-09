@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 16:53 (hora de Lima) · ronda 32 · última ronda procesada 32
+Última ejecución: 2026-12-09 16:57 (hora de Lima) · ronda 33 · última ronda procesada 33
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.014 (SOL $62.07 → $62.02)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.042 (SOL $62.07 → $61.90)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,28 +46,28 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 88, desconocida 29, consolidado 6, ia 2, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 62, desconocida 31, consolidado 6, ia 1
 
 ## Candidatos de la ronda
-STRN(solana), STONK(solana)
+USELESS(solana), swordcat(solana)
 
 ## Veredictos del Guardián
-- STRN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo)
-- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- swordcat: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Fartcoin: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, rugcheck_score_mod)
+- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
+- QI: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1431
-- mcap: 131
-- volumen: 69
+- liquidez: 1479
+- mcap: 138
+- volumen: 71
 - scalping:sin_velas_1m: 60
 - scalping:volumen: 38
-- actividad: 14
+- actividad: 16
 - scalping:momentum: 9
 - sin_velas: 6
 - veto:clusters: 6
