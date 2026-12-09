@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 14:30 (hora de Lima) · ronda 5 · última ronda procesada 5
+Última ejecución: 2026-12-09 14:33 (hora de Lima) · ronda 6 · última ronda procesada 6
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.975** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.969** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.837
+- Reserva SOL: 0.03 SOL ≈ $1.832
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.272 (SOL $62.07 → $60.95)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.214 (SOL $62.07 → $61.19)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,10 +46,10 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 52, desconocida 20, consolidado 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 64, desconocida 25, consolidado 2, defi 1, ia 1
 
 ## Candidatos de la ronda
-TWO(solana), ANT(solana)
+TOWN(solana), SI(solana)
 
 ## Veredictos del Guardián
 Sin revisiones esta ronda.
@@ -58,9 +58,9 @@ Sin revisiones esta ronda.
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 232
-- volumen: 25
-- mcap: 18
+- liquidez: 297
+- volumen: 26
+- mcap: 21
 - sin_velas: 6
 - scalping:volumen: 4
 - clase_C:debil: 3
