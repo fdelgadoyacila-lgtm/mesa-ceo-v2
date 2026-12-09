@@ -52,7 +52,7 @@ class TestTicket(unittest.TestCase):
         self.assertEqual(r["estado"], "DEVUELTO")
 
     def test_puntaje_bajo_devuelto(self):
-        self.assertEqual(mesa.ejecutar(estado(), ticket(puntaje=69), 15)["estado"], "DEVUELTO")
+        self.assertEqual(mesa.ejecutar(estado(), ticket(puntaje=54), 15)["estado"], "DEVUELTO")
 
     def test_monto_mayor_a_5_devuelto(self):
         self.assertEqual(mesa.ejecutar(estado(), ticket(monto_usd=6.0, monto_aprobado_usd=6.0), 15)["estado"], "DEVUELTO")

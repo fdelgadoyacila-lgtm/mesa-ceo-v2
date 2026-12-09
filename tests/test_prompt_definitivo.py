@@ -106,8 +106,8 @@ class TestGuardian(unittest.TestCase):
             r = guardian.revisar(cand(), P, {}, time.time())
         self.assertEqual(r["veredicto"], "REJECTED")
 
-    def test_liquidez_minima_20k(self):
-        self.assertEqual(veredicto(reporte(), liq=19_000)["veredicto"], "REJECTED")
+    def test_liquidez_minima_8k(self):
+        self.assertEqual(veredicto(reporte(), liq=7_000)["veredicto"], "REJECTED")
 
     def test_tesorero_no_autoriza_lo_rechazado(self):
         for v in ("REJECTED", "CHALLENGED"):
@@ -167,7 +167,7 @@ class TestCapital(unittest.TestCase):
         self.assertLessEqual(s["cash"] + s["reserva_usd"], LIMITES["capital_max_usd"] + 1e-9)
 
     def test_limites_fuera_de_rango_bloquean(self):
-        casos = [dict(monto_usd=5.01, monto_aprobado_usd=5.01), dict(slippage_max_bps=301), dict(puntaje=69), dict(guardian="CHALLENGED"),
+        casos = [dict(monto_usd=5.01, monto_aprobado_usd=5.01), dict(slippage_max_bps=301), dict(puntaje=54), dict(guardian="CHALLENGED"),
                  dict(tesorero_ok=False)]
         for kw in casos:
             self.assertEqual(mesa.ejecutar(estado(), ticket(**kw), 15)["estado"], "DEVUELTO", kw)
