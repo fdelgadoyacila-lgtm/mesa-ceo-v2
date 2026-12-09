@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 15:02 (hora de Lima) · ronda 14 · última ronda procesada 14
+Última ejecución: 2026-12-09 15:06 (hora de Lima) · ronda 15 · última ronda procesada 15
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.984** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.987** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.846
+- Reserva SOL: 0.03 SOL ≈ $1.849
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.104 (SOL $62.07 → $61.64)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.068 (SOL $62.07 → $61.79)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,28 +46,27 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 67, desconocida 27, ia 7, consolidado 5, defi 2, infraestructura 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 40, desconocida 14, consolidado 5
 
 ## Candidatos de la ronda
-mihao(solana), JOB(solana)
+LAURA(solana), P=NIS(solana)
 
 ## Veredictos del Guardián
-- mihao: **CLEARED** — sin riesgos críticos
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - LAURA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - P=NIS: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Snowball: **REJECTED** — 3 wallets del top10 con 1.401%-1.401% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-- RUMORS: **CLEARED** — sin riesgos críticos
+- mihao: **CLEARED** — sin riesgos críticos
+- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TWO: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 707
-- mcap: 54
+- liquidez: 730
+- mcap: 59
 - volumen: 51
 - scalping:volumen: 17
-- scalping:sin_velas_1m: 11
+- scalping:sin_velas_1m: 16
 - sin_velas: 6
 - veto:clusters: 6
 - scalping:momentum: 5
