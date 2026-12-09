@@ -23,8 +23,13 @@ def guardian_aprueba(veredicto):
     Fabian 2026-12-09 16:29 (MESA_PAPEL_CHALLENGED=0 lo apaga). REJECTED nunca pasa. En modo real solo CLEARED."""
     if veredicto == "CLEARED":
         return True
-    return (veredicto == "CHALLENGED" and modo() == "papel"
-            and os.environ.get("MESA_PAPEL_CHALLENGED", "1").strip() != "0")
+    if modo() != "papel" or os.environ.get("MESA_PAPEL_CHALLENGED", "1").strip() == "0":
+        return False
+    if veredicto == "CHALLENGED":
+        return True
+    # Papel: Guardián solo informativo (pedido de Fabian 2026-12-09 16:42). REJECTED también entra en papel,
+    # el veto queda registrado. MESA_PAPEL_GUARDIAN=1 vuelve a bloquear REJECTED en papel. Real: solo CLEARED.
+    return veredicto == "REJECTED" and os.environ.get("MESA_PAPEL_GUARDIAN", "0").strip() != "1"
 
 
 def wallet_pubkey():

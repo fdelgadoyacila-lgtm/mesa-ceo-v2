@@ -16,13 +16,16 @@ class TestChallengedPapel(unittest.TestCase):
         os.environ.pop("SOLANA_PRIVATE_KEY", None); os.environ["MODO"] = "papel"; os.environ["MESA_PAPEL_CHALLENGED"] = "1"
         self.assertTrue(ajustes.guardian_aprueba("CLEARED"))
         self.assertTrue(ajustes.guardian_aprueba("CHALLENGED"))
-        self.assertFalse(ajustes.guardian_aprueba("REJECTED"))
+        self.assertTrue(ajustes.guardian_aprueba("REJECTED"))   # papel: Guardián informativo
         self.assertFalse(ajustes.guardian_aprueba(None))
+        os.environ["MESA_PAPEL_GUARDIAN"] = "1"
+        self.assertFalse(ajustes.guardian_aprueba("REJECTED"))
 
     def test_real_solo_cleared(self):
         os.environ["MODO"] = "real"; os.environ["SOLANA_PRIVATE_KEY"] = "x"; os.environ["MESA_PAPEL_CHALLENGED"] = "1"
         self.assertTrue(ajustes.guardian_aprueba("CLEARED"))
         self.assertFalse(ajustes.guardian_aprueba("CHALLENGED"))
+        self.assertFalse(ajustes.guardian_aprueba("REJECTED"))
 
 
 if __name__ == "__main__":
