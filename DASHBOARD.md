@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 18:52 (hora de Lima) · ronda 62 · última ronda procesada 62
+Última ejecución: 2026-12-09 18:56 (hora de Lima) · ronda 63 · última ronda procesada 63
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.488** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.590** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $9.009
-- Reserva SOL: 0.03 SOL ≈ $1.875
-- Posiciones (valor conservador): $4.605
+- Reserva SOL: 0.03 SOL ≈ $1.873
+- Posiciones (valor conservador): $4.709
 
 ## P&L y riesgo
 - Hoy: realizado $+0.721 · operaciones 17/20 · fallidas 1
-- Total realizado: **$+0.721** · no realizado: **$-0.245**
+- Total realizado: **$+0.721** · no realizado: **$-0.139**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 4.7% · actual 3.2%
+- Drawdown máx: 4.7% · actual 4.1%
 - Operaciones cerradas: 8 · ganadoras 3 · perdedoras 5 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,12 +34,12 @@
 | **Total salida** | -0.80851 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (8 cerradas): $-9.543 · mantener SOL (sobre $15): $+0.094 (SOL $62.07 → $62.46)
+- Compra al azar (8 cerradas): $-9.543 · mantener SOL (sobre $15): $+0.073 (SOL $62.07 → $62.38)
 
 ## Posiciones abiertas
 | Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| VINE | 4.850 | 0.000 | +0.00% | 3.1 min | 5 min | 0.00696425 (-1.5%) | 0.0079 | $1,208,288 | ok |
+| VINE | 4.850 | 4.711 | -0.30% | 7.2 min | 5 min | 0.00696425 (-1.5%) | 0.0079 | $1,208,891 | ok |
 
 ## Operaciones cerradas (scalping) — P&L neto tras costos y duración
 | Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo |
@@ -66,25 +66,25 @@
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 66, desconocida 16, ia 3, consolidado 2, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 49, desconocida 18, consolidado 2, ia 1
 
 ## Candidatos de la ronda
-FUNNY(solana), VINE(solana)
+Fartcoin(solana), STRN(solana)
 
 ## Veredictos del Guardián
-- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- VINE: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
-- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
 - Fartcoin: **CLEARED** — sin riesgos críticos
-- TripleT: **CLEARED** — sin riesgos críticos
+- STRN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo)
+- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
+- mihao: **CLEARED** — sin riesgos críticos
+- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- VINE: **COMPRA $4.72 (papel)** — puntaje 71.7
+Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 2726
-- mcap: 233
-- volumen: 178
+- liquidez: 2760
+- mcap: 238
+- volumen: 182
 - scalping:sin_velas_1m: 95
 - scalping:volumen: 39
 - actividad: 22
@@ -92,11 +92,8 @@ FUNNY(solana), VINE(solana)
 - veto:clusters: 10
 - sin_velas: 6
 - scalping:no_cubre_costos: 6
+- sin_precio: 6
 - veto:concentracion: 5
 - no_trade: 5
-- sin_precio: 5
 - clase_C:debil: 3
 - ventaja: 2
-
-## Alertas de la ronda
-- **COMPRA EJECUTADA (papel)** — VINE `6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump` · $4.72 USDC · 667.407066 tokens · costos $0.1303 · puntaje 71.7 · Guardián CHALLENGED · categoría memecoin
