@@ -23,6 +23,7 @@ sys.path.insert(0, BASE)
 import cazador, clasificar, costos, datos, grafico, guardian, investigador, metricas  # noqa: E402
 import estrategias, tesorero as tz, ventaja, indicadores, wallets, temprana  # noqa: E402
 import gobierno, operativa, salidas, dashboard, benchmark  # noqa: E402
+from ejecutor import mesa  # noqa: E402
 from config import CHAINS, CHAIN_ORDER, DIRS, LIMA, PERFILES  # noqa: E402
 
 JOURNAL_COLS = ["hora_lima", "ronda", "token", "contrato", "cadena", "sector", "estrategia", "clase", "lado", "precio",
@@ -51,9 +52,12 @@ def load_json(path, default):
 
 
 def save_json(path, obj):
+    """Escritura atómica: archivo temporal + fsync + os.replace (nunca queda un JSON a medias)."""
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1, default=str)
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, path)
 
 
@@ -257,9 +261,24 @@ def ronda(perfil, D, P, args):
             benchmark.iniciar_si_falta()
         except Exception as e:
             errores.append(f"benchmark: {type(e).__name__}: {e}")
+        # recuperación tras un fallo + persistencia durante la ronda + capital (reserva de SOL dentro de los $15)
+        if state.get("ronda_en_curso"):
+            avisos.append(f"RECUPERACIÓN: la ronda {state['ronda_en_curso']} no terminó (última procesada: {state.get('ultima_ronda_procesada')})")
+            operativa.alerta("RECUPERACIÓN", f"la ronda {state['ronda_en_curso']} anterior no terminó; se reconcilia el estado")
+        rec = mesa.recuperar(state)
+        if rec:
+            avisos.append(rec)
+        state["ronda_en_curso"] = rnd
+        if not dry:
+            mesa.PERSISTIR[0] = lambda: save_json(os.path.join(D, "estado.json"), state)
+        try:
+            gobierno.preparar_capital(state, mesa._precio_sol())
+        except Exception as e:
+            errores.append(f"capital: {type(e).__name__}: {e}")
 
     # 0) límites y metas
     avisos += tz.actualizar_limites(state, P, now)
+    gobierno.chequear_paros(state, tz.equity(state))
 
     # 1) salidas
     filas, cerradas, parciales, fallos, sin_precio = [], [], [], [], []
@@ -487,8 +506,11 @@ def ronda(perfil, D, P, args):
 
     # 10) persistencia
     eq = tz.equity(state)
+    gobierno.chequear_paros(state, eq)
     state["equity"] = eq
     state["last_round"] = now.isoformat()
+    state["ultima_ronda_procesada"] = rnd
+    state["ronda_en_curso"] = None
     state["regimen_actual"] = regimen
     state["equity_curve"].append({"t": lima(now), "equity": round(eq, 4)})
     del state["equity_curve"][:-600]
@@ -643,6 +665,12 @@ def main():
     P_NOMBRE[0] = args.perfil
     P, D = PERFILES[args.perfil], DIRS[args.perfil]
     os.makedirs(D, exist_ok=True)
+    semilla = os.path.join(os.path.dirname(os.path.abspath(__file__)), "semilla")
+    if os.path.isdir(semilla):   # primera ejecución en una rama de estado vacía: copia archivos base (wallets, muestras)
+        import shutil
+        for fn in os.listdir(semilla):
+            if not os.path.exists(os.path.join(D, fn)):
+                shutil.copy(os.path.join(semilla, fn), os.path.join(D, fn))
     lockf = open(os.path.join(D, ".ronda.lock"), "w")
     try:
         fcntl.flock(lockf, fcntl.LOCK_EX | fcntl.LOCK_NB)

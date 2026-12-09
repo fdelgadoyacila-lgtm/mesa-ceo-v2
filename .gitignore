@@ -11,3 +11,8 @@ id.json
 keypair*.json
 .env
 http_fallos.jsonl
+estado/
+registro/
+DASHBOARD.md
+STOP_TOTAL
+PAUSA

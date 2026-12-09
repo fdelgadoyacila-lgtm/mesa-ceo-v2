@@ -64,7 +64,7 @@ LIMITES = dict(
     liquidez_min_usd=20_000,     # 8. liquidez mínima del pool
     max_operaciones_dia=20,      # 9. máximo de operaciones (compras+ventas) por día
     capital_pausa_usd=10.0,      # stop total: si el capital baja a $10 la mesa se pausa hasta que Fabian autorice
-    reserva_sol=0.03,            # reserva fija para comisiones; nunca se opera
+    reserva_sol=0.03,            # reserva de SOL para comisiones (DENTRO del tope de $15); nunca se opera
     stop_tiempo_h=4.0,           # stop por tiempo: a las 4 h, vender si P&L entre -5% y +5%
     stop_tiempo_banda_pct=5.0,
     puntaje_min=70,              # entrada solo con puntaje >= 70 y Guardián CLEARED
@@ -76,7 +76,9 @@ PESOS_PUNTAJE = dict(investigador=25, grafico=30, termometro=15, liquidez_volume
 BASE_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 BASE_DECIMALES = 6
 # Filtros del Guardián (Solana / RugCheck)
-GUARDIAN = dict(min_holders=100, max_insiders_pct=25.0, max_top10_pct=50.0,
+GUARDIAN = dict(min_holders=100, max_insiders_pct=25.0,
+                top10_bajo_pct=35.0,    # <=35%: riesgo bajo
+                top10_alto_pct=60.0,    # >35% y <=60%: moderado => CHALLENGED; >60%: alto => nunca CLEARED (REJECTED)
                 rc_score_max=60, rc_score_cuestionar=30)
 # Monitoreo EXIT/RUG por posición abierta
 RUG = dict(caida_liquidez_pct=50.0, dev_vende_pct=50.0)

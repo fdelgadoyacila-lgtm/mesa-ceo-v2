@@ -27,7 +27,7 @@ def ticket(**kw):
 
 
 def estado(**kw):
-    s = {"open_positions": [], "cash": 15.0}
+    s = {"open_positions": [], "cash": 13.14, "reserva_usd": 1.86}
     s.update(kw)
     return s
 
@@ -95,7 +95,7 @@ class TestTicket(unittest.TestCase):
 
     def test_orden_previa_sin_confirmar(self):
         s = estado(orden_pendiente={"firma": "abc"})
-        self.assertTrue(any("sin estado confirmado" in m for m in mesa.ejecutar(s, ticket(), 15)["motivos"]))
+        self.assertTrue(any("sin estado on-chain confirmado" in m for m in mesa.ejecutar(s, ticket(), 15)["motivos"]))
 
     def test_max_operaciones_dia(self):
         s = estado(); mesa.cuadre_del_dia(s)["operaciones"] = LIMITES["max_operaciones_dia"]

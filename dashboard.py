@@ -41,29 +41,51 @@ def generar(state, D, info):
     abierto = sum((p.get("valor_actual") or tz.valor_liq(p)) - p["cost_total"] * p["qty"] / p["qty_initial"] for p in ab)
     cerr = [p for p in state["closed_positions"] if p.get("ejec")]
     gan = [p for p in cerr if p["realized_pnl"] > 0]
+    per = [p for p in cerr if p["realized_pnl"] <= 0]
+    realizado = sum(p["realized_pnl"] for p in cerr)
     eq = tz.equity(state)
-    bm = {}
     try:
         bm = benchmark.resumen()
     except Exception as e:
         bm = {"error": str(e)}
     ks = pausa()
-    L = [f"# Mesa CEO v2 — Dashboard", f"Actualizado: {now:%Y-%m-%d %H:%M} (hora de Lima) · ronda {state['rounds']}", "",
+    cd = state.get("costos_detalle") or {}
+    fall = sum(1 for o in (state.get("ordenes") or {}).values() if o.get("estado") in ("FALLIDA", "EXPIRADA")) + d.get("fallidas", 0)
+    estado_mesa = ("STOP TOTAL (requiere a Fabian)" if state.get("stop_total") else "PAUSA (sin nuevas entradas)" if ks else
+                   "BLOQUEADA por pérdida diaria" if d["realizado_usd"] <= -LIMITES["perdida_diaria_max_usd"] else
+                   f"BLOQUEADA: {state['reserva_error']}" if state.get("reserva_error") else "ACTIVA")
+    L = ["# Mesa CEO v2 — Dashboard", f"Última ejecución: {now:%Y-%m-%d %H:%M} (hora de Lima) · ronda {state['rounds']} · última ronda procesada {state.get('ultima_ronda_procesada')}", "",
          "## Estado del sistema",
+         f"- Estado de la mesa: **{estado_mesa}**",
          f"- Modo: **{modo().upper()}** (real solo con MODO=real + secreto SOLANA_PRIVATE_KEY)",
-         f"- Kill switch: {ks or 'no'} · Stop total: {state.get('stop_total') or 'no'} · Pausa del Tesorero: {state.get('pausa') or 'no'}",
+         f"- PAUSA (sin entradas): {'ACTIVA' if ks else 'no'} · STOP TOTAL: {state.get('stop_total') or 'no'} · Pausa del Tesorero: {state.get('pausa') or 'no'}",
          f"- Orden pendiente de confirmar: {(state.get('orden_pendiente') or {}).get('firma') or 'ninguna'}",
          f"- Incidencias de la ronda: {'; '.join(info.get('errores') or []) or 'ninguna'}", "",
+         "## Capital (tope total $15 incluida la reserva de SOL)",
+         f"- **Capital total (patrimonio): ${eq:.3f}** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)",
+         f"- USDC disponible: ${state['cash']:.3f}",
+         f"- Reserva SOL: {state.get('reserva_sol', 0)} SOL ≈ ${state.get('reserva_usd', 0):.3f}",
+         f"- Posiciones (valor conservador): ${sum(tz.valor_liq(p) for p in ab):.3f}", "",
          "## P&L y riesgo",
-         f"- Capital (equity): **${eq:.3f}** de ${LIMITES['capital_max_usd']:.0f} · efectivo ${state['cash']:.3f}",
-         f"- Hoy: realizado ${d['realizado_usd']:+.3f} · abierto ${abierto:+.3f} · comisiones ${d['comisiones_usd']:.4f} · operaciones {d['operaciones']}/{LIMITES['max_operaciones_dia']} · órdenes fallidas {d['fallidas']}",
-         f"- Riesgo restante hoy: ${max(0, LIMITES['perdida_diaria_max_usd'] + min(0, d['realizado_usd'])):.2f} de pérdida antes del bloqueo · stop total si capital ≤ ${LIMITES['capital_pausa_usd']:.0f}",
-         f"- Operaciones cerradas (ejecutor): {len(cerr)} · ganadoras {len(gan)} · P&L neto ${sum(p['realized_pnl'] for p in cerr):+.3f} · drawdown máx {_dd(state.get('equity_curve', [])):.1%}",
-         f"- Benchmark: compra al azar ({bm.get('aleatorias_cerradas', 0)} cerradas) ${bm.get('aleatorias_pnl_usd', 0):+.3f} · mantener SOL ${bm.get('hold_sol_pnl_usd', 0):+.3f}"
+         f"- Hoy: realizado ${d['realizado_usd']:+.3f} · operaciones {d['operaciones']}/{LIMITES['max_operaciones_dia']} · fallidas {d['fallidas']}",
+         f"- Total realizado: **${realizado:+.3f}** · no realizado: **${abierto:+.3f}**",
+         f"- Riesgo restante hoy: ${max(0, LIMITES['perdida_diaria_max_usd'] + min(0, d['realizado_usd'])):.2f} antes del bloqueo · STOP TOTAL si patrimonio ≤ ${LIMITES['capital_pausa_usd']:.0f}",
+         f"- Drawdown máx: {_dd(state.get('equity_curve', [])):.1%} · actual {state.get('drawdown_actual', 0):.1%}",
+         f"- Operaciones cerradas: {len(cerr)} · ganadoras {len(gan)} · perdedoras {len(per)} · órdenes fallidas/expiradas {fall}", "",
+         "## Costos acumulados (por separado; el monto cotizado NO es el recibido)",
+         "| Concepto | USD |", "|---|---|",
+         f"| Comisión de red | {cd.get('comision_red_usd', 0):.5f} |", f"| Priority fee | {cd.get('priority_fee_usd', 0):.5f} |",
+         f"| Slippage (medido; en papel = 0, no existe fill real) | {cd.get('slippage_usd', 0):.5f} |",
+         f"| Price impact (ya incluido en la cotización) | {cd.get('price_impact_usd', 0):.5f} |",
+         f"| Apertura de cuenta de token (renta) | {cd.get('apertura_cuenta_token_usd', 0):.5f} |",
+         f"| Renta recuperada al cerrar cuenta | {cd.get('renta_recuperada_usd', 0):.5f} |",
+         f"| **Total entrada** | {cd.get('total_entrada_usd', 0):.5f} |", f"| **Total salida** | {cd.get('total_salida_usd', 0):.5f} |", "",
+         f"## Benchmark (papel, mismas cotizaciones reales de Jupiter)",
+         f"- Compra al azar ({bm.get('aleatorias_cerradas', 0)} cerradas): ${bm.get('aleatorias_pnl_usd', 0):+.3f} · mantener SOL (sobre $15): ${bm.get('hold_sol_pnl_usd', 0):+.3f}"
          + (f" (SOL ${bm['sol_inicio']:.2f} → ${bm['sol_ahora']:.2f})" if bm.get("sol_inicio") and bm.get("sol_ahora") else ""), "",
          "## Posiciones abiertas"]
     if ab:
-        L.append("| Token | Costo $ | Valor $ | P&L | Stop | Objetivo | Trailing | Liquidez | Estado |")
+        L.append("| Token | Costo $ | Valor conservador $ | P&L | Stop | Objetivo | Trailing | Liquidez | Estado |")
         L.append("|---|---|---|---|---|---|---|---|---|")
         for p in ab:
             rem = p["cost_total"] * p["qty"] / p["qty_initial"]
@@ -71,38 +93,44 @@ def generar(state, D, info):
                      f"{'activo' if p.get('trail_on') else 'no'} | ${p.get('liq_actual') or p.get('liq_entrada') or 0:,.0f} | {'ATASCADA' if p.get('atascada') else 'ok'} |")
     else:
         L.append("Ninguna.")
-    L += ["", "## Candidatos de la ronda", ", ".join(info.get("candidatos") or []) or "ninguno", "",
-          "## Veredictos del Guardián"]
-    g = RONDA["guardian"]
-    L += [f"- {t}: **{v}** — {r}" for t, v, r in g] or ["Sin revisiones esta ronda."]
+    L += ["", "## Candidatos de la ronda", ", ".join(info.get("candidatos") or []) or "ninguno", "", "## Veredictos del Guardián"]
+    L += [f"- {t}: **{v}** — {r}" for t, v, r in RONDA["guardian"]] or ["Sin revisiones esta ronda."]
     L += ["", "## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)"]
     L += [f"- {t}: **{dec}** — {m}" for t, dec, m in RONDA["decisiones"]] or ["Ninguna."]
-    L += ["", f"## Rechazos de hoy por motivo"]
+    L += ["", "## Rechazos de hoy por motivo"]
     rc = _rechazos_hoy(D, hoy)
     L += [f"- {k}: {v}" for k, v in rc.most_common(15)] or ["Ninguno."]
     if RONDA["alertas"]:
         L += ["", "## Alertas de la ronda"] + [f"- {a}" for a in RONDA["alertas"]]
-    open(os.path.join(RAIZ, "DASHBOARD.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    destino = os.environ.get("DASHBOARD_FILE", os.path.join(RAIZ, "DASHBOARD.md"))
+    tmp = destino + ".tmp"
+    open(tmp, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    os.replace(tmp, destino)
     registro.evento("ronda", ronda=state["rounds"], modo=modo(), equity=round(eq, 4), candidatos=info.get("candidatos"),
                     guardian=[list(x) for x in RONDA["guardian"]], decisiones=[list(x) for x in RONDA["decisiones"]],
                     rechazos_hoy=dict(rc), errores=info.get("errores"))
-    # cuadre diario (append-only): una línea por ronda con cambios
     huella = (d["dia"], round(d["realizado_usd"], 4), d["operaciones"], d["fallidas"], len(ab))
     if tuple(state.get("_ult_cuadre") or ()) != huella:
         registro.cuadre({"dia": d["dia"], "realizado_usd": round(d["realizado_usd"], 4), "abierto_usd": round(abierto, 4),
                          "comisiones_usd": round(d["comisiones_usd"], 5), "operaciones": d["operaciones"],
-                         "ordenes_fallidas": d["fallidas"], "posiciones_abiertas": len(ab), "equity": round(eq, 4)})
+                         "ordenes_fallidas": d["fallidas"], "posiciones_abiertas": len(ab), "equity": round(eq, 4),
+                         "costos_detalle": cd})
         state["_ult_cuadre"] = list(huella)
-    # alertas para el workflow (Issue de GitHub)
+    # ---- alertas para el workflow (Issue de GitHub)
     al = list(RONDA["alertas"])
-    if state.get("stop_total") and not state.get("_alerta_stop_total"):
-        al.append(f"**STOP TOTAL** — {state['stop_total']}: la mesa queda pausada hasta que Fabian autorice (borrar 'stop_total' en estado/estado.json)")
-        state["_alerta_stop_total"] = True
+    if state.get("stop_total") and state.get("_alerta_stop_total") != state["stop_total"]:
+        al.append(f"**STOP TOTAL / CAPITAL MÍNIMO** — {state['stop_total']}: la mesa no abre nuevas posiciones hasta que Fabian autorice (borrar 'stop_total' en estado.json de la rama `estado`)")
+        state["_alerta_stop_total"] = state["stop_total"]
     if d["realizado_usd"] <= -LIMITES["perdida_diaria_max_usd"] and state.get("_alerta_bloqueo") != d["dia"]:
-        al.append(f"**BLOQUEO DIARIO** — pérdida realizada ${-d['realizado_usd']:.2f} ≥ ${LIMITES['perdida_diaria_max_usd']:.0f}")
+        al.append(f"**PÉRDIDA DIARIA MÁXIMA** — pérdida realizada ${-d['realizado_usd']:.2f} ≥ ${LIMITES['perdida_diaria_max_usd']:.0f}; sin entradas hasta mañana")
         state["_alerta_bloqueo"] = d["dia"]
+    if (ks or None) != state.get("_alerta_pausa"):
+        al.append(f"**KILL SWITCH** — PAUSA {'ACTIVADA (sin nuevas entradas)' if ks else 'desactivada'}")
+        state["_alerta_pausa"] = ks or None
+    if len(RONDA["conexion"]) >= 2:
+        al.append("**PROBLEMAS DE CONEXIÓN** — " + "; ".join(RONDA["conexion"][:4])[:800])
     if info.get("errores"):
-        al.append("**ERROR** — " + "; ".join(info["errores"])[:1500])
+        al.append("**ERROR CRÍTICO** — " + "; ".join(info["errores"])[:1500])
     f = os.environ.get("ALERTA_FILE", os.path.join(RAIZ, "alerta_ronda.md"))
     if al:
         open(f, "w", encoding="utf-8").write(f"Ronda {state['rounds']} · {now:%Y-%m-%d %H:%M} Lima · modo {modo()}\n\n" + "\n".join(f"- {a}" for a in al) + "\n")

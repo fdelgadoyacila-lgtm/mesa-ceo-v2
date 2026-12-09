@@ -15,7 +15,8 @@ def valorar(pos):
     try:
         q = mesa.cotizar_venta(pos["contract"], pos["qty_raw"], int(LIMITES["slippage_max_pct"] * 100))
     except jupiter.ErrorJupiter as e:
-        registro.evento("error", donde="valorar_posicion", token=pos["token"], error=str(e))
+        import operativa
+        operativa.conexion("valorar_posicion", e)
         return None, None
     v = int(q["outAmount"]) / 10 ** BASE_DECIMALES
     return v, v / pos["qty"] if pos["qty"] else None

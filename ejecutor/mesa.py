@@ -57,16 +57,19 @@ def limites(state, t, equity_usd):
     """Límites duros. Devuelve lista de bloqueos (vacía = permitido)."""
     b = []
     d = cuadre_del_dia(state)
-    ks = pausa()
-    if ks == "total" or (ks and t["lado"] == "COMPRA"):
-        b.append(f"kill switch PAUSA={ks}")
+    if pausa() and t["lado"] == "COMPRA":
+        b.append("kill switch PAUSA activo: sin nuevas entradas")
+    if state.get("orden_pendiente"):
+        b.append(f"orden previa {state['orden_pendiente'].get('firma')} sin estado on-chain confirmado: no se envía otra")
     if t["lado"] == "VENTA":
-        return b                                       # salir siempre está permitido salvo PAUSA=total
+        return b                                       # salir siempre está permitido (PAUSA y STOP TOTAL solo frenan entradas)
     if state.get("stop_total"):
         b.append(f"STOP TOTAL activo ({state['stop_total']}): requiere autorización de Fabian")
     if equity_usd <= LIMITES["capital_pausa_usd"]:
-        state["stop_total"] = f"capital ${equity_usd:.2f} <= ${LIMITES['capital_pausa_usd']:.0f}"
+        state["stop_total"] = f"patrimonio ${equity_usd:.2f} <= ${LIMITES['capital_pausa_usd']:.0f}"
         b.append("STOP TOTAL: " + state["stop_total"])
+    if state.get("reserva_error") or state.get("reserva_usd") is None:
+        b.append(f"reserva de SOL no válida: {state.get('reserva_error') or 'no calculada'}")
     if d["realizado_usd"] <= -LIMITES["perdida_diaria_max_usd"] or state.get("perdida_dia_usd", 0) <= -LIMITES["perdida_diaria_max_usd"]:
         b.append(f"pérdida diaria >= ${LIMITES['perdida_diaria_max_usd']:.0f}: mesa bloqueada hasta mañana")
     if d["operaciones"] >= LIMITES["max_operaciones_dia"]:
@@ -75,10 +78,11 @@ def limites(state, t, equity_usd):
     if len(abiertas) >= LIMITES["max_posiciones"]:
         b.append(f"máximo {LIMITES['max_posiciones']} posiciones")
     expo = sum(p.get("cost_total", 0) for p in abiertas)
-    if expo + t["monto_usd"] > LIMITES["capital_max_usd"] + 1e-9:
-        b.append(f"capital: exposición ${expo:.2f} + ${t['monto_usd']:.2f} > ${LIMITES['capital_max_usd']:.0f}")
-    if state.get("orden_pendiente"):
-        b.append(f"orden previa {state['orden_pendiente'].get('firma')} sin estado confirmado")
+    res = state.get("reserva_usd") or 0.0
+    if expo + t["monto_usd"] + res > LIMITES["capital_max_usd"] + 1e-9:
+        b.append(f"capital: exposición ${expo:.2f} + ${t['monto_usd']:.2f} + reserva SOL ${res:.2f} > ${LIMITES['capital_max_usd']:.0f}")
+    if t["monto_usd"] > state.get("cash", 0.0) + 1e-9:
+        b.append(f"USDC disponible ${state.get('cash', 0.0):.2f} < monto ${t['monto_usd']:.2f}")
     if modo() == "real":
         b += _limites_wallet(t)
     return b
@@ -137,15 +141,83 @@ def _cotizacion_ok(t):
     return m
 
 
-def _precio_sol():
-    try:
-        return jupiter.precio_usd([SOL_MINT]).get(SOL_MINT, {}).get("usd")
-    except Exception:
+PERSISTIR = [None]      # ronda.py registra aquí una función que guarda el estado (escritura atómica) tras enviar/confirmar órdenes
+
+
+def _persistir():
+    if PERSISTIR[0]:
+        PERSISTIR[0]()
+
+
+def _ordenes(state):
+    return state.setdefault("ordenes", {})
+
+
+def desglose(q, sw, lado, crea_ata, sol_usd, notional_usd, fee_real_lamports=None, recibido_raw=None):
+    """Costos por separado. Los importes de la cotización NO son lo recibido: 'recibido' solo existe en modo real."""
+    sol = sol_usd or 0.0
+    base_l = jupiter.FEE_BASE_LAMPORTS
+    prio_l = int(sw.get("prioritizationFeeLamports") or 0)
+    if fee_real_lamports is not None:
+        prio_l = max(0, fee_real_lamports - base_l)
+    impacto = float(q.get("priceImpactPct") or 0) * notional_usd
+    slip = 0.0
+    if recibido_raw is not None and int(q["outAmount"]) > 0:
+        slip = max(0.0, 1 - recibido_raw / int(q["outAmount"])) * notional_usd
+    d = {"comision_red_usd": base_l / 1e9 * sol, "priority_fee_usd": prio_l / 1e9 * sol, "slippage_usd": slip,
+         "price_impact_usd": impacto, "apertura_cuenta_token_usd": jupiter.RENTA_ATA_SOL * sol if crea_ata else 0.0,
+         "renta_recuperada_usd": 0.0, "slippage_real_medido": recibido_raw is not None}
+    d["total_usd"] = sum(d[k] for k in ("comision_red_usd", "priority_fee_usd", "slippage_usd", "price_impact_usd", "apertura_cuenta_token_usd"))
+    d["lado"] = lado
+    return d
+
+
+def recuperar(state):
+    """Recuperación tras un fallo: reconcilia la orden pendiente con el estado on-chain. Devuelve texto o None."""
+    op = state.get("orden_pendiente")
+    if not op:
         return None
+    try:
+        est, err = jupiter.estado_firma(op["firma"])
+    except Exception as e:
+        registro.evento("error", donde="recuperar", error=str(e))
+        return f"orden pendiente {op['firma']}: no se pudo consultar ({e}); se mantiene el bloqueo"
+    o = _ordenes(state).setdefault(op["ticket"], {})
+    if est == "confirmada":
+        o["estado"] = "EJECUTADA"; state["orden_pendiente"] = None
+        state.setdefault("requiere_conciliar", []).append(op)
+    elif est == "fallida":
+        o["estado"] = "FALLIDA"; state["orden_pendiente"] = None
+    elif est == "desconocida":
+        ub = op.get("ultimo_bloque")
+        try:
+            vencida = ub and rpc.llamar("getBlockHeight", [{"commitment": "confirmed"}]) > ub
+        except Exception:
+            vencida = False
+        if vencida:
+            o["estado"] = "EXPIRADA"; state["orden_pendiente"] = None
+    registro.evento("recuperacion", orden=op, estado_onchain=est)
+    return f"orden pendiente {op['firma']} reconciliada: {est}"
+
+
+def estado_posicion_onchain(pos, qty_raw):
+    """Consulta on-chain si la posición sigue abierta. ('abierta'|'cerrada'|'simulada'|'desconocida', saldo_raw)."""
+    if modo() != "real":
+        return "simulada", None        # papel: la posición vive solo en el estado; no hay saldo on-chain
+    pk = wallet_pubkey()
+    try:
+        bal = rpc.tokens_de(pk).get(pos["contract"], (0, 0))[0]
+    except Exception as e:
+        registro.evento("error", donde="estado_posicion_onchain", token=pos.get("token"), error=str(e))
+        return "desconocida", None
+    return ("abierta" if bal >= qty_raw * 0.999 else "cerrada" if bal == 0 else "parcial"), bal
 
 
 def ejecutar(state, t, equity_usd):
-    """Ejecuta UN ticket. Devuelve dict con estado EJECUTADA (papel/real) | DEVUELTO | FALLIDA | ATASCADA."""
+    """Ejecuta UN ticket. Devuelve dict con estado EJECUTADA (papel/real) | DEVUELTO | FALLIDA | PENDIENTE."""
+    prev = _ordenes(state).get(t.get("id"))
+    if prev and prev.get("estado") in ("EJECUTADA", "ENVIADA", "PENDIENTE"):
+        return _devolver(t, [f"orden duplicada: el ticket {t['id']} ya figura {prev['estado']} (idempotencia)"])
     m = verificar_ticket(t)
     if not m:
         m = _cotizacion_ok(t)
@@ -154,7 +226,17 @@ def ejecutar(state, t, equity_usd):
     b = limites(state, t, equity_usd)
     if b:
         return _devolver(t, b)
-    return _enviar(state, t, t["cotizacion"])
+    r = _enviar(state, t, t["cotizacion"])
+    _ordenes(state)[t["id"]] = {"estado": r["estado"], "lado": t["lado"], "token": t["token"], "firma": r.get("firma"),
+                                "ts": time.time()}
+    return r
+
+
+def _precio_sol():
+    try:
+        return jupiter.precio_usd([SOL_MINT]).get(SOL_MINT, {}).get("usd")
+    except Exception:
+        return None
 
 
 def _enviar(state, t, q):
@@ -170,17 +252,20 @@ def _enviar(state, t, q):
         return {"estado": "FALLIDA", "motivos": [str(e)]}
     crea_ata = t["lado"] == "COMPRA" and not t.get("ata_existe")
     cr = jupiter.costos_red(sw, crea_ata, sol_usd)
+    notional = t["monto_usd"] if t["lado"] == "COMPRA" else int(q["outAmount"]) / 10 ** BASE_DECIMALES
+    dg = desglose(q, sw, t["lado"], crea_ata, sol_usd, notional)
     base_reg = dict(ticket=t["id"], token=t["token"], mint=t["mint"], lado=t["lado"], modo=md, in_raw=q["inAmount"],
-                    out_raw=q["outAmount"], out_min_raw=q["otherAmountThreshold"], price_impact_pct=float(q.get("priceImpactPct") or 0) * 100,
-                    slippage_bps=q["slippageBps"], ruta=[r["swapInfo"].get("label") for r in q.get("routePlan", [])],
-                    costos_red=cr, sol_usd=sol_usd)
+                    monto_cotizado_out_raw=q["outAmount"], out_min_raw=q["otherAmountThreshold"],
+                    price_impact_pct=float(q.get("priceImpactPct") or 0) * 100, slippage_bps=q["slippageBps"],
+                    ruta=[r["swapInfo"].get("label") for r in q.get("routePlan", [])], costos_red=cr, desglose_costos=dg, sol_usd=sol_usd)
     if md != "real":
         d["operaciones"] += 1
         d["comisiones_usd"] += cr["total_usd"]
-        registro.evento("operacion", **base_reg, estado="EJECUTADA_PAPEL",
-                        nota="cifras = cotización real de Jupiter; nada enviado a la red")
+        registro.evento("operacion", **base_reg, monto_recibido_out_raw=None, estado="EJECUTADA_PAPEL",
+                        nota="PAPEL: las cifras son la cotización real de Jupiter; NO hay monto recibido real; nada enviado a la red")
         return {"estado": "EJECUTADA", "modo": "papel", "in_raw": int(q["inAmount"]), "out_raw": int(q["outAmount"]),
-                "costos_red": cr, "price_impact_pct": base_reg["price_impact_pct"], "firma": None}
+                "cotizado_out_raw": int(q["outAmount"]), "recibido_out_raw": None, "costos_red": cr, "desglose": dg,
+                "price_impact_pct": base_reg["price_impact_pct"], "firma": None}
     # ---- real
     mints = [BASE_MINT, t["mint"]]
     sal = t["mint"] if t["lado"] == "COMPRA" else BASE_MINT
@@ -191,44 +276,56 @@ def _enviar(state, t, q):
         registro.evento("error", donde="firmar_y_enviar", ticket=t["id"], error=f"{type(e).__name__}: {e}")
         return {"estado": "FALLIDA", "motivos": [f"{type(e).__name__}: {e}"], "confirmado_no_enviado": True}
     state["orden_pendiente"] = {"firma": firma, "ticket": t["id"], "ultimo_bloque": sw.get("lastValidBlockHeight")}
+    _ordenes(state)[t["id"]] = {"estado": "ENVIADA", "lado": t["lado"], "token": t["token"], "firma": firma, "ts": time.time()}
+    _persistir()          # la orden enviada se guarda ANTES de esperar la confirmación (recuperación tras un fallo)
     est, err = jupiter.confirmar(firma, sw.get("lastValidBlockHeight"))
     if est in ("confirmada", "fallida", "expirada"):
         state["orden_pendiente"] = None
     if est != "confirmada":
         d["fallidas"] += 1
         registro.evento("operacion", **base_reg, estado=est.upper(), firma=firma, error=err)
+        _persistir()
         return {"estado": "FALLIDA" if est != "desconocida" else "PENDIENTE", "motivos": [f"orden {est}: {err}"], "firma": firma,
                 "confirmado_no_ejecutado": est in ("fallida", "expirada")}
     res = jupiter.resultado_real(firma, pk, mints)
     d["operaciones"] += 1
-    fee_usd = res["fee_lamports"] / 1e9 * (sol_usd or 0) + (cr["renta_ata_sol"] * (sol_usd or 0))
-    d["comisiones_usd"] += fee_usd
     inn = -res["delta_tokens_raw"][BASE_MINT] if t["lado"] == "COMPRA" else -res["delta_tokens_raw"][t["mint"]]
     out = res["delta_tokens_raw"][t["mint"]] if t["lado"] == "COMPRA" else res["delta_tokens_raw"][BASE_MINT]
-    registro.evento("operacion", **base_reg, estado="EJECUTADA_REAL", firma=firma, resultado_real=res)
-    return {"estado": "EJECUTADA", "modo": "real", "in_raw": inn, "out_raw": out, "firma": firma,
+    dg = desglose(q, sw, t["lado"], crea_ata, sol_usd, notional, fee_real_lamports=res["fee_lamports"], recibido_raw=out)
+    fee_usd = res["fee_lamports"] / 1e9 * (sol_usd or 0) + dg["apertura_cuenta_token_usd"]
+    d["comisiones_usd"] += fee_usd
+    registro.evento("operacion", **base_reg, monto_recibido_out_raw=out, desglose_real=dg, estado="EJECUTADA_REAL", firma=firma, resultado_real=res)
+    _persistir()
+    return {"estado": "EJECUTADA", "modo": "real", "in_raw": inn, "out_raw": out, "cotizado_out_raw": int(q["outAmount"]),
+            "recibido_out_raw": out, "firma": firma, "desglose": dg,
             "costos_red": dict(cr, total_usd=fee_usd, fee_real_lamports=res["fee_lamports"]),
             "price_impact_pct": base_reg["price_impact_pct"]}
 
 
 def vender_con_reintentos(state, t, equity_usd):
-    """Solo salidas: hasta 3 intentos con slippage 3%, 6%, 10%. Antes de cada reintento confirma que la orden
-    previa NO se ejecutó on-chain. Si no se puede vender => ATASCADA (alerta)."""
+    """Solo salidas: hasta 3 intentos con slippage 3%, 6% y 10%. ANTES de cada intento: (1) estado on-chain de la orden previa,
+    (2) la posición sigue abierta on-chain, (3) cotización nueva. Si no se puede vender => ATASCADA (alerta)."""
     ultimo = None
     for i, bps in enumerate(LIMITES["reintentos_venta_slippage_bps"]):
-        if i > 0 and ultimo and ultimo.get("firma") and not ultimo.get("confirmado_no_ejecutado"):
+        if ultimo and ultimo.get("firma") and not ultimo.get("confirmado_no_ejecutado"):
             est, _ = jupiter.estado_firma(ultimo["firma"])
             if est == "confirmada":
                 return dict(ultimo, estado="EJECUTADA", nota="la orden previa sí se confirmó on-chain")
-            if est not in ("fallida",):
+            if est != "fallida":
                 return {"estado": "PENDIENTE", "motivos": [f"orden previa en estado '{est}': no se reintenta"]}
+        pos_est, bal = estado_posicion_onchain({"contract": t["mint"], "token": t["token"]}, int(t["qty_raw"]))
+        if pos_est == "cerrada":
+            registro.evento("alerta", tipo_alerta="VENTA_YA_EJECUTADA", ticket=t["id"], token=t["token"], saldo_raw=bal)
+            return {"estado": "PENDIENTE", "motivos": ["on-chain ya no hay saldo del token: la posición no sigue abierta; conciliar manualmente"]}
+        if pos_est == "desconocida":
+            return {"estado": "PENDIENTE", "motivos": ["no se pudo consultar el estado on-chain: no se reintenta"]}
         try:
-            q = cotizar_venta(t["mint"], t["qty_raw"], bps)
+            q = cotizar_venta(t["mint"], t["qty_raw"], bps)      # cotización NUEVA en cada intento
         except jupiter.ErrorJupiter as e:
             registro.evento("error", donde="cotizar_venta", ticket=t["id"], intento=i + 1, slippage_bps=bps, error=str(e))
             ultimo = {"estado": "FALLIDA", "motivos": [str(e)]}
             continue
-        tt = dict(t, slippage_max_bps=bps, cotizacion=q)
+        tt = dict(t, id=f"{t['id']}-i{i + 1}", slippage_max_bps=bps, cotizacion=q)
         r = ejecutar(state, tt, equity_usd)
         r["intento"], r["slippage_bps"] = i + 1, bps
         if r["estado"] in ("EJECUTADA", "DEVUELTO", "PENDIENTE"):

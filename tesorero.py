@@ -14,12 +14,20 @@ def parse(s):
 
 
 def valor_liq(p, px=None):
+    if p.get("ejec") and px is None:
+        # valor conservador: cotización REAL de venta de Jupiter (ya incluye price impact) menos costo estimado de salida.
+        # Si aún no hay cotización de esta posición, se valora al costo restante menos 5% (nunca por encima de lo pagado).
+        va = p.get("valor_actual")
+        if va is None:
+            va = p["cost_total"] * p["qty"] / p["qty_initial"] * 0.95
+        return max(0.0, va - p["gas_out"])
     px = px or p.get("last_price") or p["entry_price"]
     return max(0.0, p["qty"] * px * (1 - p["slip_out"]) * (1 - p["sell_tax"]) - p["gas_out"])
 
 
 def equity(state):
-    return state["cash"] + sum(valor_liq(p) for p in state["open_positions"])
+    """Patrimonio = USDC + reserva de SOL (en USD) + valor conservador de las posiciones (tras costos de salida)."""
+    return state["cash"] + state.get("reserva_usd", 0.0) + sum(valor_liq(p) for p in state["open_positions"])
 
 
 def pnl_no_realizado(p):

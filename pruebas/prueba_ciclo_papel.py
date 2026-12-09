@@ -37,6 +37,9 @@ def main():
             "temporalidad": "5m", "rr": 2.5, "atr_pct": 0.01}
     guard = {"veredicto": "CLEARED", "resumen": "prueba", "flags": [], "evidencia": {}, "riesgo_venta": False}
     state = {"open_positions": [], "closed_positions": [], "cash": 15.0, "costos": {"gas": 0, "slippage": 0, "impuestos": 0}}
+    import gobierno
+    from ejecutor import mesa
+    gobierno.preparar_capital(state, mesa._precio_sol())      # reserva de SOL dentro del tope de $15
     pos, fallo = tz.abrir(state, None, c, plan, "A", 5.0, {}, now, 1, guard, c["inv"], "meme", None, None)
     L = [f"# Ciclo en papel — {now.astimezone(registro.LIMA):%Y-%m-%d %H:%M:%S} (Lima) · modo {modo()}", ""]
     if fallo:
@@ -49,7 +52,11 @@ def main():
         L.append(f"- EXIT/RUG: valor ejecutable ${pos.get('valor_actual', 0):.4f} (P&L {pos.get('pnl_pct', 0):+.2%}) · liquidez ${pos.get('liq_actual') or 0:,.0f} · motivo de venta: {mot or 'ninguno'}")
         e, cerrada = tz.vender(state, pos, 1.0, pxe, datetime.now(timezone.utc), "venta de prueba (cierre del ciclo)")
         L.append(f"- VENTA: {e['lado']} · recibido neto ${e['size']:.4f} · costos ${e['costos']:.5f} · P&L neto ${e['pnl']:+.4f} · cerrada={cerrada}")
-        L.append(f"- Efectivo final ${state['cash']:.4f} (inicial $15.0000) · operaciones del día {state['ejecutor']['operaciones']} · comisiones ${state['ejecutor']['comisiones_usd']:.5f}")
+        L.append(f"- Efectivo final ${state['cash']:.4f} (USDC inicial ${15.0 - state['reserva_usd']:.4f} + reserva SOL ${state['reserva_usd']:.4f} = $15) · operaciones del día {state['ejecutor']['operaciones']} · comisiones ${state['ejecutor']['comisiones_usd']:.5f}")
+    cd = state.get("costos_detalle") or {}
+    L.append("- Costos acumulados por separado (USD): " + ", ".join(f"{k.replace('_usd', '')} {v:.5f}" for k, v in cd.items()))
+    op = [x for x in registro.leer() if x["tipo"] == "operacion"]
+    L.append("- Cotizado vs recibido: " + "; ".join(f"{x['lado']} cotizado {x['monto_cotizado_out_raw']} / recibido {x.get('monto_recibido_out_raw')} (papel: sin fill real)" for x in op))
     evs = registro.leer()
     L += ["", f"Eventos registrados (append-only): {len(evs)} → " + ", ".join(sorted({x['tipo'] for x in evs}))]
     open(os.path.join(RAIZ, "pruebas", "resultado_ciclo_papel.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")

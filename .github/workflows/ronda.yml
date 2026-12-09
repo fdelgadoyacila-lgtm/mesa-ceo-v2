@@ -2,12 +2,12 @@ name: Mesa CEO v2 - ronda
 
 on:
   schedule:
-    - cron: "*/5 * * * *"      # GitHub puede retrasar u omitir ejecuciones programadas (ver README)
+    - cron: "*/5 * * * *"      # GitHub puede retrasar u omitir ejecuciones programadas: NO es vigilancia en tiempo real
   workflow_dispatch:
 
 permissions:
-  contents: write              # commit del estado/registro
-  issues: write                # alertas (Issue) ante stop, error, bloqueo o posición atascada
+  contents: write              # push de la rama de estado
+  issues: write                # alertas (Issue)
 
 concurrency:
   group: mesa-ceo-ronda
@@ -18,41 +18,70 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      MODO: ${{ vars.MODO || 'papel' }}          # real SOLO si la variable MODO=real Y existe el secreto SOLANA_PRIVATE_KEY
+      MODO: ${{ vars.MODO || 'papel' }}          # real SOLO si MODO=real Y existe el secreto SOLANA_PRIVATE_KEY
       WALLET_PUBKEY: ${{ vars.WALLET_PUBKEY }}
-      PAUSA: ${{ vars.PAUSA }}                    # kill switch: 1 = no compra · total = no compra ni vende
+      PAUSA: ${{ vars.PAUSA }}                    # kill switch: 1 = sin nuevas entradas (las salidas siguen)
+      STOP_TOTAL: ${{ vars.STOP_TOTAL }}          # 1 = STOP TOTAL manual (el automático vive en el estado)
       ALERTA_FILE: /tmp/alerta_ronda.md
+      MESA_DIR: ${{ github.workspace }}/estado_wt/estado
+      MESA_REGISTRO: ${{ github.workspace }}/estado_wt/registro
+      DASHBOARD_FILE: ${{ github.workspace }}/estado_wt/DASHBOARD.md
       PYTHONUNBUFFERED: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4                 # código (main)
+      - name: Preparar rama de estado (persistencia fuera de main)
+        run: |
+          git config user.name "mesa-ceo-bot"
+          git config user.email "mesa-ceo-bot@users.noreply.github.com"
+          git fetch origin estado:refs/remotes/origin/estado 2>/dev/null || true
+          if git rev-parse --verify -q refs/remotes/origin/estado >/dev/null; then
+            git worktree add estado_wt -B estado origin/estado
+          else
+            git worktree add --detach estado_wt
+            git -C estado_wt checkout -q --orphan estado
+            git -C estado_wt rm -rq --cached . || true
+            find estado_wt -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            echo "Rama de estado de la Mesa CEO v2 (generada por Actions)." > estado_wt/LEEME.md
+            git -C estado_wt add LEEME.md && git -C estado_wt commit -q -m "inicializa rama de estado"
+          fi
+          mkdir -p estado_wt/estado estado_wt/registro
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Pruebas de seguridad (anti-transferencias y tickets)
-        run: python -m unittest tests.test_sin_transferencias tests.test_seguridad tests.test_ticket
+      - name: Pruebas de seguridad
+        run: python -m unittest discover -s tests -p "test_*.py"
       - name: Ronda
         env:
-          SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}   # vacío hasta que Fabian lo cargue; sin él, siempre papel
+          SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}   # vacío hasta que Fabian lo cargue; sin él siempre es papel
         run: python ronda.py --perfil agresivo | tee /tmp/ronda.txt
-      - name: Guardar estado y registro
+      - name: Guardar estado en la rama estado
+        id: persistir
         if: always()
         run: |
-          git config user.name "mesa-ceo-bot"
-          git config user.email "mesa-ceo-bot@users.noreply.github.com"
-          git add estado registro DASHBOARD.md || true
+          cd estado_wt
+          git add -A
           if ! git diff --cached --quiet; then
             git commit -q -m "ronda $(TZ=America/Lima date '+%Y-%m-%d %H:%M') Lima [${MODO}]"
-            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi
+          for i in 1 2 3 4; do
+            git push -q origin HEAD:estado && exit 0
+            git pull -q --rebase origin estado || true
+            sleep $((i * 5))
+          done
+          echo "No se pudo escribir la rama estado" >&2; exit 1
       - name: Alerta (Issue)
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          ESTADO_PERSISTENCIA: ${{ steps.persistir.outcome }}
+          ESTADO_JOB: ${{ job.status }}
         run: |
-          if [ ! -s "$ALERTA_FILE" ] && [ "${{ job.status }}" != "failure" ]; then exit 0; fi
-          [ -s "$ALERTA_FILE" ] || echo "- **ERROR** — la ronda falló: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > "$ALERTA_FILE"
+          touch "$ALERTA_FILE"
+          if [ "$ESTADO_PERSISTENCIA" = "failure" ]; then echo "- **FALLO DE PERSISTENCIA** — no se pudo guardar el estado en la rama \`estado\` (${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})" >> "$ALERTA_FILE"; fi
+          if [ "$ESTADO_JOB" = "failure" ] && ! grep -q "ERROR" "$ALERTA_FILE"; then echo "- **ERROR CRÍTICO** — la ronda falló: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> "$ALERTA_FILE"; fi
+          [ -s "$ALERTA_FILE" ] || exit 0
           gh label create alerta-mesa --color B60205 --description "Alertas automáticas de la Mesa CEO" 2>/dev/null || true
           n=$(gh issue list --label alerta-mesa --state open --json number --jq '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --body-file "$ALERTA_FILE";

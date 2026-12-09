@@ -9,8 +9,8 @@ El modo `real` solo se activa si la variable `MODO=real` **y** existe el secreto
 2. **El Investigador** (`investigador.py` + `gobierno.evidencia_en_contra`): hechos, **evidencia en contra** y **condición de invalidación**.
 3. **El Gráfico** (`grafico.py`, `estrategias.py`): plan técnico (estrategia sin cambios).
 4. **El Termómetro**: `estado/sentimiento.json` (si no hay dato → puntaje neutro).
-5. **El Guardián** (`guardian.py`): RugCheck + filtros (holders mín. 100, insiders ≤25%, top10 sin LP ≤50%, score RugCheck) →
-   **CLEARED / CHALLENGED / REJECTED**. Rechazos contados por motivo (`estado/rejections.csv`, dashboard).
+5. **El Guardián** (`guardian.py`): RugCheck + filtros (holders mín. 100, insiders ≤25%, top10 sin LP, score RugCheck) →
+   **CLEARED / CHALLENGED / REJECTED**. Top 10: ≤35% bajo (CLEARED posible) · >35% y ≤60% moderado ⇒ CHALLENGED · >60% ⇒ REJECTED (nunca CLEARED). Holders <100 ⇒ REJECTED. **Un dato desconocido (holders, top10, score, RugCheck caído) nunca cuenta como seguro**: ⇒ CHALLENGED o REJECTED. Un puntaje alto nunca anula un rechazo; el Tesorero no autoriza lo que el Guardián no aprobó. Rechazos contados por motivo (`estado/rejections.csv`, dashboard).
 6. **Puntaje 0–100** (`gobierno.puntaje`): Investigador 25 · Gráfico 30 · Termómetro 15 · liquidez/volumen 30.
    Solo se entra con **≥70 y Guardián CLEARED**. Puntaje y desglose quedan en `registro/eventos.jsonl`.
 7. **El Tesorero** (`tesorero.py` + `gobierno.tesorero_revisar`): **solo reduce o rechaza**; bloquea la mesa por pérdida diaria.
@@ -25,7 +25,8 @@ evidencia vencida (>15 min) o API caída ⇒ no se opera (no operar es válido).
 Capital máx **$15** · máx **$5** por operación · máx **2** posiciones · pérdida diaria máx **$2** (bloquea hasta el día siguiente, Lima) ·
 slippage/impacto máx **3%** · stop **−15%** · al llegar a **+30%** se activa **trailing 10%** · liquidez mín **$20k** · máx **20** operaciones/día ·
 **stop por tiempo**: a las 4 h si el P&L está entre −5% y +5% · **stop total**: si el capital baja a **$10** la mesa se pausa hasta que Fabian autorice ·
-capital base **USDC** (compras USDC→token, ventas token→USDC) con **reserva fija de 0.03 SOL** para comisiones que nunca se opera.
+capital base **USDC** (compras USDC→token, ventas token→USDC). **El tope de $15 INCLUYE la reserva de SOL (0.03 SOL, nunca se opera)**: el USDC operativo es ≈ $15 − reserva; si la reserva no cabe, no se opera. Patrimonio = USDC + reserva SOL + valor conservador de las posiciones (cotización real de venta de Jupiter − costo de salida). El capital nunca aumenta solo.
+**PAUSA** (variable/archivo `PAUSA`): sin nuevas entradas, las salidas siguen. **STOP TOTAL** (patrimonio ≤ $10 o variable `STOP_TOTAL`): queda en el estado, sin nuevas entradas hasta que Fabian lo borre; es un mecanismo separado.
 En modo real, si la wallet vale más de $16.50 el Ejecutor **se niega a operar** (protege contra usar la wallet principal).
 
 ## Ejecución (Jupiter, gratis)
@@ -50,16 +51,15 @@ del plan del Tesorero (stop del plan, parcial, objetivo, invalidación, time sto
 > que se intenta en la siguiente ronda. La pérdida real puede ser mayor que −15% (incluso −100%).
 
 ## Registro (append-only, versionado)
-`registro/eventos.jsonl` (decisiones, puntajes, tickets, cotizaciones, operaciones, salidas, errores, alertas, resumen de cada ronda) ·
+`registro/eventos.jsonl` (en la rama `estado`; decisiones, puntajes, tickets, cotizaciones, operaciones, salidas, errores, alertas, resumen de cada ronda) ·
 `registro/lecciones.jsonl` (supuesto que falló y qué bloquear la próxima vez) · `registro/cuadre_diario.jsonl` (realizado, abierto, comisiones,
-órdenes fallidas) · `estado/` (estado.json, journal.csv, rejections.csv, rondas.jsonl, benchmark.json). Se usa JSONL en vez de DuckDB para no
-añadir dependencias ni archivos binarios al commit de cada ronda.
+órdenes fallidas) · `estado/` (estado.json, journal.csv, rejections.csv, rondas.jsonl, benchmark.json). Costos por separado (comisión de red, priority fee, slippage, price impact, apertura de cuenta de token, renta recuperada, totales de entrada/salida) en cada evento `operacion`/`salida` y en el dashboard; en papel el 'monto recibido' es `null` (solo existe la cotización). Se usa JSONL en vez de DuckDB para no
+añadir dependencias ni archivos binarios.
 **Benchmark en papel** (`benchmark.py`): por cada entrada, compra al azar de un candidato de la misma ronda con el mismo monto, y mantener SOL.
 **`DASHBOARD.md`** se regenera en cada ronda.
 
 ## GitHub Actions (`.github/workflows/ronda.yml`)
-Cron `*/5` + `workflow_dispatch`, `concurrency` (sin solapes), pruebas de seguridad antes de cada ronda, commit de `estado/`, `registro/` y
-`DASHBOARD.md`, y alerta por **Issue** (etiqueta `alerta-mesa`; GitHub avisa por email) ante stop, error, bloqueo o posición atascada.
+Cron `*/5` + `workflow_dispatch`, `concurrency` (sin solapes), todos los tests antes de cada ronda. **El estado vive en la rama `estado`** (no en `main`): `estado/`, `registro/` y `DASHBOARD.md`, con escritura atómica (tmp+fsync+replace), `ultima_ronda_procesada`, marcador `ronda_en_curso` y recuperación de la orden pendiente tras un fallo, e idempotencia por id de orden único (`C-R<ronda>-<mint>`, `V-R<ronda>-…`). Alertas por **Issue** (etiqueta `alerta-mesa`; GitHub avisa por email): stop ejecutado, error crítico, pérdida diaria, capital mínimo/STOP TOTAL, posición atascada, problemas de conexión, fallo de persistencia y kill switch.
 
 **Avisos honestos:**
 - GitHub **puede retrasar u omitir** ejecuciones programadas (sobre todo en horas pico); `*/5` es "como mucho cada 5 min", no garantizado.
@@ -70,13 +70,23 @@ Cron `*/5` + `workflow_dispatch`, `concurrency` (sin solapes), pruebas de seguri
   los workflows al agotar el cupo; con método de pago revisa tu presupuesto de Actions para no generar cobros.
 
 ## Pasos para activar el modo real (NO hechos; requieren autorización expresa de Fabian)
+0. (Antes de todo) el push del código a `main`, ver abajo.
 1. Crear en Phantom una **wallet nueva** exclusiva para la mesa (nunca la principal).
-2. Fondearla con **≤ $15 en USDC + 0.03–0.05 SOL** para comisiones.
+2. Fondearla con **≤ $15 de valor total, INCLUYENDO ≥0.03 SOL de reserva** (p. ej. ≈ $13 en USDC + 0.03 SOL).
 3. En GitHub → Settings → Secrets and variables → Actions: secreto **`SOLANA_PRIVATE_KEY`** (clave base58 de esa wallet) y variable
    **`WALLET_PUBKEY`** (su dirección pública).
-4. Variable **`MODO=real`**. Para frenar: variable `PAUSA=1` (no compra) o `PAUSA=total` (no compra ni vende), o archivo `PAUSA`.
+4. Variable **`MODO=real`**. Para frenar: variable `PAUSA=1` (sin nuevas entradas, las salidas siguen) o `STOP_TOTAL=1`.
 5. Riesgo de custodia: quien tenga la clave (o acceso de escritura al repo/workflows) puede mover esos fondos. Los secretos de GitHub
    están cifrados, pero un workflow modificado podría leerlos: no des acceso de escritura al repo a nadie y activa 2FA en GitHub.
+
+## Activar Actions (push pendiente)
+```
+git clone <este bundle>:  git clone mesa-ceo-v2.bundle mesa-ceo-v2 && cd mesa-ceo-v2
+git remote add origin https://github.com/fdelgadoyacila-lgtm/mesa-ceo-v2.git
+gh auth login            # o un token con permiso de escritura
+git push --force-with-lease -u origin main      # reemplaza el README de 60 bytes; la rama `estado` la crea el workflow
+```
+Luego: Settings → Actions → General → Workflow permissions = *Read and write*; Actions → «Mesa CEO v2 - ronda» → *Run workflow*; revisa la rama `estado`.
 
 ## Comandos locales
 ```

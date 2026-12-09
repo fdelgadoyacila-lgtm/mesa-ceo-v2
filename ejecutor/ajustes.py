@@ -24,14 +24,11 @@ def wallet_pubkey():
 
 
 def pausa():
-    """Kill switch. Variable PAUSA=1 (o archivo PAUSA en la raíz del repo) => no compra.
-    PAUSA=total (o el archivo contiene 'total') => no compra NI vende."""
+    """PAUSA (kill switch): impide NUEVAS ENTRADAS. Las salidas de posiciones abiertas siguen permitidas.
+    Variable PAUSA=1 o archivo PAUSA en la raíz del repo. Es un mecanismo SEPARADO de STOP TOTAL
+    (STOP TOTAL vive en el estado, es permanente y solo Fabian lo reactiva)."""
     v = os.environ.get("PAUSA", "").strip().lower()
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    f = os.path.join(raiz, "PAUSA")
-    if os.path.exists(f):
-        txt = open(f, encoding="utf-8").read().strip().lower()
-        v = "total" if "total" in txt else (v or "1")
-    if v in ("", "0", "no", "false"):
-        return None
-    return "total" if v == "total" else "entradas"
+    if os.path.exists(os.path.join(raiz, "PAUSA")):
+        v = v or "1"
+    return None if v in ("", "0", "no", "false") else "entradas"

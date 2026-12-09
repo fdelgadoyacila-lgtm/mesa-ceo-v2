@@ -8,7 +8,22 @@ from config import BASE_DECIMALES, LIMITES
 from ejecutor import jupiter, mesa, registro
 from ejecutor.ajustes import SOL_MINT, modo
 
-RONDA = {"guardian": [], "candidatos": [], "decisiones": [], "alertas": []}
+RONDA = {"guardian": [], "candidatos": [], "decisiones": [], "alertas": [], "conexion": []}
+
+COSTO_KEYS = ("comision_red_usd", "priority_fee_usd", "slippage_usd", "price_impact_usd", "apertura_cuenta_token_usd", "renta_recuperada_usd")
+
+
+def acumular_costos(state, dg, lado):
+    """Costos acumulados POR SEPARADO (y totales de entrada y salida). No mezcla importes cotizados con recibidos."""
+    ac = state.setdefault("costos_detalle", {k: 0.0 for k in COSTO_KEYS} | {"total_entrada_usd": 0.0, "total_salida_usd": 0.0})
+    for k in COSTO_KEYS:
+        ac[k] += dg.get(k, 0.0)
+    ac["total_entrada_usd" if lado == "COMPRA" else "total_salida_usd"] += dg["total_usd"] - dg.get("renta_recuperada_usd", 0.0)
+
+
+def conexion(donde, error):
+    RONDA["conexion"].append(f"{donde}: {error}")
+    registro.evento("error", donde=donde, error=str(error), tipo_error="conexion")
 
 
 def alerta(tipo, texto):
@@ -30,7 +45,7 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
         px_jup, dec = info.get(mint, {}).get("usd"), info.get(mint, {}).get("decimales")
     except jupiter.ErrorJupiter as e:
         px_jup, dec = None, None
-        registro.evento("error", donde="precio_jupiter", token=c["token"], error=str(e))
+        conexion("precio_jupiter", e)
     base = dict(ronda=ronda, token=c["token"], mint=mint, estrategia=plan.get("estrategia"), puntaje=score, desglose=desglose,
                 guardian=ver, guardian_resumen=guard.get("resumen"), evidencia_en_contra=contra, invalidacion=inval,
                 tam_propuesto_usd=round(size, 4), precio_dex=c.get("price"), precio_jupiter=px_jup)
@@ -54,10 +69,11 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
     try:
         q = mesa.cotizar_compra(mint, monto, int(LIMITES["slippage_max_pct"] * 100))
     except jupiter.ErrorJupiter as e:
+        conexion("cotizar_compra", e)
         registro.evento("decision", **base, decision="NO TRADE", motivos=[f"API: cotización falló: {e}"])
         return _no("NO_TRADE", f"NO TRADE: cotización Jupiter falló ({e})")
     stop = max(plan["stop"], px_jup * (1 - LIMITES["stop_pct"] / 100))
-    ticket = {"id": f"T{int(time.time())}-{mint[:6]}", "token": c["token"], "mint": mint, "lado": "COMPRA", "monto_usd": monto,
+    ticket = {"id": f"C-R{ronda}-{mint[:10]}", "token": c["token"], "mint": mint, "lado": "COMPRA", "monto_usd": monto,
               "monto_aprobado_usd": monto, "slippage_max_bps": int(LIMITES["slippage_max_pct"] * 100), "stop": stop,
               "objetivo": plan["objetivo"], "precio_ref": px_jup, "guardian": ver, "tesorero_ok": True, "puntaje": score,
               "cotizacion": q}
@@ -70,6 +86,7 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
         if r["estado"] in ("FALLIDA", "PENDIENTE"):
             alerta("ERROR DE EJECUCIÓN", f"compra {c['token']}: {r.get('motivos')}")
         return _no("NO_TRADE" if r["estado"] == "DEVUELTO" else "FALLO_ENTRADA", f"Ejecutor {r['estado']}: {r.get('motivos')}")
+    acumular_costos(state, r["desglose"], "COMPRA")
     qty_raw = int(r["out_raw"])
     qty = qty_raw / 10 ** dec
     usd_in = r["in_raw"] / 10 ** BASE_DECIMALES
@@ -104,7 +121,8 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
     ac["gas"] += fee_usd
     state["open_positions"].append(pos)
     registro.evento("decision", **base, decision="COMPRA", monto_usd=usd_in, qty_raw=qty_raw, fill_usd=fill, costos_usd=fee_usd,
-                    modo=r["modo"], firma=r.get("firma"))
+                    modo=r["modo"], firma=r.get("firma"), monto_cotizado_out_raw=r["cotizado_out_raw"],
+                    monto_recibido_out_raw=r["recibido_out_raw"], desglose_costos=r["desglose"])
     RONDA["decisiones"].append((c["token"], f"COMPRA ${usd_in:.2f} ({r['modo']})", f"puntaje {score}"))
     try:
         benchmark.abrir_aleatoria(pos, RONDA["candidatos"], usd_in)
@@ -118,7 +136,7 @@ def vender(state, pos, frac, px, now, motivo, equity):
         return {"lado": "FALLO_VENTA", "pos": pos, "precio": px, "size": 0.0, "pnl": 0.0, "costos": 0.0,
                 "motivo": f"posición ATASCADA (último intento hace <30 min). Intención: {motivo}"}, False
     qty_raw = pos["qty_raw"] if frac >= 0.999 else int(pos["qty_raw"] * frac)
-    t = {"id": f"V{int(time.time())}-{pos['contract'][:6]}", "token": pos["token"], "mint": pos["contract"], "lado": "VENTA",
+    t = {"id": f"V-R{state.get('rounds', 0)}-{pos['id'].split(':')[-1]}-{pos['contract'][:10]}-{int(frac * 100)}", "token": pos["token"], "mint": pos["contract"], "lado": "VENTA",
          "qty_raw": qty_raw, "slippage_max_bps": int(LIMITES["slippage_max_pct"] * 100), "stop": pos["stop"],
          "objetivo": pos["objetivo"], "guardian": pos.get("veredicto"), "tesorero_ok": True, "motivo": motivo}
     r = mesa.vender_con_reintentos(state, t, equity)
@@ -133,6 +151,7 @@ def vender(state, pos, frac, px, now, motivo, equity):
         return {"lado": "FALLO_VENTA", "pos": pos, "precio": px, "size": 0.0, "pnl": 0.0, "costos": 0.0,
                 "motivo": f"venta {r['estado']}: {r.get('motivos')}. Intención: {motivo}"}, False
     pos.pop("atascada", None)
+    dg = r["desglose"]
     bruto = r["out_raw"] / 10 ** BASE_DECIMALES
     fee = r["costos_red"]["total_usd"]
     q = r["in_raw"] / 10 ** pos["decimales"]
@@ -150,7 +169,12 @@ def vender(state, pos, frac, px, now, motivo, equity):
             except Exception as e:
                 reembolso = 0.0
                 registro.evento("error", donde="cerrar_cuenta_vacia", token=pos["token"], error=str(e))
-        fee += jupiter.FEE_BASE_LAMPORTS / 1e9 * r["costos_red"]["sol_usd"]
+        extra = jupiter.FEE_BASE_LAMPORTS / 1e9 * r["costos_red"]["sol_usd"]     # comisión de la tx closeAccount
+        fee += extra
+        dg["comision_red_usd"] += extra
+        dg["total_usd"] += extra
+    dg["renta_recuperada_usd"] = reembolso
+    acumular_costos(state, dg, "VENTA")
     ingreso = bruto - fee + reembolso
     frac_real = qty_raw / pos["qty_raw"]
     parte = pos["cost_total"] * (pos["qty"] * frac_real) / pos["qty_initial"]
@@ -165,7 +189,8 @@ def vender(state, pos, frac, px, now, motivo, equity):
     d["realizado_usd"] += pnl
     pxv = bruto / q if q else px
     registro.evento("salida", token=pos["token"], motivo=motivo, modo=r["modo"], firma=r.get("firma"), intento=r.get("intento"),
-                    slippage_bps=r.get("slippage_bps"), usdc_recibido=bruto, costos_usd=fee, renta_recuperada_usd=reembolso,
+                    slippage_bps=r.get("slippage_bps"), usdc_recibido=bruto, monto_cotizado_out_raw=r.get("cotizado_out_raw"),
+                    monto_recibido_out_raw=r.get("recibido_out_raw"), desglose_costos=dg, costos_usd=fee, renta_recuperada_usd=reembolso,
                     pnl_neto_usd=pnl, cerrada=cerrada)
     if cerrada:
         pos["qty"] = 0.0

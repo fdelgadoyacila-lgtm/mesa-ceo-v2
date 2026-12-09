@@ -51,7 +51,11 @@ def _solana(c, P, r):
         if yes(info.get("is_honeypot")): _veto(r, "honeypot", "GeckoTerminal marca honeypot")
         if yes(info.get("mint_authority")): _veto(r, "mint", "mint authority activa (GeckoTerminal)")
         if yes(info.get("freeze_authority")): _veto(r, "freeze", "freeze authority activa (GeckoTerminal)")
-        if (info.get("top10_pct") or 0) > 80: _veto(r, "concentracion", f"top10 holders {info['top10_pct']:.1f}% > 80%")
+        if info.get("top10_pct") is None:
+            _mod(r, "top10_desconocido", "top10 desconocido (dato desconocido no es dato seguro)")
+        elif info["top10_pct"] > GUARDIAN["top10_alto_pct"]: _veto(r, "top10", f"top10 holders {info['top10_pct']:.1f}% > {GUARDIAN['top10_alto_pct']:.0f}%")
+        elif info["top10_pct"] > GUARDIAN["top10_bajo_pct"]: _mod(r, "top10_moderado", f"top10 holders {info['top10_pct']:.1f}% (moderado)")
+        _mod(r, "rugcheck_sin_respuesta", "RugCheck no respondió: fuente de respaldo parcial; holders y clústeres sin verificar => nunca CLEARED")
         if (info.get("dev_pct") or 0) > 25: _veto(r, "concentracion", f"dev tiene {info['dev_pct']:.1f}% > 25%")
         r["evidencia"]["gt_info"] = {k: info.get(k) for k in ("top10_pct", "dev_pct", "mint_authority", "freeze_authority", "is_honeypot")}
         return
@@ -102,19 +106,28 @@ def _solana(c, P, r):
         ev["lp_bloqueada_pct"] = round(lp, 1)
         if lp < 50:
             _mod(r, "lp_libre", f"liquidez LP bloqueada solo {lp:.0f}%")
-    th_n = d.get("totalHolders") or 0
+    th_n = d.get("totalHolders")
     ev["holders"] = th_n
-    if th_n < GUARDIAN["min_holders"]:
+    if th_n is None:
+        _mod(r, "holders_desconocidos", "número de holders desconocido (dato desconocido no es dato seguro)")
+    elif th_n < GUARDIAN["min_holders"]:
         _veto(r, "pocos_holders", f"solo {th_n} holders (< {GUARDIAN['min_holders']})")
-    top10 = sum((h.get("pct") or 0) for h in no_lp[:10])
-    ev["top10_no_lp_pct"] = round(top10, 2)
-    if top10 > GUARDIAN["max_top10_pct"]:
-        _veto(r, "top10", f"top 10 (sin LP) con {top10:.1f}% del supply (> {GUARDIAN['max_top10_pct']:.0f}%)")
+    if not th:
+        _mod(r, "top10_desconocido", "top holders desconocidos (dato desconocido no es dato seguro)")
+    else:
+        top10 = sum((h.get("pct") or 0) for h in no_lp[:10])
+        ev["top10_no_lp_pct"] = round(top10, 2)
+        if top10 > GUARDIAN["top10_alto_pct"]:
+            _veto(r, "top10", f"top 10 (sin LP) con {top10:.1f}% del supply (> {GUARDIAN['top10_alto_pct']:.0f}%: riesgo alto)")
+        elif top10 > GUARDIAN["top10_bajo_pct"]:
+            _mod(r, "top10_moderado", f"top 10 (sin LP) con {top10:.1f}% (> {GUARDIAN['top10_bajo_pct']:.0f}%: riesgo moderado, requiere análisis)")
     sc = d.get("score_normalised")
     ev["rugcheck_score"] = sc
-    if sc is not None and sc > GUARDIAN["rc_score_max"]:
+    if sc is None:
+        _mod(r, "rugcheck_score_desconocido", "RugCheck sin score (dato desconocido no es dato seguro)")
+    elif sc > GUARDIAN["rc_score_max"]:
         _veto(r, "rugcheck_score", f"RugCheck score {sc} > {GUARDIAN['rc_score_max']}")
-    elif sc is not None and sc > GUARDIAN["rc_score_cuestionar"]:
+    elif sc > GUARDIAN["rc_score_cuestionar"]:
         _mod(r, "rugcheck_score_mod", f"RugCheck score {sc}")
     ev["dev"] = d.get("creator")
     ev["dev_balance"] = d.get("creatorBalance")
@@ -243,7 +256,7 @@ def revisar(c, P, cache, now_ts):
             "sin riesgos críticos" + (f" (alertas: {', '.join(f['cod'] for f in r['flags'])})" if r["flags"] else ""))
     # Veredicto (nadie aprueba su propio trabajo): REJECTED / CHALLENGED / CLEARED
     if r["resultado"] in ("VETO", "SIN_DATOS"):
-        r["veredicto"] = "REJECTED"
+        r["veredicto"] = "REJECTED"   # sin datos = no aprobado (desconocido no es seguro)
     elif any(f.get("sev") == "mod" for f in r["flags"]):
         r["veredicto"] = "CHALLENGED"
     else:
