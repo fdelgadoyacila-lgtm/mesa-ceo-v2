@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 18:40 (hora de Lima) · ronda 59 · última ronda procesada 59
+Última ejecución: 2026-12-09 18:44 (hora de Lima) · ronda 60 · última ronda procesada 60
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.726** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.731** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.859
-- Reserva SOL: 0.03 SOL ≈ $1.867
+- Reserva SOL: 0.03 SOL ≈ $1.872
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -0.80851 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (8 cerradas): $-9.543 · mantener SOL (sobre $15): $+0.066 (SOL $62.07 → $62.35)
+- Compra al azar (8 cerradas): $-9.543 · mantener SOL (sobre $15): $+0.086 (SOL $62.07 → $62.43)
 
 ## Posiciones abiertas
 Ninguna.
@@ -63,26 +63,24 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 69, desconocida 22, consolidado 2, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 56, desconocida 14, defi 5, consolidado 2
 
 ## Candidatos de la ronda
-TripleT(solana), AU79(solana)
+STRN(solana), USELESS(solana)
 
 ## Veredictos del Guardián
-- TripleT: **CLEARED** — sin riesgos críticos
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Fartcoin: **CLEARED** — sin riesgos críticos
-- bonk: **REJECTED** — 5 wallets del top10 con 0.880%-0.890% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-- REVBTC: **REJECTED** — 6 wallets del top10 con 1.843%-1.851% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- STRN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo)
+- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
+- LDR: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- RUMORS: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- TripleT: **DEVUELTO** — stop/objetivo incoherentes con el precio
+Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 2579
-- mcap: 225
+- liquidez: 2625
+- mcap: 229
 - volumen: 172
 - scalping:sin_velas_1m: 91
 - scalping:volumen: 39
@@ -94,9 +92,5 @@ TripleT(solana), AU79(solana)
 - veto:concentracion: 5
 - no_trade: 5
 - clase_C:debil: 3
+- sin_precio: 3
 - ventaja: 2
-- veto:mint: 2
-
-## Alertas de la ronda
-- **VENTA EJECUTADA (papel)** — Clownflare `8Tb6GxQByqYfq9R4rh2F5hYPVkNtrsDERMmWXBtFpump` · recibido neto $3.2948 · P&L neto $-0.1948 · motivo: stop pre-compra -5.0%: P&L neto -5.58%
-- **STOP** — Clownflare: stop pre-compra -5.0%: P&L neto -5.58% · P&L neto $-0.195
