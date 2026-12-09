@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 18:29 (hora de Lima) · ronda 56 · última ronda procesada 56
+Última ejecución: 2026-12-09 18:32 (hora de Lima) · ronda 57 · última ronda procesada 57
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.915** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.912** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $14.054
-- Reserva SOL: 0.03 SOL ≈ $1.861
+- Reserva SOL: 0.03 SOL ≈ $1.859
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -0.69697 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (7 cerradas): $-9.445 · mantener SOL (sobre $15): $-0.022 (SOL $62.07 → $61.98)
+- Compra al azar (7 cerradas): $-9.445 · mantener SOL (sobre $15): $+0.003 (SOL $62.07 → $62.09)
 
 ## Posiciones abiertas
 Ninguna.
@@ -61,29 +61,26 @@ Ninguna.
 | STONK (`6GmAFS…`) | desconocida | 1 | 1 | 4.580 | 4.587 |
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 52, desconocida 10, ia 3, consolidado 2, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 27, desconocida 8, ia 1
 
 ## Candidatos de la ronda
-Fartcoin(solana), mihao(solana)
+LC(solana), WW(solana)
 
 ## Veredictos del Guardián
-- Fartcoin: **CLEARED** — sin riesgos críticos
-- mihao: **CLEARED** — sin riesgos críticos
-- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- LC: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, top10_moderado)
+- WW: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 2457
-- mcap: 218
-- volumen: 160
+- liquidez: 2484
+- mcap: 219
+- volumen: 164
 - scalping:sin_velas_1m: 88
 - scalping:volumen: 39
 - actividad: 21
-- scalping:momentum: 9
+- scalping:momentum: 11
 - veto:clusters: 8
 - sin_velas: 6
 - veto:concentracion: 5
@@ -92,6 +89,3 @@ Ninguna.
 - clase_C:debil: 3
 - ventaja: 2
 - veto:mint: 2
-
-## Alertas de la ronda
-- **VENTA EJECUTADA (papel)** — CATE `Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump` · recibido neto $4.8889 · P&L neto $-0.0502 · motivo: tiempo máximo 5 min (7.9 min desde la entrada): cierre
