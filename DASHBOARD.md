@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 14:33 (hora de Lima) · ronda 6 · última ronda procesada 6
+Última ejecución: 2026-12-09 14:37 (hora de Lima) · ronda 7 · última ronda procesada 7
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.969** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.974** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.832
+- Reserva SOL: 0.03 SOL ≈ $1.836
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.214 (SOL $62.07 → $61.19)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.313 (SOL $62.07 → $60.78)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,26 +46,27 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 64, desconocida 25, consolidado 2, defi 1, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 36, desconocida 14, ia 2, defi 1, gaming 1
 
 ## Candidatos de la ronda
-TOWN(solana), SI(solana)
+ZAP(solana), UBF(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- ZAP: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 297
-- volumen: 26
-- mcap: 21
+- liquidez: 339
+- volumen: 29
+- mcap: 23
 - sin_velas: 6
-- scalping:volumen: 4
+- scalping:volumen: 5
 - clase_C:debil: 3
+- scalping:sin_velas_1m: 3
 - ventaja: 2
-- scalping:sin_velas_1m: 2
 - veto:clusters: 2
 - veto:concentracion: 1
 - sin_datos: 1
