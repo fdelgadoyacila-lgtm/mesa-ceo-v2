@@ -11,6 +11,15 @@
    "cerrada": "2026-12-09T22:06:25.938926+00:00",
    "valor_salida_usd": 4.484296,
    "pnl_usd": -0.015704000000000384
+  },
+  "solana:7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump:1796854863": {
+   "token": "mihao",
+   "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+   "monto_usd": 3.91,
+   "qty_raw": 1400106117,
+   "abierta": "2026-12-09T22:23:48.727800+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
   }
  }
 }
