@@ -2,6 +2,7 @@
 Cazador propone -> Investigador aporta evidencia EN CONTRA e invalidación -> Gráfico/Termómetro puntúan ->
 Guardián CHALLENGED/REJECTED/CLEARED -> Tesorero solo reduce o rechaza -> Ejecutor verifica el ticket y ejecuta.
 Reglas NO TRADE: sin evidencia, datos en conflicto, campos faltantes, evidencia vencida o API caída => no se opera."""
+from ejecutor.ajustes import guardian_aprueba  # noqa: E402
 import math
 import os
 import time
@@ -90,7 +91,7 @@ def tesorero_revisar(state, size_propuesto, veredicto):
         notas.append(f"reducido a ${max(libre, 0):.2f} (capital libre bajo el tope de ${LIMITES['capital_max_usd']:.0f})")
         monto = libre
     monto = min(monto, state.get("cash", 0) - 0.05)
-    if veredicto != "CLEARED":   # el Tesorero no puede autorizar nada que el Guardián no aprobó; un puntaje alto no lo anula
+    if not guardian_aprueba(veredicto):   # el Tesorero no puede autorizar nada que el Guardián no aprobó; un puntaje alto no lo anula
         return 0.0, f"Guardián {veredicto}: el Tesorero rechaza", notas
     if state.get("reserva_error") or "reserva_usd" not in state:
         return 0.0, f"reserva de SOL no válida: {state.get('reserva_error') or 'no calculada'}", notas

@@ -1,3 +1,5 @@
+import os as _os
+_os.environ["MESA_PAPEL_CHALLENGED"] = "0"   # las pruebas verifican la regla estricta
 """Scalping Solana (especificación de Fabian 2026-12-09): apertura/cierre, salidas por objetivo neto / stop / tiempo 5 min,
 rotación de capital, 3 posiciones, tope 20 operaciones/día, pérdida diaria $2, recuperación de estado, duplicados y
 ventas fallidas (reintentos -> ATASCADA). Todo con mocks: sin red, sin claves."""

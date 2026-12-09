@@ -1,3 +1,5 @@
+import os as _os
+_os.environ["MESA_PAPEL_CHALLENGED"] = "0"   # las pruebas verifican la regla estricta
 """Pruebas del 'prompt definitivo': Guardián (top10/holders), capital con reserva, ventas fallidas, costos, persistencia,
 idempotencia, papel sin firmar, modo real bloqueado y límites. Todo con mocks: sin red, sin claves, sin transacciones."""
 import json

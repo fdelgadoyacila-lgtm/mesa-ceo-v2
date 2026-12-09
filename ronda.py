@@ -7,6 +7,7 @@ Uso:
   python3 ronda.py --perfil agresivo --precios  # solo revisa stops/objetivos de lo abierto (rápido, sin explorar)
   python3 ronda.py --perfil agresivo --final    # cierra todo al precio actual y escribe el informe final
 Última línea de stdout: CAMBIOS=si|no (si se abrió o cerró algo)."""
+from ejecutor.ajustes import guardian_aprueba  # noqa: E402
 import argparse
 import csv
 import fcntl
@@ -732,7 +733,7 @@ def _entradas_scalping(state, D, P, now, rnd, t0):
         checks += 1
         g = guardian.revisar(c, P, state["cache_guardian"], now.timestamp())
         c["guardian"] = g
-        if g.get("veredicto") != "CLEARED":
+        if not guardian_aprueba(g.get("veredicto")):
             continue
         c["inv"] = investigador.investigar(c, P, state["cache_inv"], now, now.timestamp())
         c["sector"] = (c.get("inv") or {}).get("sector") or c.get("sector") or "desconocido"

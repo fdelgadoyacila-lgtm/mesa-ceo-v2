@@ -1,3 +1,5 @@
+import os as _os
+_os.environ["MESA_PAPEL_CHALLENGED"] = "0"   # las pruebas verifican la regla estricta
 """La verificación anti-transferencias rechaza transacciones con fondos hacia terceros (sin red, sin claves reales)."""
 import base64
 import os

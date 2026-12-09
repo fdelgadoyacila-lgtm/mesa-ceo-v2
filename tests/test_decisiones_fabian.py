@@ -1,3 +1,5 @@
+import os as _os
+_os.environ["MESA_PAPEL_CHALLENGED"] = "0"   # las pruebas verifican la regla estricta
 """Decisiones de Fabian (12:49): Cazador con todas las categorías y rotación, máximo 3 posiciones de activos distintos
 sin recompra, cierre parcial 50% a +30%, alertas de compra/venta ejecutada. Todo con mocks: sin red, sin claves."""
 import os

@@ -1,5 +1,6 @@
 """Puente Tesorero <-> Ejecutor para Solana. Arma el ticket con la aprobación de cada rol y contabiliza el resultado
 con las cifras que devuelve Jupiter (papel: cotización real; real: transacción confirmada on-chain)."""
+from ejecutor.ajustes import guardian_aprueba  # noqa: E402
 import time
 
 import gobierno
@@ -66,7 +67,7 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
         registro.evento("decision", **base, decision="NO TRADE", motivos=motivos)
         RONDA["decisiones"].append((c["token"], "NO TRADE", motivos[0]))
         return _no("NO_TRADE", "NO TRADE: " + "; ".join(motivos))
-    if score < LIMITES["puntaje_min"] or ver != "CLEARED":
+    if score < LIMITES["puntaje_min"] or not guardian_aprueba(ver):
         mot = f"puntaje {score} (<{LIMITES['puntaje_min']})" if score < LIMITES["puntaje_min"] else f"Guardián {ver}"
         registro.evento("decision", **base, decision="NO ENTRA", motivos=[mot])
         RONDA["decisiones"].append((c["token"], "NO ENTRA", mot))

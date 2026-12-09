@@ -1,3 +1,5 @@
+import os as _os
+_os.environ["MESA_PAPEL_CHALLENGED"] = "0"   # las pruebas verifican la regla estricta
 """El Ejecutor no decide: devuelve tickets incompletos, vencidos o sin aprobación; respeta límites duros y kill switch."""
 import os
 import sys

@@ -1,3 +1,5 @@
+import os as _os
+_os.environ["MESA_PAPEL_CHALLENGED"] = "0"   # las pruebas verifican la regla estricta
 """Falla si el código de producción contiene cualquier función o constructor de transferencias/retiros."""
 import os
 import re

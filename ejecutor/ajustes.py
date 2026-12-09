@@ -18,6 +18,15 @@ def modo():
     return "papel"
 
 
+def guardian_aprueba(veredicto):
+    """CLEARED siempre pasa. CHALLENGED (alertas moderadas, sin riesgo crítico) pasa SOLO en papel, por pedido de
+    Fabian 2026-12-09 16:29 (MESA_PAPEL_CHALLENGED=0 lo apaga). REJECTED nunca pasa. En modo real solo CLEARED."""
+    if veredicto == "CLEARED":
+        return True
+    return (veredicto == "CHALLENGED" and modo() == "papel"
+            and os.environ.get("MESA_PAPEL_CHALLENGED", "1").strip() != "0")
+
+
 def wallet_pubkey():
     """Pubkey pública de la wallet de la mesa (variable WALLET_PUBKEY, opcional en papel)."""
     return os.environ.get("WALLET_PUBKEY", "").strip() or None

@@ -1,5 +1,6 @@
 """El Ejecutor: NO decide. Verifica el ticket y los límites duros; si algo falta o cambió, lo DEVUELVE sin reintentar.
 Nunca envía una orden nueva mientras la anterior no tenga estado on-chain confirmado."""
+from ejecutor.ajustes import guardian_aprueba  # noqa: E402
 import time
 from datetime import datetime, timezone
 
@@ -34,7 +35,7 @@ def verificar_ticket(t):
     if (t.get("slippage_max_bps") or 0) > LIMITES["slippage_max_pct"] * 100 and t.get("lado") == "COMPRA":
         m.append(f"slippage {t.get('slippage_max_bps')} bps > máximo {LIMITES['slippage_max_pct']}%")
     if t.get("lado") == "COMPRA":
-        if t.get("guardian") != "CLEARED":
+        if not guardian_aprueba(t.get("guardian")):
             m.append(f"Guardián no aprobó (veredicto {t.get('guardian')})")
         if not t.get("tesorero_ok"):
             m.append("Tesorero no aprobó")
