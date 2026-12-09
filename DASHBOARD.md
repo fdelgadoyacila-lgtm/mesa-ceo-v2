@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 16:45 (hora de Lima) · ronda 30 · última ronda procesada 30
+Última ejecución: 2026-12-09 16:49 (hora de Lima) · ronda 31 · última ronda procesada 31
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.990** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.002** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.853
+- Reserva SOL: 0.03 SOL ≈ $1.865
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.000 · operaciones 0/20 · fallidas 0
 - Total realizado: **$+0.000** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 0.3% · actual 0.1%
+- Drawdown máx: 0.3% · actual 0.0%
 - Operaciones cerradas: 0 · ganadoras 0 · perdedoras 0 · órdenes fallidas/expiradas 0
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.016 (SOL $62.07 → $62.01)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $+0.005 (SOL $62.07 → $62.09)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,28 +46,29 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 38, desconocida 6
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 60, desconocida 25, consolidado 2, ia 2, defi 1
 
 ## Candidatos de la ronda
-LC(solana), WW(solana)
+Fartcoin(solana), mihao(solana)
 
 ## Veredictos del Guardián
-- LC: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, top10_moderado)
-- WW: **CLEARED** — sin riesgos críticos
-- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
-- Wheel: **CLEARED** — sin riesgos críticos
+- Fartcoin: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, rugcheck_score_mod)
+- mihao: **CLEARED** — sin riesgos críticos
+- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- SI: **CLEARED** — sin riesgos críticos
+- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1299
-- mcap: 120
-- volumen: 65
+- liquidez: 1357
+- mcap: 124
+- volumen: 67
 - scalping:sin_velas_1m: 55
-- scalping:volumen: 34
-- actividad: 13
-- scalping:momentum: 8
+- scalping:volumen: 38
+- actividad: 14
+- scalping:momentum: 9
 - sin_velas: 6
 - veto:clusters: 6
 - veto:concentracion: 4
