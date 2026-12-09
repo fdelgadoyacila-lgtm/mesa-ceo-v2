@@ -117,7 +117,8 @@ def evaluar(c, monto_usd, ahora=None, sol_usd=None):
                    ("momentum_favorable", f"momentum 3 min {ind['ret_3m']:+.2%} no favorable"),
                    ("compras_verificables", f"compras m5 {b5} vs ventas {v5}: actividad compradora no verificable"),
                    ("estructura_favorable", "estructura 1m no favorable")):
-        if not s[k]:
+        if not s[k] and sum(1 for kk in ("volumen_creciente", "momentum_favorable", "compras_verificables",
+                                         "estructura_favorable") if s[kk]) < SCALPING["senales_min"]:
             mot.append(txt)
     if extendido:
         mot.append(f"ya subió {ind['ret_5m']:+.1%} en 5 min: entrada tardía (no comprar solo porque sube)")

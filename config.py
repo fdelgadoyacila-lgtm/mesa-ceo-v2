@@ -70,6 +70,7 @@ SCALPING = dict(
     max_hold_min=5,               # tiempo máximo por posición: a los 5 min se cierra si hay ruta de venta ejecutable
     liquidez_min_usd=8_000,
     slippage_entrada_pct=3.0,
+    senales_min=2,                # basta con 2 de las 4 señales de 1 min (pedido de Fabian 2026-12-09 16:52)
     min_velas_1m=5,               # mínimo de velas de 1 min cerradas para evaluar la estructura
     vol_ratio_min=1.0,            # volumen medio de las últimas 3 velas de 1 min / media de las 10 anteriores
     compras_m5_min=3,             # compras en 5 min (DEX) mínimas y > ventas
