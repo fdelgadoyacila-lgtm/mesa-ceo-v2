@@ -68,7 +68,7 @@ LIMITES = dict(
     reserva_sol=0.03,            # reserva de SOL para comisiones (DENTRO del tope de $15); nunca se opera
     stop_tiempo_h=4.0,           # stop por tiempo: a las 4 h, vender si P&L entre -5% y +5%
     stop_tiempo_banda_pct=5.0,
-    puntaje_min=70,              # entrada solo con puntaje >= 70 y Guardián CLEARED
+    puntaje_min=60,              # entrada solo con puntaje >= 60 y Guardián CLEARED
     reintentos_venta_slippage_bps=(300, 600, 1000),   # solo salidas; confirma estado on-chain antes de cada reintento
 )
 # Puntaje de entrada 0-100 (pesos)
