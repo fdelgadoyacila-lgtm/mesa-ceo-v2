@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 14:51 (hora de Lima) · ronda 11 · última ronda procesada 11
+Última ejecución: 2026-12-09 14:55 (hora de Lima) · ronda 12 · última ronda procesada 12
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.970** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.974** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.138
-- Reserva SOL: 0.03 SOL ≈ $1.832
+- Reserva SOL: 0.03 SOL ≈ $1.837
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | 0.00000 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.219 (SOL $62.07 → $61.17)
+- Compra al azar (0 cerradas): $+0.000 · mantener SOL (sobre $15): $-0.103 (SOL $62.07 → $61.65)
 
 ## Posiciones abiertas
 Ninguna.
@@ -46,34 +46,35 @@ Ninguna todavía.
 - **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $13.138
 Ninguna todavía.
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 51, desconocida 21, consolidado 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 46, desconocida 12, defi 1, ia 1
 
 ## Candidatos de la ronda
-AU79(solana), TWO(solana)
+UBF(solana), ABR(solana)
 
 ## Veredictos del Guardián
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- TWO: **CLEARED** — sin riesgos críticos
-- SPCX: **REJECTED** — mint authority activa ({'lampor…): puede imprimir supply; freeze authority activa ({'lampor…): puede congelar ventas; RugCheck score 81 > 60
-- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- ANT: **REJECTED** — mint authority activa ({'lampor…): puede imprimir supply; freeze authority activa ({'lampor…): puede congelar ventas; wallet no-LP con 23.1% del supply (> 20%);
-- AU79: **REJECTED** — 3 wallets del top10 con 2.783%-2.792% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- ABR: **REJECTED** — posible honeypot: compras h1=3331/h6=20457 y 0 ventas (DEX pumpswap)
+- UEI: **REJECTED** — 9 wallets del top10 con 1.507%-1.518% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- TOWN: **REJECTED** — 3 wallets del top10 con 1.780%-1.791% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- ALM: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
+- RUMORS: **CLEARED** — sin riesgos críticos
+- GOLD: **REJECTED** — wallet no-LP con 66.0% del supply (> 20%); top 10 (sin LP) con 95.3% del supply (> 60%: riesgo alto)
 - CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 550
-- volumen: 45
-- mcap: 37
+- liquidez: 597
+- volumen: 46
+- mcap: 39
 - scalping:volumen: 13
+- scalping:sin_velas_1m: 9
 - sin_velas: 6
-- scalping:sin_velas_1m: 5
+- veto:clusters: 5
 - actividad: 4
+- veto:concentracion: 3
 - clase_C:debil: 3
-- veto:clusters: 3
-- veto:concentracion: 2
 - ventaja: 2
 - no_trade: 2
 - scalping:momentum: 2
