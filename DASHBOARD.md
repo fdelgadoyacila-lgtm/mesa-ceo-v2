@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 17:23 (hora de Lima) · ronda 40 · última ronda procesada 40
+Última ejecución: 2026-12-09 17:28 (hora de Lima) · ronda 41 · última ronda procesada 41
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.743** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $14.852** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $9.046
-- Reserva SOL: 0.03 SOL ≈ $1.863
-- Posiciones (valor conservador): $3.834
+- Reserva SOL: 0.03 SOL ≈ $1.865
+- Posiciones (valor conservador): $3.941
 
 ## P&L y riesgo
 - Hoy: realizado $-0.042 · operaciones 3/20 · fallidas 1
-- Total realizado: **$-0.042** · no realizado: **$-0.215**
+- Total realizado: **$-0.042** · no realizado: **$-0.095**
 - Riesgo restante hoy: $1.96 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 1.7% · actual 0.3%
+- Drawdown máx: 1.7% · actual 1.0%
 - Operaciones cerradas: 1 · ganadoras 0 · perdedoras 1 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,12 +34,12 @@
 | **Total salida** | -0.11980 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (1 cerradas): $-0.016 · mantener SOL (sobre $15): $+0.000
+- Compra al azar (1 cerradas): $-0.016 · mantener SOL (sobre $15): $-0.019 (SOL $62.07 → $62.00)
 
 ## Posiciones abiertas
 | Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| TWO | 4.049 | 0.000 | +0.00% | 2.8 min | 5 min | 0.000632551 (-5.0%) | 0.0327 | $64,329 | ok |
+| TWO | 4.049 | 3.954 | +0.46% | 7.1 min | 5 min | 0.000632551 (-5.0%) | 0.0327 | $65,617 | ok |
 
 ## Operaciones cerradas (scalping) — P&L neto tras costos y duración
 | Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo |
@@ -53,25 +53,25 @@
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | TWO (`7jHGjf…`) | memecoin | 1 | 0 | 3.910 | 0.000 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 62, desconocida 20, consolidado 2, ia 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 68, desconocida 24, consolidado 2, gaming 1
 
 ## Candidatos de la ronda
-TWO(solana), STRN(solana)
+VCITY(solana), TripleT(solana)
 
 ## Veredictos del Guardián
-- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- STRN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo)
-- SI: **CLEARED** — sin riesgos críticos
-- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TripleT: **CLEARED** — sin riesgos críticos
+- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- TWO: **COMPRA $3.91 (papel)** — puntaje 84.2
+Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1814
-- mcap: 170
-- volumen: 99
+- liquidez: 1872
+- mcap: 173
+- volumen: 105
 - scalping:sin_velas_1m: 75
 - scalping:volumen: 38
 - actividad: 20
@@ -84,6 +84,3 @@ TWO(solana), STRN(solana)
 - ventaja: 2
 - veto:mint: 2
 - scalping:no_cubre_costos: 2
-
-## Alertas de la ronda
-- **COMPRA EJECUTADA (papel)** — TWO `7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump` · $3.91 USDC · 5758.813173 tokens · costos $0.1395 · puntaje 84.2 · Guardián CHALLENGED · categoría memecoin
