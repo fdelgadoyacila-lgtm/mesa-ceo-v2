@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 23:09 (hora de Lima) · ronda 123 · última ronda procesada 123
+Última ejecución: 2026-12-09 23:14 (hora de Lima) · ronda 124 · última ronda procesada 124
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.335 (SOL $62.07 → $60.69)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.301 (SOL $62.07 → $60.83)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,21 +66,25 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 65, desconocida 15, consolidado 5, ia 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 80, desconocida 18, consolidado 5, gaming 1
 
 ## Candidatos de la ronda
-QEPE(solana), DCTY(solana)
+PINO(solana), Fartcoin(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- PINO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Fartcoin: **CLEARED** — sin riesgos críticos
+- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
+- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 5232
-- mcap: 489
-- volumen: 312
+- liquidez: 5281
+- mcap: 498
+- volumen: 316
 - scalping:sin_velas_1m: 109
 - actividad: 45
 - scalping:volumen: 40
