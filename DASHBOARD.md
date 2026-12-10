@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 23:45 (hora de Lima) · ronda 131 · última ronda procesada 131
+Última ejecución: 2026-12-09 23:49 (hora de Lima) · ronda 132 · última ronda procesada 132
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.555** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.553** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.834
+- Reserva SOL: 0.03 SOL ≈ $1.832
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.224 (SOL $62.07 → $61.15)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.253 (SOL $62.07 → $61.03)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,31 +66,31 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 60, desconocida 7, consolidado 5
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 90, desconocida 18, consolidado 5, defi 5, ia 1
 
 ## Candidatos de la ronda
-团结(solana), PINO(solana)
+梁杰财(solana), TWO(solana)
 
 ## Veredictos del Guardián
-- 团结: **REJECTED** — wallet no-LP con 79.4% del supply (> 20%); top 10 (sin LP) con 90.3% del supply (> 60%: riesgo alto)
-- PINO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- 梁杰财: **REJECTED** — wallet no-LP con 99.2% del supply (> 20%); solo 15 holders (< 100); top 10 (sin LP) con 99.3% del supply (> 60%: riesgo alto); RugCheck score 66 > 60
 - TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- mihao: **CLEARED** — sin riesgos críticos
-- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- WW: **CLEARED** — sin riesgos críticos
+- TripleT: **CLEARED** — sin riesgos críticos
 - JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 5589
-- mcap: 528
+- liquidez: 5657
+- mcap: 533
 - volumen: 338
 - scalping:sin_velas_1m: 109
 - actividad: 47
 - scalping:volumen: 40
 - sin_precio: 20
-- veto:concentracion: 18
+- veto:concentracion: 19
 - veto:clusters: 14
 - scalping:momentum: 11
 - no_trade: 8
