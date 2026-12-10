@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 02:17 (hora de Lima) · ronda 164 · última ronda procesada 164
+Última ejecución: 2026-12-10 02:21 (hora de Lima) · ronda 165 · última ronda procesada 165
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.545** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.540** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.823
+- Reserva SOL: 0.03 SOL ≈ $1.819
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.334 (SOL $62.07 → $60.69)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.344 (SOL $62.07 → $60.65)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,26 +66,22 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 48, desconocida 17, consolidado 3, ia 3, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 35, desconocida 16, ia 1, gaming 1
 
 ## Candidatos de la ronda
-GUNGUN(solana), TWO(solana)
+QEPE(solana)
 
 ## Veredictos del Guardián
-- GUNGUN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo)
-- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- TripleT: **CLEARED** — sin riesgos críticos
-- mihao: **CLEARED** — sin riesgos críticos
+- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1264
-- mcap: 126
-- volumen: 104
-- sin_precio: 17
+- liquidez: 1298
+- mcap: 127
+- volumen: 109
+- sin_precio: 18
 - veto:concentracion: 6
 - actividad: 3
 - veto:clusters: 3
