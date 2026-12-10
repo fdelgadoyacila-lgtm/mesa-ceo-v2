@@ -8591,3 +8591,5 @@
 {"hora": "2026-12-10T18:22:15.858941+00:00", "estado": "sombra_resuelta", "wallet": "2tihCyzKqqS5JA4LSSz2euu9Xd9sUvPVh6zdFwjBRxDW", "token": "LDR", "verificable": false, "res": "loss", "r_reglas": -1.0}
 {"hora": "2026-12-10T18:22:15.858941+00:00", "estado": "sombra_resuelta", "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51", "token": "OPCAT", "verificable": true, "res": "timeout", "r_reglas": -0.15}
 {"hora": "2026-12-10T18:22:15.858941+00:00", "estado": "sombra_resuelta", "wallet": "FAx1zXUyZy7A3REHepeotKWAKZK9gQiGpd7fjCpoUyHd", "token": "FUNNY", "verificable": false, "res": "timeout", "r_reglas": -0.17}
+{"hora": "2026-12-10T18:29:15.514990+00:00", "estado": "sombra_resuelta", "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT", "token": "mihao", "verificable": true, "res": "timeout", "r_reglas": -0.24}
+{"hora": "2026-12-10T18:29:15.514990+00:00", "estado": "sombra_resuelta", "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT", "token": "QEPE", "verificable": true, "res": "timeout", "r_reglas": 0.63}
