@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 01:20 (hora de Lima) · ronda 152 · última ronda procesada 152
+Última ejecución: 2026-12-10 01:24 (hora de Lima) · ronda 153 · última ronda procesada 153
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.545** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.548** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.824
+- Reserva SOL: 0.03 SOL ≈ $1.827
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.291 (SOL $62.07 → $60.87)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.296 (SOL $62.07 → $60.85)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,23 +66,27 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 80, desconocida 26, consolidado 5, ia 4, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 35, desconocida 16, ia 1, gaming 1
 
 ## Candidatos de la ronda
-AU79(solana), Fartcoin(solana)
+Reacrab(solana), QEPE(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- Reacrab: **REJECTED** — 3 wallets del top10 con 0.893%-0.903% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- GROKAMI: **CLEARED** — sin riesgos críticos
+- ꓓΟGE: **REJECTED** — solo 25 holders (< 100); RugCheck score 62 > 60
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 757
-- mcap: 70
-- volumen: 54
+- liquidez: 786
+- mcap: 71
+- volumen: 60
 - veto:concentracion: 5
+- sin_precio: 5
 - actividad: 3
-- sin_precio: 3
-- veto:clusters: 2
+- veto:clusters: 3
 - veto:clusters_mod: 1
+- veto:lp_libre: 1
