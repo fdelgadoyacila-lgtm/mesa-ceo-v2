@@ -247,6 +247,15 @@
    "cerrada": "2026-12-10T09:39:36.517735+00:00",
    "valor_salida_usd": 4.179777,
    "pnl_usd": -0.00022300000000008424
+  },
+  "solana:7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump:1796896028": {
+   "token": "STONK",
+   "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "monto_usd": 2.08,
+   "qty_raw": 33547972391,
+   "abierta": "2026-12-10T09:48:25.399341+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
   }
  }
 }
