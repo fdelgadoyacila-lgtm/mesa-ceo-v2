@@ -417,8 +417,9 @@
    "monto_usd": 3.5,
    "qty_raw": 1149205804529,
    "abierta": "2026-12-10T11:42:17.851889+00:00",
-   "cerrada": null,
-   "valor_salida_usd": null
+   "cerrada": "2026-12-10T11:50:00.747326+00:00",
+   "valor_salida_usd": 3.39766,
+   "pnl_usd": -0.10233999999999988
   },
   "solana:63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump:1796902902": {
    "token": "SI",
@@ -426,6 +427,16 @@
    "monto_usd": 3.44,
    "qty_raw": 218925896,
    "abierta": "2026-12-10T11:42:31.396328+00:00",
+   "cerrada": "2026-12-10T11:50:01.249439+00:00",
+   "valor_salida_usd": 3.374939,
+   "pnl_usd": -0.06506100000000004
+  },
+  "solana:CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump:1796903400": {
+   "token": "SI",
+   "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+   "monto_usd": 2.85,
+   "qty_raw": 180740445,
+   "abierta": "2026-12-10T11:51:15.375997+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
