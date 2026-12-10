@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 22:14 (hora de Lima) · ronda 110 · última ronda procesada 110
+Última ejecución: 2026-12-09 22:18 (hora de Lima) · ronda 111 · última ronda procesada 111
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.547** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.549** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.826
+- Reserva SOL: 0.03 SOL ≈ $1.828
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.283 (SOL $62.07 → $60.90)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.266 (SOL $62.07 → $60.97)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,29 +66,29 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 76, desconocida 21, consolidado 4, ia 3, gaming 1, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 66, desconocida 15, consolidado 4, gaming 2, ia 1
 
 ## Candidatos de la ronda
-Pois(solana), DCTY(solana)
+TripleT(solana), USELESS(solana)
 
 ## Veredictos del Guardián
-- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TripleT: **CLEARED** — sin riesgos críticos
+- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
+- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - DCTY: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
-- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TWO: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 4687
-- mcap: 422
-- volumen: 278
+- liquidez: 4723
+- mcap: 429
+- volumen: 282
 - scalping:sin_velas_1m: 109
 - actividad: 44
 - scalping:volumen: 40
-- sin_precio: 15
+- sin_precio: 16
 - veto:concentracion: 13
 - veto:clusters: 13
 - scalping:momentum: 11
