@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 22:52 (hora de Lima) · ronda 119 · última ronda procesada 119
+Última ejecución: 2026-12-09 22:57 (hora de Lima) · ronda 120 · última ronda procesada 120
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.547** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.545** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.826
+- Reserva SOL: 0.03 SOL ≈ $1.824
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.301 (SOL $62.07 → $60.83)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.308 (SOL $62.07 → $60.80)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,25 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 63, desconocida 18, consolidado 5, ia 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 76, desconocida 10, consolidado 5, defi 5, ia 1
 
 ## Candidatos de la ronda
-AMC(solana), swordcat(solana)
+PINO(solana), JOB(solana)
 
 ## Veredictos del Guardián
-- AMC: **CHALLENGED** — sin riesgos críticos (alertas: lp_libre, rugcheck_score_mod, rc_riesgo)
+- PINO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - swordcat: **CLEARED** — sin riesgos críticos
-- CATE: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
-- baton: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- JOSE: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 5060
-- mcap: 471
-- volumen: 304
+- liquidez: 5107
+- mcap: 476
+- volumen: 305
 - scalping:sin_velas_1m: 109
 - actividad: 45
 - scalping:volumen: 40
