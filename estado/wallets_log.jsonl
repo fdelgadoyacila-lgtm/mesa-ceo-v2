@@ -10301,3 +10301,5 @@
 {"hora": "2026-12-10T23:20:51.352570+00:00", "estado": "sombra_resuelta", "wallet": "4ePQH6SgrvgQroLnw1c6AJVY2Y2xLi1AWMyZEAX8HG1q", "token": "CATE", "verificable": false, "res": "timeout", "r_reglas": -0.19}
 {"hora": "2026-12-10T23:20:51.352570+00:00", "estado": "sombra_resuelta", "wallet": "Em8J3gBWapfVBGVhVipwQnLrqCvnWBnLajw6XFsFECPF", "token": "QI", "verificable": false, "res": "timeout", "r_reglas": -0.87}
 {"hora": "2026-12-10T23:27:38.751262+00:00", "estado": "sombra_resuelta", "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT", "token": "TROLL", "verificable": true, "res": "timeout", "r_reglas": -0.33}
+{"hora": "2026-12-10T23:34:48.993614+00:00", "estado": "sombra_resuelta", "wallet": "AiNymerUjkTwf2Mqwfh5zcSjaKsy7v3aYqdFmi16s8yZ", "token": "SC", "verificable": false, "res": "loss", "r_reglas": -1.0}
+{"hora": "2026-12-10T23:34:48.993614+00:00", "estado": "sombra_resuelta", "wallet": "BoDXzic8z8AD3GQCZzMxF3eyYq9P1KasYAa25iHVuEjL", "token": "ZOGE", "verificable": false, "res": "timeout", "r_reglas": -0.3}
