@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 11:27 (hora de Lima) · ronda 236 · última ronda procesada 236
+Última ejecución: 2026-12-10 11:34 (hora de Lima) · ronda 237 · última ronda procesada 237
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,20 +9,20 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $9.517** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $9.441** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $2.675
-- Reserva SOL: 0.03 SOL ≈ $1.781
-- Posiciones (valor conservador): $5.062
+- Reserva SOL: 0.03 SOL ≈ $1.775
+- Posiciones (valor conservador): $4.992
 
 ## P&L y riesgo
 - Hoy: realizado $-4.489 · operaciones 80 (sin límite diario) · fallidas 0
-- Total realizado: **$-3.905** · no realizado: **$-1.483**
+- Total realizado: **$-3.905** · no realizado: **$-1.553**
 - Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ $10
 - Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 07:43:30 (Lima)
 - Reglas papel: Guardián solo advierte (no veta ni bloquea) · tiempo máximo 15 min y solo se cierra en ganancia neta (si no, 'esperando positivo') · tamaño de la próxima entrada (interés compuesto): $2.62 (base: ingreso neto de la última cerrada mihao $3.46; topes: USDC disponible y capital libre bajo $15)
-- Bucle del job: 2026-12-10 11:27:07 · 8 revisiones · 2 búsquedas de entradas · error: ninguno
+- Bucle del job: 2026-12-10 11:34:16 · 8 revisiones · 2 búsquedas de entradas · error: ninguno
 - Último intento forzado: 2026-12-10 07:22:19 · sin entrada · HYPNOTOAD: NO TRADE: API caída: Jupiter no dio precio
-- Drawdown máx: 41.5% · actual 1.4%
+- Drawdown máx: 41.9% · actual 2.2%
 - Operaciones cerradas: 49 · ganadoras 10 · perdedoras 39 · órdenes fallidas/expiradas 1
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -38,13 +38,13 @@
 | **Total salida** | -4.64976 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (49 cerradas): $-47.143 · mantener SOL (sobre $15): $-0.677 (SOL $62.07 → $59.27)
+- Compra al azar (49 cerradas): $-47.143 · mantener SOL (sobre $15): $-0.685 (SOL $62.07 → $59.24)
 
 ## Posiciones abiertas
 | Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado | Guardián |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RUMORS | 3.445 | 2.443 | -25.87% | 223.6 min | 15 min | 2.22433e-05 (-1.5%) | 0.0077 | $10,482 | esperando positivo | advertencia del Guardián: CLEARED |
-| SI | 3.113 | 2.632 | -11.56% | 223.6 min | 15 min | 0.0150644 (-4.3%) | 0.0613 | $445,677 | esperando positivo | advertencia del Guardián: CHALLENGED |
+| RUMORS | 3.445 | 2.366 | -28.10% | 230.8 min | 15 min | 2.22433e-05 (-1.5%) | 0.0077 | $10,175 | esperando positivo | advertencia del Guardián: CLEARED |
+| SI | 3.113 | 2.638 | -11.35% | 230.8 min | 15 min | 0.0150644 (-4.3%) | 0.0613 | $445,006 | esperando positivo | advertencia del Guardián: CHALLENGED |
 
 ## Operaciones cerradas (scalping) — P&L neto tras costos y duración
 | Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo | Guardián |
@@ -106,7 +106,7 @@
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 37, desconocida 13, consolidado 2, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 30, desconocida 21, ia 1, gaming 1
 
 ## Candidatos de la ronda
 ninguno
@@ -118,9 +118,9 @@ Sin revisiones esta ronda.
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3895
-- mcap: 380
-- volumen: 276
+- liquidez: 3929
+- mcap: 381
+- volumen: 286
 - sin_precio: 60
 - actividad: 31
 - veto:concentracion: 13
