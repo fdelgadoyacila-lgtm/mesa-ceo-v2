@@ -315,6 +315,16 @@
    "monto_usd": 5.0,
    "qty_raw": 74905221943,
    "abierta": "2026-12-10T10:24:14.210914+00:00",
+   "cerrada": "2026-12-10T10:25:29.016950+00:00",
+   "valor_salida_usd": 4.712807,
+   "pnl_usd": -0.28719300000000025
+  },
+  "solana:FPGBFNciqsG3DfeWqpCYo78DDC8aU8jpTWUwiYx9pump:1796898551": {
+   "token": "BRAINROT",
+   "mint": "FLQUmsUGT1fkc47EcvyvMPTDUyKN5ujogs1fpUMdpump",
+   "monto_usd": 5.0,
+   "qty_raw": 27056691778309,
+   "abierta": "2026-12-10T10:31:37.808660+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
