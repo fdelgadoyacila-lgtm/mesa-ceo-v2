@@ -1235,9 +1235,7 @@
   }
  ],
  "cooldowns": {
-  "7jhgjfwer6d7emjvpuhjdxprxsqk7tdz7bxvyhefpump": "2026-12-10T00:52:01.912423+00:00",
-  "8tb6gxqbyqyfq9r4rh2f5hypvkntrsdermmwxbtfpump": "2026-12-10T01:07:24.783414+00:00",
-  "j8psdnp3qewkq2z1jjjfdmaqf7kcaijhr7gbr5kzpump": "2026-12-10T00:55:12.821153+00:00"
+  "8tb6gxqbyqyfq9r4rh2f5hypvkntrsdermmwxbtfpump": "2026-12-10T01:07:24.783414+00:00"
  },
  "vetados": {
   "78p8rzcf4zjmexvzln6ht3ph831cm7qmhsffpf8c93aj": {
@@ -1332,7 +1330,7 @@
   },
   "solana|4cxjzymnof1p6exhxhv1twps2x47cuumlwtge18spump": {
    "veces": 1,
-   "ult": 69
+   "ult": 78
   },
   "solana|9bb6nfecjbctnnlfko2fqvqbq8hhm13kcyycdqbgpump": {
    "veces": 1,
@@ -1357,10 +1355,6 @@
   "solana|8tb6gxqbyqyfq9r4rh2f5hypvkntrsdermmwxbtfpump": {
    "veces": 2,
    "ult": 58
-  },
-  "solana|hlxa8tgmpy2q3fchdrhuyteagf12h2aesewesr72pump": {
-   "veces": 1,
-   "ult": 53
   },
   "solana|43yakhc3tcsutgsxnxfgw8ukl8vkulufa4m6bninpump": {
    "veces": 1,
@@ -1421,10 +1415,14 @@
   "solana|cv8u678l71xav21rgrjnaxvxkhsxvsb99w8z1ncnpump": {
    "veces": 1,
    "ult": 76
+  },
+  "solana|bqzdzpwsvwh8dexu1f8t3vkqaykjisnjy63pyrqdvbj3": {
+   "veces": 1,
+   "ult": 78
   }
  },
- "rounds": 77,
- "sin_operar": 10,
+ "rounds": 78,
+ "sin_operar": 11,
  "relax": 3,
  "consec_perdidas": 6,
  "costos": {
@@ -1740,6 +1738,10 @@
   {
    "t": "2026-12-09 19:50:04",
    "equity": 15.5683
+  },
+  {
+   "t": "2026-12-09 19:55:42",
+   "equity": 15.5666
   }
  ],
  "cache_guardian": {
@@ -5931,6 +5933,35 @@
     "resumen": "solo 6 holders (< 100)",
     "veredicto": "REJECTED"
    }
+  },
+  "solana:bqzdzpwsvwh8dexu1f8t3vkqaykjisnjy63pyrqdvbj3": {
+   "ts": 1796864142.942868,
+   "res": {
+    "resultado": "PASA",
+    "flags": [],
+    "vetos": [],
+    "fuentes": [
+     "RugCheck"
+    ],
+    "notas": [],
+    "riesgo_venta": false,
+    "buy_tax": 0.0,
+    "sell_tax": 0.0,
+    "evidencia": {
+     "mayor_wallet_no_lp_pct": 3.86,
+     "insiders_pct": 0,
+     "cluster_wallets_iguales": 1,
+     "lp_bloqueada_pct": 100.0,
+     "holders": 381,
+     "top10_no_lp_pct": 28.26,
+     "rugcheck_score": 1,
+     "dev": "WLHv2UAZm6z4KyaaELi5pjdbJh6RESMva1Rnn8pJVVh",
+     "dev_balance": 0,
+     "liquidez_total": 9466.20741352452
+    },
+    "resumen": "sin riesgos críticos",
+    "veredicto": "CLEARED"
+   }
   }
  },
  "cache_inv": {
@@ -6658,62 +6689,17 @@
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.847062839164709,
+ "reserva_usd": 1.8454159194856368,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.04251237388893736,
+ "drawdown_actual": 0.04261366344429374,
  "pausa": null,
  "regimen": {
   "nombre": "tendencia_alcista",
-  "detalle": "BTC 24h +5.1%, 1h +0.1%, rango 24h 8.3%, amplitud 68% suben"
+  "detalle": "BTC 24h +4.9%, 1h +0.1%, rango 24h 8.3%, amplitud 72% suben"
  },
  "wallets": {
-  "pend": [
-   {
-    "token": "JOSE",
-    "cadena": "solana",
-    "contrato": "nHNRQxyPyqb5DJrKgV9e3rkgqUgZ2wW1iqm3tkMaFDJ",
-    "pool": "DooKsMJL138KtXmumQ14rrupLFPXwTDyn1azRzUXHcWH",
-    "wallet": "A8ke4xkyYZWv1niukkjpni4r9u1Vsi8r7Grh5Ew8mJ5G",
-    "compra_usd": 165.34,
-    "tx": "5ob39GiKBZyoAEmhu1AQE2xmux4Cm93CjJuw8UB3XuwPRSohn5fShdwStPq4zeF2Sz35qG5rVEVZDzdGwVuWPs6X",
-    "hist": {
-     "pools": 1,
-     "round_trips": 0,
-     "pnl_obs": 0,
-     "ganadores": 0,
-     "verificable": false
-    },
-    "t_sig": 1796863152.0,
-    "t_vista": 1796863804.37496,
-    "px_sig": 4.358213512000767e-05,
-    "liq_sig": 14578.4052,
-    "vol5_sig": 628.2588169201,
-    "verificable": false
-   },
-   {
-    "token": "CLAUDIA",
-    "cadena": "solana",
-    "contrato": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
-    "pool": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
-    "wallet": "BkbtvEGSyCqChwzwA9KJFWdLd4RwW9Ps78WUgpQ1Qrun",
-    "compra_usd": 525.79,
-    "tx": "gVwPRDWvcst83QM9MqKnDc1Rn4yRiac8EUhfoFReEAQmX6Gg7YNYQtXBGHx6gBy6iTpnDPVYXsWrXYdx8NyBBKV",
-    "hist": {
-     "pools": 11,
-     "round_trips": 3,
-     "pnl_obs": 162.26,
-     "ganadores": 3,
-     "verificable": true
-    },
-    "t_sig": 1796863236.0,
-    "t_vista": 1796863804.37496,
-    "px_sig": 0.012750464419463337,
-    "liq_sig": 534963.953,
-    "vol5_sig": 6397.5187045455,
-    "verificable": true
-   }
-  ],
+  "pend": [],
   "sombra": [
    {
     "k": "solana:FMWzgP4KY1EN62G7iCaWAwvoESWhRhPMdPTETDKax18u",
@@ -7013,6 +6999,30 @@
     "net": "solana",
     "pool": "4MDTqV6NgYFtsudiq6uR3d3anmQQzGscU3u82wTuh4D4",
     "liq": 20524.5128,
+    "cadena": "solana"
+   },
+   {
+    "k": "solana:DooKsMJL138KtXmumQ14rrupLFPXwTDyn1azRzUXHcWH",
+    "t": 1796864142.942868,
+    "px": 4.0508685234264166e-05,
+    "ver": false,
+    "token": "JOSE",
+    "wallet": "A8ke4xkyYZWv1niukkjpni4r9u1Vsi8r7Grh5Ew8mJ5G",
+    "net": "solana",
+    "pool": "DooKsMJL138KtXmumQ14rrupLFPXwTDyn1azRzUXHcWH",
+    "liq": 13704.2598,
+    "cadena": "solana"
+   },
+   {
+    "k": "solana:Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+    "t": 1796864142.942868,
+    "px": 0.012811152100047307,
+    "ver": true,
+    "token": "CLAUDIA",
+    "wallet": "BkbtvEGSyCqChwzwA9KJFWdLd4RwW9Ps78WUgpQ1Qrun",
+    "net": "solana",
+    "pool": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+    "liq": 534842.6505,
     "cadena": "solana"
    }
   ],
@@ -7421,16 +7431,6 @@
  },
  "razones_hist": [
   {
-   "liquidez": 34,
-   "volumen": 4,
-   "vetado": 5,
-   "mcap": 3,
-   "actividad": 1,
-   "scalping:sin_velas_1m": 2,
-   "scalping:volumen": 1,
-   "no_trade": 1
-  },
-  {
    "cooldown": 2,
    "vetado": 11,
    "mcap": 7,
@@ -7447,14 +7447,19 @@
    "actividad": 1,
    "volumen": 1,
    "tiempo_agotado": 1
+  },
+  {
+   "vetado": 7,
+   "liquidez": 46,
+   "mcap": 3
   }
  ],
- "equity": 15.568290416130962,
- "last_round": "2026-12-10T00:50:04.374960+00:00",
- "ultima_ronda_procesada": 77,
+ "equity": 15.56664349645189,
+ "last_round": "2026-12-10T00:55:42.942868+00:00",
+ "ultima_ronda_procesada": 78,
  "regimen_actual": {
   "nombre": "tendencia_alcista",
-  "detalle": "BTC 24h +5.1%, 1h +0.1%, rango 24h 8.3%, amplitud 68% suben"
+  "detalle": "BTC 24h +4.9%, 1h +0.1%, rango 24h 8.3%, amplitud 72% suben"
  },
  "ejecutor": {
   "dia": "2026-12-09",
