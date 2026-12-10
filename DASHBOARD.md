@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 19:41 (hora de Lima) · ronda 74 · última ronda procesada 74
+Última ejecución: 2026-12-09 19:45 (hora de Lima) · ronda 75 · última ronda procesada 75
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.576** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.573** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.855
+- Reserva SOL: 0.03 SOL ≈ $1.851
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.076 (SOL $62.07 → $61.76)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.103 (SOL $62.07 → $61.65)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,28 +66,31 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 83, desconocida 22, consolidado 6, ia 3, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 33, desconocida 16, ia 2
 
 ## Candidatos de la ronda
-Fartcoin(solana), AU79(solana)
+STRN(solana), ZAP(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- STRN: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod, lp_libre, top10_moderado, rugcheck_score_mod, rc_riesgo)
+- ZAP: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- ZOGE: **CLEARED** — sin riesgos críticos
+- Jesus: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-Ninguna.
+- STRN: **DEVUELTO** — máximo 20 operaciones/día alcanzado
 
 ## Rechazos de hoy por motivo
-- liquidez: 3214
-- mcap: 266
-- volumen: 208
-- scalping:sin_velas_1m: 107
-- scalping:volumen: 39
-- actividad: 24
+- liquidez: 3248
+- mcap: 269
+- volumen: 212
+- scalping:sin_velas_1m: 109
+- scalping:volumen: 40
+- actividad: 25
 - veto:clusters: 11
 - scalping:momentum: 11
 - sin_precio: 10
-- no_trade: 7
+- no_trade: 8
 - sin_velas: 6
 - scalping:no_cubre_costos: 6
 - veto:concentracion: 5
