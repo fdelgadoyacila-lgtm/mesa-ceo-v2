@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 22:00 (hora de Lima) · ronda 107 · última ronda procesada 107
+Última ejecución: 2026-12-09 22:05 (hora de Lima) · ronda 108 · última ronda procesada 108
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.554** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.553** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.833
+- Reserva SOL: 0.03 SOL ≈ $1.832
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.243 (SOL $62.07 → $61.07)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.248 (SOL $62.07 → $61.05)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,24 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 65, desconocida 18, consolidado 5, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 74, desconocida 13, defi 5, consolidado 4
 
 ## Candidatos de la ronda
-QEPE(solana), Netflix(solana)
+UGR(solana), CATE(solana)
 
 ## Veredictos del Guardián
-- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Netflix: **REJECTED** — wallet no-LP con 43.2% del supply (> 20%)
+- UGR: **CHALLENGED** — sin riesgos críticos (alertas: lp_libre, rugcheck_score_mod, rc_riesgo)
 - CATE: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
+- DCTY: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
 - TripleT: **CLEARED** — sin riesgos críticos
-- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- swordcat: **CLEARED** — sin riesgos críticos
+- OPCAT: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 4558
-- mcap: 410
+- liquidez: 4605
+- mcap: 416
 - volumen: 276
 - scalping:sin_velas_1m: 109
 - actividad: 44
