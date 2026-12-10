@@ -396,8 +396,10 @@
    "monto_usd": 3.53,
    "qty_raw": 3813257464854,
    "abierta": "2026-12-10T11:36:15.874425+00:00",
-   "cerrada": null,
-   "valor_salida_usd": null
+   "cerrada": "2026-12-10T11:38:14.736330+00:00",
+   "valor_salida_usd": 0.0,
+   "nota": "sin ruta de venta (/swap/v1/quote HTTP 400: {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}): se cuenta como pérdida total",
+   "pnl_usd": -3.53
   },
   "solana:Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk:1796902501": {
    "token": "JOB",
@@ -405,6 +407,25 @@
    "monto_usd": 3.47,
    "qty_raw": 1006277896,
    "abierta": "2026-12-10T11:36:38.310294+00:00",
+   "cerrada": "2026-12-10T11:41:42.840504+00:00",
+   "valor_salida_usd": 3.406847,
+   "pnl_usd": -0.06315300000000024
+  },
+  "solana:4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump:1796902902": {
+   "token": "DOG",
+   "mint": "Dogo3G6ekTSUVPv9Hqg9cqyz7HrBqNz9Enrm1LUDyGSG",
+   "monto_usd": 3.5,
+   "qty_raw": 1149205804529,
+   "abierta": "2026-12-10T11:42:17.851889+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
+  },
+  "solana:63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump:1796902902": {
+   "token": "SI",
+   "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+   "monto_usd": 3.44,
+   "qty_raw": 218925896,
+   "abierta": "2026-12-10T11:42:31.396328+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
