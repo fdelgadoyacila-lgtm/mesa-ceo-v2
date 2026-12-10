@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 03:03 (hora de Lima) · ronda 175 · última ronda procesada 175
+Última ejecución: 2026-12-10 03:08 (hora de Lima) · ronda 176 · última ronda procesada 176
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -36,7 +36,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.361 (SOL $62.07 → $60.58)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.376 (SOL $62.07 → $60.52)
 
 ## Posiciones abiertas
 Ninguna.
@@ -68,27 +68,26 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 65, desconocida 22, consolidado 5, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 72, desconocida 23, consolidado 4, ia 3
 
 ## Candidatos de la ronda
-TWO(solana), QEPE(solana)
+QBTC(solana), QEPE(solana)
 
 ## Veredictos del Guardián
-- TWO: **CLEARED** — sin riesgos críticos
+- QBTC: **CHALLENGED** — sin riesgos críticos (alertas: lp_libre, rugcheck_score_mod, rc_riesgo)
 - QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- ABR: **REJECTED** — posible honeypot: compras h1=3448/h6=20701 y 0 ventas (DEX pumpswap)
+- TripleT: **CLEARED** — sin riesgos críticos
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
 - Pois: **CLEARED** — sin riesgos críticos
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- swordcat: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1688
-- mcap: 170
-- volumen: 134
-- sin_precio: 25
+- liquidez: 1738
+- mcap: 175
+- volumen: 138
+- sin_precio: 26
 - veto:concentracion: 9
 - scalping:sin_velas_1m: 6
 - veto:clusters: 4
