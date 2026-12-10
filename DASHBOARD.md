@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 19:58 (hora de Lima) · ronda 78 · última ronda procesada 78
+Última ejecución: 2026-12-09 20:03 (hora de Lima) · ronda 79 · última ronda procesada 79
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.567** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.563** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.845
+- Reserva SOL: 0.03 SOL ≈ $1.842
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.164 (SOL $62.07 → $61.40)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.187 (SOL $62.07 → $61.30)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,21 +66,25 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 59, desconocida 14, defi 5, consolidado 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 64, desconocida 15, consolidado 5, ia 2
 
 ## Candidatos de la ronda
-earth(solana), mihao(solana)
+Punch(solana), Fartcoin(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Fartcoin: **CLEARED** — sin riesgos críticos
+- QI: **CLEARED** — sin riesgos críticos
+- baton: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- SI: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3384
-- mcap: 281
-- volumen: 217
+- liquidez: 3424
+- mcap: 286
+- volumen: 219
 - scalping:sin_velas_1m: 109
 - scalping:volumen: 40
 - actividad: 27
