@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 00:02 (hora de Lima) · ronda 135 · última ronda procesada 135
+Última ejecución: 2026-12-10 00:07 (hora de Lima) · ronda 136 · última ronda procesada 136
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.547** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.548** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.826
+- Reserva SOL: 0.03 SOL ≈ $1.827
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.290 (SOL $62.07 → $60.87)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.279 (SOL $62.07 → $60.92)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,20 +66,19 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 63, desconocida 18, consolidado 5, ia 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 66, desconocida 13, consolidado 5, gaming 1
 
 ## Candidatos de la ronda
-QEPE(solana), SI(solana)
+STONK(solana), mihao(solana)
 
 ## Veredictos del Guardián
-- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Fartcoin: **CLEARED** — sin riesgos críticos
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- OPCAT: **CLEARED** — sin riesgos críticos
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-Ninguno.
+- liquidez: 33
+- mcap: 5
+- volumen: 4
+- actividad: 1
