@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 18:26 (hora de Lima) · ronda 295 · última ronda procesada 295
+Última ejecución: 2026-12-10 18:33 (hora de Lima) · ronda 296 · última ronda procesada 296
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,20 +9,20 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $10.609** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $10.620** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $6.241
-- Reserva SOL: 0.03 SOL ≈ $1.740
-- Posiciones (valor conservador): $2.628
+- Reserva SOL: 0.03 SOL ≈ $1.745
+- Posiciones (valor conservador): $2.634
 
 ## P&L y riesgo
 - Hoy: realizado $-4.367 · operaciones 81 (sin límite diario) · fallidas 0
-- Total realizado: **$-3.784** · no realizado: **$-0.484**
+- Total realizado: **$-3.784** · no realizado: **$-0.478**
 - Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ $10
 - Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 07:43:30 (Lima)
 - Reglas papel: Guardián solo advierte (no veta ni bloquea) · tiempo máximo 15 min y solo se cierra en ganancia neta (si no, 'esperando positivo') · tamaño de la próxima entrada (interés compuesto): $3.57 (base: ingreso neto de la última cerrada $3.57; topes: USDC disponible y capital libre bajo $15)
-- Bucle del job: 2026-12-10 18:26:07 · 4 revisiones · 1 búsquedas de entradas · error: ninguno
+- Bucle del job: 2026-12-10 18:33:05 · 5 revisiones · 2 búsquedas de entradas · error: ninguno
 - Último intento forzado: 2026-12-10 07:22:19 · sin entrada · HYPNOTOAD: NO TRADE: API caída: Jupiter no dio precio
-- Drawdown máx: 43.2% · actual 2.6%
+- Drawdown máx: 43.2% · actual 2.5%
 - Operaciones cerradas: 50 · ganadoras 11 · perdedoras 39 · órdenes fallidas/expiradas 1
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -38,12 +38,12 @@
 | **Total salida** | -4.76923 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (50 cerradas): $-50.453 · mantener SOL (sobre $15): $-0.960 (SOL $62.07 → $58.10)
+- Compra al azar (50 cerradas): $-50.453 · mantener SOL (sobre $15): $-0.988 (SOL $62.07 → $57.99)
 
 ## Posiciones abiertas
 | Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado | Guardián |
 |---|---|---|---|---|---|---|---|---|---|---|
-| SI | 3.113 | 2.629 | -11.64% | 642.6 min | 15 min | 0.0150644 (-4.3%) | 0.0613 | $440,319 | esperando positivo | advertencia del Guardián: CHALLENGED |
+| SI | 3.113 | 2.635 | -11.45% | 649.6 min | 15 min | 0.0150644 (-4.3%) | 0.0613 | $439,935 | esperando positivo | advertencia del Guardián: CHALLENGED |
 
 ## Operaciones cerradas (scalping) — P&L neto tras costos y duración
 | Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo | Guardián |
@@ -105,7 +105,7 @@
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 59, desconocida 24, consolidado 6, ia 1, gaming 1, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 63, desconocida 26, consolidado 6, ia 4
 
 ## Candidatos de la ronda
 ninguno
@@ -117,9 +117,9 @@ Sin revisiones esta ronda.
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 6277
-- mcap: 701
-- volumen: 420
+- liquidez: 6332
+- mcap: 706
+- volumen: 421
 - actividad: 66
 - sin_precio: 60
 - veto:concentracion: 13
