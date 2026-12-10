@@ -1304,3 +1304,20 @@ Rondas consecutivas sin abrir ni cerrar: 6. Posiciones abiertas: 1/3.
 **Ajuste aplicado (nivel 3/3, solo no críticos):** mínimo de volumen 24h y operaciones/h x0.34; R/R mínimo B -0.3 (piso 0.8); score mínimo B -1.5 (piso 4.0); costo máximo +1.5pp; búsqueda ampliada a página 2 de trending desde el nivel 2.
 **Alternativas:** rotar a cadenas con menos candidatos, mirar nuevos pools en las 8 cadenas, evaluar estrategias de otro régimen. **Scalping: la antigua puerta de ventaja (El Escéptico) fue sustituida por la comprobación de costos reales de Jupiter: el movimiento restante esperado debe superar todos los costos.** El anti-parálisis solo relaja filtros secundarios de búsqueda; p demostrada con datos reales, EV neto >= 0.15R, R/R neto >= 1.5, confirmación técnica con volumen y liquidez de salida NO se relajan. Si el mercado no da ventaja neta tras costos, la mesa se queda en efectivo (no fabrica operaciones).
 
+## Auditoría de inactividad — ronda 266 — 2026-12-10 14:53:18 (Lima)
+Rondas consecutivas sin abrir ni cerrar: 9. Posiciones abiertas: 1/3.
+
+**Qué filtros bloquearon (últimas 3 rondas):**
+- liquidez: 137
+- mcap: 19
+- en_cartera: 3
+- actividad: 2
+- tiempo_agotado: 1
+- volumen: 1
+
+**Críticos (NO se tocan):** ninguno activo. Vetos de seguridad (honeypot, mint/freeze, permisos, liquidez insuficiente, concentración extrema, clústeres): intocables.
+**Posiblemente demasiado estrictos:** en_cartera (3), mcap (19), liquidez (137), actividad (2), tiempo_agotado (1), volumen (1)
+
+**Ajuste aplicado (nivel 3/3, solo no críticos):** mínimo de volumen 24h y operaciones/h x0.34; R/R mínimo B -0.3 (piso 0.8); score mínimo B -1.5 (piso 4.0); costo máximo +1.5pp; búsqueda ampliada a página 2 de trending desde el nivel 2.
+**Alternativas:** rotar a cadenas con menos candidatos, mirar nuevos pools en las 8 cadenas, evaluar estrategias de otro régimen. **Scalping: la antigua puerta de ventaja (El Escéptico) fue sustituida por la comprobación de costos reales de Jupiter: el movimiento restante esperado debe superar todos los costos.** El anti-parálisis solo relaja filtros secundarios de búsqueda; p demostrada con datos reales, EV neto >= 0.15R, R/R neto >= 1.5, confirmación técnica con volumen y liquidez de salida NO se relajan. Si el mercado no da ventaja neta tras costos, la mesa se queda en efectivo (no fabrica operaciones).
+
