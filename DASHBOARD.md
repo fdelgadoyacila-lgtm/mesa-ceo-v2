@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 22:18 (hora de Lima) · ronda 111 · última ronda procesada 111
+Última ejecución: 2026-12-09 22:22 (hora de Lima) · ronda 112 · última ronda procesada 112
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,7 +9,7 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.549** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.550** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
 - Reserva SOL: 0.03 SOL ≈ $1.828
 - Posiciones (valor conservador): $0.000
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.266 (SOL $62.07 → $60.97)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.262 (SOL $62.07 → $60.99)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,30 +66,31 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 66, desconocida 15, consolidado 4, gaming 2, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 39, desconocida 11, gaming 2, ia 1
 
 ## Candidatos de la ronda
-TripleT(solana), USELESS(solana)
+梁杰财(solana), QEPE(solana)
 
 ## Veredictos del Guardián
-- TripleT: **CLEARED** — sin riesgos críticos
-- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- DCTY: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
+- 梁杰财: **REJECTED** — wallet no-LP con 99.2% del supply (> 20%); top 10 (sin LP) con 99.3% del supply (> 60%: riesgo alto); RugCheck score 66 > 60
+- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Chadmas: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - TWO: **CLEARED** — sin riesgos críticos
+- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- ZOGE: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 4723
-- mcap: 429
-- volumen: 282
+- liquidez: 4759
+- mcap: 431
+- volumen: 286
 - scalping:sin_velas_1m: 109
 - actividad: 44
 - scalping:volumen: 40
-- sin_precio: 16
-- veto:concentracion: 13
+- sin_precio: 17
+- veto:concentracion: 14
 - veto:clusters: 13
 - scalping:momentum: 11
 - no_trade: 8
