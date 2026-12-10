@@ -10,6 +10,7 @@ import time
 from config import BASE_DECIMALES, LIMITES, PESOS_PUNTAJE
 from ejecutor.ajustes import entrada_forzada_permitida, perdida_diaria_aplica
 
+TOL_CONFLICTO_FORZADA = 0.15   # entradas forzadas (papel): el fill usa la cotización REAL de Jupiter; el DEX solo es referencia
 TOL_CONFLICTO = 0.08          # DexScreener/GeckoTerminal vs Jupiter: >8% de diferencia = datos en conflicto
 VIGENCIA_DATOS_S = 900        # evidencia de mercado de más de 15 min = vencida
 
@@ -70,7 +71,7 @@ def no_trade(c, plan, contra, inval, px_jup, forzada=False):
         m.append("API caída: Jupiter no dio precio")
     elif c.get("price"):
         dif = abs(px_jup / float(c["price"]) - 1)
-        if dif > TOL_CONFLICTO:
+        if dif > (TOL_CONFLICTO_FORZADA if forzada else TOL_CONFLICTO):
             m.append(f"datos en conflicto: Jupiter ${px_jup:.6g} vs DEX ${float(c['price']):.6g} ({dif:.0%})")
     ts = c.get("ts_datos")
     if ts and time.time() - ts > VIGENCIA_DATOS_S:

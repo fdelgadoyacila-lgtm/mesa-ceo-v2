@@ -765,12 +765,13 @@ def _entradas_scalping(state, D, P, now, rnd, t0):
                 ab_f, rech_f = [], [f"error {type(e).__name__}: {e}"]
             abiertas += ab_f
             rechazos += rech_f
+            state["ultima_forzada"] = {"hora_lima": lima(now), "abrio": [p["token"] for p in ab_f], "rechazos": rech_f[:6]}
             if not ab_f:
                 print(f"  [forzada] sin entrada: {'; '.join(rech_f[:4]) or 'sin candidatos válidos'}")
     return abiertas, rechazos, razones
 
 
-def _entrada_forzada(state, P, now, rnd, cands, max_eval=3, max_guardian=8):
+def _entrada_forzada(state, P, now, rnd, cands, max_eval=3, max_guardian=14, presupuesto_s=70):
     """PAPEL: abre la mejor candidata disponible aunque los filtros de señal la rechacen. Sigue exigiendo: liquidez >= mínimo
     forzado, sin peligro duro del Guardián (honeypot/mint/freeze/sin ventas/sin datos), cotización REAL de Jupiter de compra
     y venta, y las reglas duras del Ejecutor ($15, $5, 3 posiciones, equity stop $10). Rankea por puntaje 0-100."""
@@ -796,39 +797,41 @@ def _entrada_forzada(state, P, now, rnd, cands, max_eval=3, max_guardian=8):
     pool.sort(key=lambda c: c["score_cazador"], reverse=True)
     cache_f = state.setdefault("cache_guardian_forzado", {})   # caché aparte: el veto por liquidez normal no debe tapar los chequeos duros
     monto_eval = min(LIMITES["max_por_operacion_usd"], max(1.0, state.get("cash", 0.0) - 0.05))
-    listos, g_checks = [], 0
-    for c in pool:
-        if g_checks >= max_guardian or len(listos) >= max_eval:
-            break
-        g_checks += 1
-        g = guardian.revisar(c, Pf, cache_f, now.timestamp())
-        c["guardian"] = g
-        pd = operativa.peligro_duro(g)
-        if pd:
-            rech.append(f"{c['token']}: {pd[:80]}")
-            continue
-        c["inv"] = investigador.investigar(c, P, state["cache_inv"], now, now.timestamp())
-        c["sector"] = (c.get("inv") or {}).get("sector") or c.get("sector") or "desconocido"
-        ev = scalping.evaluar(c, monto_eval, now.timestamp(), forzada=True)
-        if not ev["ok"]:
-            rech.append(f"{c['token']}: {(ev['motivos'] or ['?'])[0][:80]}")
-            continue
-        c["plan"] = ev["plan"]
-        c["costos_scalp"] = {k: v for k, v in (ev["costos"] or {}).items() if k not in ("qc", "qv")}
-        c["senales_scalp"] = ev["senales"]
-        score, _ = gobierno.puntaje(c, ev["plan"])
-        listos.append((score, c, ev, g))
-    listos.sort(key=lambda t: t[0], reverse=True)
-    for score, c, ev, g in listos:
-        plan = ev["plan"]
-        cst = costos.estimar(c, monto_eval, plan["atr_pct"], g["buy_tax"], g["sell_tax"])
-        pos, fallo = tz.abrir(state, P, c, plan, "B", monto_eval, cst, now, rnd, g, c["inv"], c["sector"], c.get("narrativa"), None, forzada=True)
-        if pos and not fallo:
-            pos["filtros_ignorados_forzada"] = ev.get("filtros_ignorados") or []
-            ab.append(pos)
-            mesa._persistir()
-            break
-        rech.append(f"{c['token']}: {(fallo or {}).get('motivo', '?')[:100]}")
+    t_fin = time.time() + presupuesto_s
+    listos, g_checks, i = [], 0, 0
+    while i < len(pool) and g_checks < max_guardian and time.time() < t_fin and not ab:
+        while i < len(pool) and g_checks < max_guardian and len(listos) < max_eval and time.time() < t_fin:
+            c = pool[i]; i += 1
+            g_checks += 1
+            g = guardian.revisar(c, Pf, cache_f, now.timestamp())
+            c["guardian"] = g
+            pd = operativa.peligro_duro(g)
+            if pd:
+                rech.append(f"{c['token']}: {pd[:80]}")
+                continue
+            c["inv"] = investigador.investigar(c, P, state["cache_inv"], now, now.timestamp())
+            c["sector"] = (c.get("inv") or {}).get("sector") or c.get("sector") or "desconocido"
+            ev = scalping.evaluar(c, monto_eval, now.timestamp(), forzada=True)
+            if not ev["ok"]:
+                rech.append(f"{c['token']}: {(ev['motivos'] or ['?'])[0][:80]}")
+                continue
+            c["plan"] = ev["plan"]
+            c["costos_scalp"] = {k: v for k, v in (ev["costos"] or {}).items() if k not in ("qc", "qv")}
+            c["senales_scalp"] = ev["senales"]
+            score, _ = gobierno.puntaje(c, ev["plan"])
+            listos.append((score, c, ev, g))
+        listos.sort(key=lambda t: t[0], reverse=True)
+        for score, c, ev, g in listos:
+            plan = ev["plan"]
+            cst = costos.estimar(c, monto_eval, plan["atr_pct"], g["buy_tax"], g["sell_tax"])
+            pos, fallo = tz.abrir(state, P, c, plan, "B", monto_eval, cst, now, rnd, g, c["inv"], c["sector"], c.get("narrativa"), None, forzada=True)
+            if pos and not fallo:
+                pos["filtros_ignorados_forzada"] = ev.get("filtros_ignorados") or []
+                ab.append(pos)
+                mesa._persistir()
+                break
+            rech.append(f"{c['token']}: {(fallo or {}).get('motivo', '?')[:100]}")
+        listos = []
     return ab, rech
 
 
@@ -863,6 +866,8 @@ def bucle_scalping(perfil, D, P, t_inicio):
             except Exception as e:
                 ab = []
                 print(f"  [bucle] entradas: error {type(e).__name__}: {e}")
+            if (state.get("ultima_forzada") or {}).get("hora_lima") == lima(now):
+                cambios = True          # se guarda el intento forzado (también si no abrió) para que el dashboard lo muestre
             if ab:
                 cambios = True
                 abiertas_tot += ab

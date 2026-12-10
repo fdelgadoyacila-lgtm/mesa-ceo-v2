@@ -102,6 +102,7 @@ def generar(state, D, info):
           if perdida_diaria_aplica() else
           f"- Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ ${LIMITES['capital_pausa_usd']:.0f}"),
          f"- Entradas forzadas (papel): si pasan {SCALPING['entrada_forzada_cada_min']} min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: {_ult_entrada(state, now)}",
+         ("- Último intento forzado: " + (lambda u: f"{u.get('hora_lima')} · " + (("abrió " + ", ".join(u.get('abrio') or [])) if u.get('abrio') else "sin entrada · " + " | ".join(u.get('rechazos') or [])[:300]))(state["ultima_forzada"])) if state.get("ultima_forzada") else "- Último intento forzado: ninguno todavía",
          f"- Drawdown máx: {_dd(state.get('equity_curve', [])):.1%} · actual {state.get('drawdown_actual', 0):.1%}",
          f"- Operaciones cerradas: {len(cerr)} · ganadoras {len(gan)} · perdedoras {len(per)} · órdenes fallidas/expiradas {fall}", "",
          "## Costos acumulados (por separado; el monto cotizado NO es el recibido)",
