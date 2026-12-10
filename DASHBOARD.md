@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 00:58 (hora de Lima) · ronda 147 · última ronda procesada 147
+Última ejecución: 2026-12-10 01:02 (hora de Lima) · ronda 148 · última ronda procesada 148
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.544** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.542** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.823
+- Reserva SOL: 0.03 SOL ≈ $1.821
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.333 (SOL $62.07 → $60.70)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.257 (SOL $62.07 → $61.01)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,22 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 57, desconocida 22, consolidado 5, ia 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 78, desconocida 18, consolidado 5, ia 1, gaming 1
 
 ## Candidatos de la ronda
-OPCAT(solana), ZOGE(solana)
+Speed(solana), LSJUKE(solana)
 
 ## Veredictos del Guardián
-- OPCAT: **CLEARED** — sin riesgos críticos
-- ZOGE: **CLEARED** — sin riesgos críticos
-- Pois: **CLEARED** — sin riesgos críticos
-- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- TripleT: **CLEARED** — sin riesgos críticos
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 525
-- mcap: 55
-- volumen: 42
+- liquidez: 572
+- mcap: 62
+- volumen: 48
 - veto:concentracion: 4
 - actividad: 3
 - veto:clusters: 1
+- sin_precio: 1
