@@ -450,6 +450,15 @@
    "cerrada": "2026-12-10T11:58:28.463718+00:00",
    "valor_salida_usd": 3.406717,
    "pnl_usd": -0.0632830000000002
+  },
+  "solana:8nLYWB1q3aAHuMJznxQJpGgazyWo6uxEKxQchmuypump:1796904280": {
+   "token": "HOLD",
+   "mint": "qrzxt6CX2C9HNefCEhjTotiHa7FyEFy5Ji7DMKRpump",
+   "monto_usd": 3.41,
+   "qty_raw": 3106669358,
+   "abierta": "2026-12-10T12:05:25.344131+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
   }
  }
 }
