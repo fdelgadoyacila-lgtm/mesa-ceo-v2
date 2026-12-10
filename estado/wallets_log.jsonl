@@ -6375,3 +6375,8 @@
 {"hora": "2026-12-10T08:54:04.234957+00:00", "estado": "sombra_resuelta", "wallet": "EEUavDnbVfzkytNcBDz8V1sLHpLPWEHwRaSVzZaJnE12", "token": "USELESS", "verificable": false, "res": "timeout", "r_reglas": -0.17}
 {"hora": "2026-12-10T08:54:04.234957+00:00", "estado": "sombra_resuelta", "wallet": "F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe", "token": "Jesus", "verificable": false, "res": "timeout", "r_reglas": -0.55}
 {"hora": "2026-12-10T08:54:04.234957+00:00", "estado": "sombra_resuelta", "wallet": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp", "token": "VINE", "verificable": true, "res": "timeout", "r_reglas": -0.31}
+{"hora": "2026-12-10T09:01:04.321981+00:00", "estado": "sombra_resuelta", "wallet": "GkxkzXCDvvYS1kWXkYMwhRLsRMMdHGESg5HtbBMQcGkG", "token": "WW", "verificable": false, "res": "timeout", "r_reglas": -0.86}
+{"hora": "2026-12-10T09:01:04.321981+00:00", "estado": "sombra_resuelta", "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT", "token": "OPCAT", "verificable": true, "res": "timeout", "r_reglas": -0.62}
+{"hora": "2026-12-10T09:01:04.321981+00:00", "estado": "sombra_resuelta", "wallet": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp", "token": "USELESS", "verificable": true, "res": "timeout", "r_reglas": -0.19}
+{"hora": "2026-12-10T09:01:04.321981+00:00", "estado": "sombra_resuelta", "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7", "token": "OPCAT", "verificable": false, "res": "timeout", "r_reglas": -0.18}
+{"hora": "2026-12-10T09:01:04.321981+00:00", "estado": "sombra_resuelta", "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51", "token": "mihao", "verificable": false, "res": "timeout", "r_reglas": -0.34}
