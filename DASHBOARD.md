@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 01:11 (hora de Lima) · ronda 150 · última ronda procesada 150
+Última ejecución: 2026-12-10 01:15 (hora de Lima) · ronda 151 · última ronda procesada 151
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.549** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.545** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.828
+- Reserva SOL: 0.03 SOL ≈ $1.824
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.303 (SOL $62.07 → $60.82)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.304 (SOL $62.07 → $60.82)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,28 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 44, desconocida 12, defi 5, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 58, desconocida 7, consolidado 2, ia 1
 
 ## Candidatos de la ronda
-QEPE(solana), Chadmas(solana)
+CATE(solana), Fartcoin(solana)
 
 ## Veredictos del Guardián
-- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Chadmas: **REJECTED** — solo 0 holders (< 100)
-- GROKAMI: **CLEARED** — sin riesgos críticos
+- CATE: **CLEARED** — sin riesgos críticos
+- Fartcoin: **CLEARED** — sin riesgos críticos
+- VINE: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
+- CLAUDIA: **REJECTED** — 3 wallets del top10 con 1.147%-1.157% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- TripleT: **CLEARED** — sin riesgos críticos
+- mihao: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 650
-- mcap: 63
-- volumen: 50
+- liquidez: 693
+- mcap: 64
+- volumen: 51
 - veto:concentracion: 5
 - actividad: 3
+- veto:clusters: 2
 - sin_precio: 2
-- veto:clusters: 1
 - veto:clusters_mod: 1
