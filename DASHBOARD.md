@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 01:15 (hora de Lima) · ronda 151 · última ronda procesada 151
+Última ejecución: 2026-12-10 01:20 (hora de Lima) · ronda 152 · última ronda procesada 152
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.304 (SOL $62.07 → $60.82)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.291 (SOL $62.07 → $60.87)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,28 +66,23 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 58, desconocida 7, consolidado 2, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 80, desconocida 26, consolidado 5, ia 4, defi 1
 
 ## Candidatos de la ronda
-CATE(solana), Fartcoin(solana)
+AU79(solana), Fartcoin(solana)
 
 ## Veredictos del Guardián
-- CATE: **CLEARED** — sin riesgos críticos
-- Fartcoin: **CLEARED** — sin riesgos críticos
-- VINE: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
-- CLAUDIA: **REJECTED** — 3 wallets del top10 con 1.147%-1.157% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-- TripleT: **CLEARED** — sin riesgos críticos
-- mihao: **CLEARED** — sin riesgos críticos
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 693
-- mcap: 64
-- volumen: 51
+- liquidez: 757
+- mcap: 70
+- volumen: 54
 - veto:concentracion: 5
 - actividad: 3
+- sin_precio: 3
 - veto:clusters: 2
-- sin_precio: 2
 - veto:clusters_mod: 1
