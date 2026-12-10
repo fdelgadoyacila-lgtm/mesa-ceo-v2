@@ -507,8 +507,10 @@
    "monto_usd": 3.31,
    "qty_raw": 233802164500009,
    "abierta": "2026-12-10T12:44:27.062043+00:00",
-   "cerrada": null,
-   "valor_salida_usd": null
+   "cerrada": "2026-12-10T18:51:11.425949+00:00",
+   "valor_salida_usd": 0.0,
+   "nota": "sin ruta de venta (/swap/v1/quote HTTP 400: {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}): se cuenta como pérdida total",
+   "pnl_usd": -3.31
   },
   "solana:DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP:1796906610": {
    "token": "MoonaLisa",
