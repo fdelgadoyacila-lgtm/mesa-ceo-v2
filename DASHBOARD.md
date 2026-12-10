@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 20:24 (hora de Lima) · ronda 84 · última ronda procesada 84
+Última ejecución: 2026-12-09 20:28 (hora de Lima) · ronda 85 · última ronda procesada 85
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.555** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.552** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.834
+- Reserva SOL: 0.03 SOL ≈ $1.830
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.583 · operaciones 20/20 · fallidas 1
 - Total realizado: **$+0.583** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 4.8% · actual 4.3%
+- Drawdown máx: 4.8% · actual 4.4%
 - Operaciones cerradas: 10 · ganadoras 3 · perdedoras 7 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.234 (SOL $62.07 → $61.11)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.270 (SOL $62.07 → $60.96)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,24 +66,24 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 67, desconocida 15, consolidado 5, defi 5
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 47, desconocida 26, consolidado 5
 
 ## Candidatos de la ronda
-OPCAT(solana), PINO(solana)
+OPCAT(solana), baton(solana)
 
 ## Veredictos del Guardián
 - OPCAT: **CLEARED** — sin riesgos críticos
+- baton: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - PINO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- QI: **CLEARED** — sin riesgos críticos
-- VINE: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
 - SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3643
-- mcap: 311
+- liquidez: 3684
+- mcap: 315
 - volumen: 231
 - scalping:sin_velas_1m: 109
 - scalping:volumen: 40
