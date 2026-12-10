@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 19:45 (hora de Lima) · ronda 75 · última ronda procesada 75
+Última ejecución: 2026-12-09 19:49 (hora de Lima) · ronda 76 · última ronda procesada 76
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.573** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.570** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.851
+- Reserva SOL: 0.03 SOL ≈ $1.848
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.103 (SOL $62.07 → $61.65)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.124 (SOL $62.07 → $61.56)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,27 +66,24 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 33, desconocida 16, ia 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 76, desconocida 22, consolidado 6, ia 2
 
 ## Candidatos de la ronda
-STRN(solana), ZAP(solana)
+swordcat(solana), RUMORS(solana)
 
 ## Veredictos del Guardián
-- STRN: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod, lp_libre, top10_moderado, rugcheck_score_mod, rc_riesgo)
-- ZAP: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- ZOGE: **CLEARED** — sin riesgos críticos
-- Jesus: **CLEARED** — sin riesgos críticos
+- swordcat: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- STRN: **DEVUELTO** — máximo 20 operaciones/día alcanzado
+Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3248
-- mcap: 269
-- volumen: 212
+- liquidez: 3304
+- mcap: 276
+- volumen: 216
 - scalping:sin_velas_1m: 109
 - scalping:volumen: 40
-- actividad: 25
+- actividad: 26
 - veto:clusters: 11
 - scalping:momentum: 11
 - sin_precio: 10
