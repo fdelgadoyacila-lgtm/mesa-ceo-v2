@@ -335,3 +335,10 @@ class TestSenalScalping(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestBucleDefinidoAntesDeMain(unittest.TestCase):
+    def test_if_name_main_al_final(self):
+        src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ronda.py"), encoding="utf-8").read()
+        self.assertGreater(src.index('if __name__ == "__main__":'), src.rindex("\ndef bucle_scalping("))
+        self.assertTrue(hasattr(ronda, "bucle_scalping"))

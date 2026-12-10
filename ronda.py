@@ -710,8 +710,6 @@ def main():
                 print(f"Bucle scalping: error {type(e).__name__}: {e}")
 
 
-if __name__ == "__main__":
-    main()
 
 
 # ---------------------------------------------------------------- bucle scalping dentro del job (GitHub Actions)
@@ -901,3 +899,7 @@ def bucle_scalping(perfil, D, P, t_inicio):
     print(f"Bucle scalping: {ciclos} revisiones · cerró {len(cerradas_tot)} · abrió {len(abiertas_tot)} · "
           f"duración total del job {time.time() - t_inicio:.0f}s")
     return abiertas_tot, cerradas_tot
+
+
+if __name__ == "__main__":
+    main()

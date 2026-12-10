@@ -131,6 +131,8 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
         return _no("NO_TRADE", f"NO TRADE: cotización Jupiter falló ({e})")
     # stop definido ANTES de comprar (estructura de velas de 1 min), aplicado sobre el precio de referencia de Jupiter
     stop = px_jup * (1 - plan["stop_pct"]) if plan.get("stop_pct") else plan["stop"]
+    if forzada and plan.get("objetivo") and not plan["objetivo"] > px_jup:   # objetivo del plan sobre precio DEX; el Ejecutor exige stop < ref Jupiter < objetivo
+        plan["objetivo"] = px_jup * (1 + max(plan.get("target_pct") or 0.0, SCALPING["margen_neto_min_pct"]))
     ticket = {"id": f"C-R{ronda}-{mint[:10]}", "token": c["token"], "mint": mint, "lado": "COMPRA", "monto_usd": monto,
               "monto_aprobado_usd": monto, "slippage_max_bps": int(LIMITES["slippage_max_pct"] * 100), "stop": stop,
               "objetivo": plan["objetivo"], "precio_ref": px_jup, "guardian": ver, "tesorero_ok": True, "puntaje": score, "forzada": forzada,
