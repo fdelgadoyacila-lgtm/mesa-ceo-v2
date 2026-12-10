@@ -470,6 +470,15 @@
    "cerrada": "2026-12-10T12:22:19.654267+00:00",
    "valor_salida_usd": 2.646599,
    "pnl_usd": -0.0434009999999998
+  },
+  "solana:7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump:1796905752": {
+   "token": "TRENCHES",
+   "mint": "MRu5dFM6S2i9wXdmTvKdXEBTTLRwHLmjUBqVB9Zpump",
+   "monto_usd": 2.64,
+   "qty_raw": 1555802954386,
+   "abierta": "2026-12-10T12:30:06.261135+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
   }
  }
 }

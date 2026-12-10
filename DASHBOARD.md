@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 07:24 (hora de Lima) · ronda 213 · última ronda procesada 213
+Última ejecución: 2026-12-10 07:31 (hora de Lima) · ronda 214 · última ronda procesada 214
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,38 +9,40 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $11.154** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
-- USDC disponible: $9.361
-- Reserva SOL: 0.03 SOL ≈ $1.794
-- Posiciones (valor conservador): $0.000
+- **Capital total (patrimonio): $11.008** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- USDC disponible: $6.586
+- Reserva SOL: 0.03 SOL ≈ $1.798
+- Posiciones (valor conservador): $2.623
 
 ## P&L y riesgo
-- Hoy: realizado $-4.361 · operaciones 72 (sin límite diario) · fallidas 0
-- Total realizado: **$-3.777** · no realizado: **$+0.000**
+- Hoy: realizado $-4.361 · operaciones 73 (sin límite diario) · fallidas 0
+- Total realizado: **$-3.777** · no realizado: **$-0.151**
 - Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ $10
-- Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 07:13:27 (Lima)
-- Bucle del job: 2026-12-10 07:24:12 · 1 revisiones · 1 búsquedas de entradas · error: ninguno
+- Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 07:29:12 (Lima)
+- Bucle del job: 2026-12-10 07:31:13 · 1 revisiones · 1 búsquedas de entradas · error: ninguno
 - Último intento forzado: 2026-12-10 07:22:19 · sin entrada · HYPNOTOAD: NO TRADE: API caída: Jupiter no dio precio
-- Drawdown máx: 31.1% · actual 31.1%
+- Drawdown máx: 31.4% · actual 31.4%
 - Operaciones cerradas: 46 · ganadoras 9 · perdedoras 37 · órdenes fallidas/expiradas 1
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
 | Concepto | USD |
 |---|---|
-| Comisión de red | 0.04157 |
-| Priority fee | 0.85400 |
+| Comisión de red | 0.04187 |
+| Priority fee | 0.86598 |
 | Slippage (medido; en papel = 0, no existe fill real) | 0.00000 |
 | Price impact (ya incluido en la cotización) | 2.00110 |
-| Apertura de cuenta de token (renta) | 5.65271 |
+| Apertura de cuenta de token (renta) | 5.77479 |
 | Renta recuperada al cerrar cuenta | 5.65271 |
-| **Total entrada** | 7.21721 |
+| **Total entrada** | 7.35156 |
 | **Total salida** | -4.32053 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (46 cerradas): $-47.017 · mantener SOL (sobre $15): $-0.519 (SOL $62.07 → $59.92)
+- Compra al azar (46 cerradas): $-47.017 · mantener SOL (sobre $15): $-0.520 (SOL $62.07 → $59.92)
 
 ## Posiciones abiertas
-Ninguna.
+| Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| TWO | 2.774 | 0.000 | +0.00% | 2.0 min | 5 min | 0.00201103 (-5.0%) | 0.0231 | $114,805 | ok |
 
 ## Operaciones cerradas (scalping) — P&L neto tras costos y duración
 | Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo |
@@ -77,13 +79,13 @@ Ninguna.
 | GROKAMI | 04:04:46 | 04:08:05 | 3.3 min | -0.3700 | 0.1330 | stop pre-compra: precio ejecutable 7.6181e-05 <= stop 7.86175e-05 | PAPEL (fill simulado con cotización real de Jupiter) |
 
 ## Criptomonedas operadas y capital invertido
-- **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $9.361
+- **Capital invertido ahora: $2.774** en 1 posición(es) · disponible en USDC: $6.586
 | Token | Categoría | Compras | Ventas | Comprado $ | Vendido $ |
 |---|---|---|---|---|---|
 | mihao (`4CxjZy…`) | memecoin | 4 | 4 | 16.850 | 16.962 |
+| TWO (`7jHGjf…`) | memecoin | 5 | 4 | 15.320 | 13.281 |
 | QEPE (`A5uLjx…`) | desconocida | 4 | 4 | 14.690 | 14.234 |
 | Punch (`NV2RYH…`) | memecoin | 3 | 3 | 12.930 | 12.101 |
-| TWO (`7jHGjf…`) | memecoin | 4 | 4 | 12.680 | 13.281 |
 | TripleT (`J8PSdN…`) | memecoin | 3 | 3 | 12.560 | 12.494 |
 | STONK (`6GmAFS…`) | desconocida | 3 | 3 | 12.280 | 12.271 |
 | PINO (`6d9fD5…`) | memecoin | 3 | 3 | 11.090 | 11.031 |
@@ -102,26 +104,26 @@ Ninguna.
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 78, desconocida 26, consolidado 6, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 86, desconocida 26, consolidado 4, ia 1, gaming 1
 
 ## Candidatos de la ronda
 ninguno
 
 ## Veredictos del Guardián
-- CATE: **CLEARED** — sin riesgos críticos
-- LIANG: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - Fartcoin: **CLEARED** — sin riesgos críticos
-- SHRINCS: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- JIMMY: **CLEARED** — sin riesgos críticos
+- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CATE: **CLEARED** — sin riesgos críticos
+- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TWO: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- HYPNOTOAD: **NO TRADE** — API caída: Jupiter no dio precio
+- TWO: **COMPRA $2.64 (papel)** — puntaje 81.5
 
 ## Rechazos de hoy por motivo
-- liquidez: 3094
-- mcap: 304
-- volumen: 230
-- sin_precio: 52
+- liquidez: 3140
+- mcap: 308
+- volumen: 236
+- sin_precio: 53
 - veto:concentracion: 13
 - veto:clusters: 6
 - scalping:sin_velas_1m: 6
@@ -134,5 +136,4 @@ ninguno
 - veto:sin_ventas: 1
 
 ## Alertas de la ronda
-- **VENTA EJECUTADA (papel)** — QEPE `A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL` · recibido neto $2.5308 · P&L neto $-0.2935 · motivo: stop pre-compra: precio ejecutable 0.000631219 <= stop 0.000656846
-- **STOP** — QEPE: stop pre-compra: precio ejecutable 0.000631219 <= stop 0.000656846 · P&L neto $-0.293
+- **COMPRA EJECUTADA (papel)** — TWO `7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump` · $2.64 USDC · 1247.302029 tokens · costos $0.1344 · puntaje 81.5 · Guardián CLEARED · categoría memecoin
