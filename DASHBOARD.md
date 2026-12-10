@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 00:34 (hora de Lima) · ronda 142 · última ronda procesada 142
+Última ejecución: 2026-12-10 00:38 (hora de Lima) · ronda 143 · última ronda procesada 143
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -11,7 +11,7 @@
 ## Capital (tope total $15 incluida la reserva de SOL)
 - **Capital total (patrimonio): $15.545** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.823
+- Reserva SOL: 0.03 SOL ≈ $1.824
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.299 (SOL $62.07 → $60.84)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.313 (SOL $62.07 → $60.78)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,20 +66,28 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 78, desconocida 18, consolidado 5, ia 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 61, desconocida 16, consolidado 5, ia 2, gaming 1
 
 ## Candidatos de la ronda
-Jesus(solana), Fartcoin(solana)
+QEPE(solana), UKFLMS(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- UKFLMS: **REJECTED** — 4 wallets del top10 con 0.794%-0.801% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- AAPL: **REJECTED** — wallet no-LP con 57.1% del supply (> 20%); top 10 (sin LP) con 69.5% del supply (> 60%: riesgo alto)
+- mihao: **CLEARED** — sin riesgos críticos
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- Starknet: **REJECTED** — wallet no-LP con 34.5% del supply (> 20%)
+- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 315
-- mcap: 35
-- volumen: 23
+- liquidez: 346
+- mcap: 39
+- volumen: 26
+- veto:concentracion: 4
 - actividad: 3
-- veto:concentracion: 2
+- veto:clusters: 1
