@@ -82,7 +82,7 @@ SCALPING = dict(
     esperado_max_pct=0.08,        # tope del movimiento restante esperado
     margen_neto_min_pct=0.001,    # el movimiento esperado debe superar costos + 0.3%
     caida_liquidez_pct=30.0,      # caída de liquidez que fuerza la salida
-    bucle_max_s=270,              # bucle dentro del job: hasta 4.5 min (por debajo del cron de 5 min)
+    bucle_max_s=330,              # bucle dentro del job: hasta 5.5 min (la ronda tarda ~3-3.7 min; el job tiene 8 min de tope)
     bucle_intervalo_s=15,         # revisa posiciones abiertas cada 15 s
     bucle_entradas_cada_s=60,     # busca nuevas entradas dentro del bucle como mucho cada 60 s
 )

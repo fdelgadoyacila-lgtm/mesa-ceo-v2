@@ -715,7 +715,7 @@ if __name__ == "__main__":
 
 
 # ---------------------------------------------------------------- bucle scalping dentro del job (GitHub Actions)
-def _entradas_scalping(state, D, P, now, rnd, t0):
+def _entradas_scalping(state, D, P, now, rnd, t0, hard_end=None):
     """Busca nuevas entradas de scalping (Cazador -> Guardián -> señales 1m -> costos reales -> puntaje/Tesorero/Ejecutor).
     Devuelve (abiertas, rechazos, razones)."""
     abiertas, rechazos, razones = [], [], {}
@@ -724,7 +724,8 @@ def _entradas_scalping(state, D, P, now, rnd, t0):
     vet = {k for k, v in state["vetados"].items() if (datos.parse_iso(v["hasta"]) or now) > now}
     tenidos = {p["contract"].lower() for p in state["open_positions"]}
     cds = {k: v for k, v in state["cooldowns"].items() if (datos.parse_iso(v) or now) > now}
-    cands, info = cazador.explorar(state, P, rnd, now, deadline=time.time() + 40)
+    dl = time.time() + 40 if not hard_end else min(time.time() + 40, hard_end - 10)
+    cands, info = cazador.explorar(state, P, rnd, now, deadline=dl)
     prio, reserva, rech, razones, _ = cazador.seleccionar(cands, state, P, rnd, now, tenidos, set(cds), vet)
     operativa.RONDA["candidatos"].extend(cands)
     checks = 0
@@ -760,7 +761,7 @@ def _entradas_scalping(state, D, P, now, rnd, t0):
         debida, _ = operativa.forzada_debida(state, now)
         if debida:
             try:
-                ab_f, rech_f = _entrada_forzada(state, P, now, rnd, cands)
+                ab_f, rech_f = _entrada_forzada(state, P, now, rnd, cands, presupuesto_s=max(10, min(70, (hard_end or time.time() + 70) - time.time())))
             except Exception as e:
                 ab_f, rech_f = [], [f"error {type(e).__name__}: {e}"]
             abiertas += ab_f
@@ -841,9 +842,14 @@ def bucle_scalping(perfil, D, P, t_inicio):
     Busca nuevas entradas como mucho cada SCALPING['bucle_entradas_cada_s']. Guarda el estado tras cada acción."""
     fin = t_inicio + SCALPING["bucle_max_s"]
     ciclos, cerradas_tot, abiertas_tot = 0, [], []
-    ult_entradas = time.time() - SCALPING["bucle_entradas_cada_s"] / 2   # primera búsqueda a los ~30 s (cadencia de 5 min)
-    while time.time() + SCALPING["bucle_intervalo_s"] < fin:
-        time.sleep(SCALPING["bucle_intervalo_s"])
+    hard_end = fin + 25          # tope duro para trabajo ya iniciado (el job tiene 8 min en total)
+    diag = {"ciclos": 0, "busquedas_entradas": 0, "error": None}
+    ult_entradas = time.time() - SCALPING["bucle_entradas_cada_s"]   # primera búsqueda de entradas nada más empezar el bucle
+    primera = True
+    while time.time() + (0 if primera else SCALPING["bucle_intervalo_s"]) < fin:
+        if not primera:
+            time.sleep(SCALPING["bucle_intervalo_s"])
+        primera = False
         ciclos += 1
         now = now_utc()
         state = load_json(os.path.join(D, "estado.json"), None)
@@ -861,10 +867,12 @@ def bucle_scalping(perfil, D, P, t_inicio):
                     print(f"  [bucle {hhmm(now)}] CERRÓ {t} · P&L neto ${pnl:+.4f} · {mot}")
         if time.time() - ult_entradas >= SCALPING["bucle_entradas_cada_s"] and len(state["open_positions"]) < LIMITES["max_posiciones"]:
             ult_entradas = time.time()
+            diag["busquedas_entradas"] += 1
             try:
-                ab, _, _ = _entradas_scalping(state, D, P, now, rnd, t_inicio)
+                ab, _, _ = _entradas_scalping(state, D, P, now, rnd, t_inicio, hard_end=hard_end)
             except Exception as e:
                 ab = []
+                diag["error"] = f"{type(e).__name__}: {e}"[:200]
                 print(f"  [bucle] entradas: error {type(e).__name__}: {e}")
             if (state.get("ultima_forzada") or {}).get("hora_lima") == lima(now):
                 cambios = True          # se guarda el intento forzado (también si no abrió) para que el dashboard lo muestre
@@ -880,6 +888,16 @@ def bucle_scalping(perfil, D, P, t_inicio):
                 dashboard.generar(state, D, {"errores": []})
             except Exception as e:
                 print(f"  [bucle] dashboard: {type(e).__name__}: {e}")
+    diag["ciclos"] = ciclos
+    try:   # diagnóstico visible en el dashboard: el bucle corrió, cuántas búsquedas de entradas hizo y si hubo error
+        state = load_json(os.path.join(D, "estado.json"), None)
+        if state:
+            diag["hora_lima"] = lima(now_utc())
+            state["bucle_diag"] = diag
+            save_json(os.path.join(D, "estado.json"), state)
+            dashboard.generar(state, D, {"errores": []})
+    except Exception as e:
+        print(f"  [bucle] diagnóstico: {type(e).__name__}: {e}")
     print(f"Bucle scalping: {ciclos} revisiones · cerró {len(cerradas_tot)} · abrió {len(abiertas_tot)} · "
           f"duración total del job {time.time() - t_inicio:.0f}s")
     return abiertas_tot, cerradas_tot
