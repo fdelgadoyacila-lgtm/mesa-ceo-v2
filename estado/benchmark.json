@@ -325,8 +325,10 @@
    "monto_usd": 5.0,
    "qty_raw": 27056691778309,
    "abierta": "2026-12-10T10:31:37.808660+00:00",
-   "cerrada": null,
-   "valor_salida_usd": null
+   "cerrada": "2026-12-10T10:33:09.423438+00:00",
+   "valor_salida_usd": 0.0,
+   "nota": "sin ruta de venta (/swap/v1/quote HTTP 400: {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}): se cuenta como pérdida total",
+   "pnl_usd": -5.0
   }
  }
 }
