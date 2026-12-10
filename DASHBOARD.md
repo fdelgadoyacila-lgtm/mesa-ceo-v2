@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 19:17 (hora de Lima) · ronda 68 · última ronda procesada 68
+Última ejecución: 2026-12-09 19:21 (hora de Lima) · ronda 69 · última ronda procesada 69
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -11,14 +11,14 @@
 ## Capital (tope total $15 incluida la reserva de SOL)
 - **Capital total (patrimonio): $15.585** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.864
+- Reserva SOL: 0.03 SOL ≈ $1.863
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.583 · operaciones 20/20 · fallidas 1
 - Total realizado: **$+0.583** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 4.8% · actual 4.1%
+- Drawdown máx: 4.8% · actual 4.2%
 - Operaciones cerradas: 10 · ganadoras 3 · perdedoras 7 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $+0.018 (SOL $62.07 → $62.15)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.003 (SOL $62.07 → $62.06)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,25 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 77, desconocida 23, ia 3, consolidado 2, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 48, desconocida 18, consolidado 2, ia 1
 
 ## Candidatos de la ronda
-VCITY(solana), CLAUDIA(solana)
+ZOGE(solana), mihao(solana)
 
 ## Veredictos del Guardián
-- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- ZOGE: **CHALLENGED** — sin riesgos críticos (alertas: lp_libre, rugcheck_score_mod, rc_riesgo)
 - mihao: **CLEARED** — sin riesgos críticos
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- JOSE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
+- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
+- ZOGE: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 2965
-- mcap: 247
-- volumen: 191
+- liquidez: 2997
+- mcap: 250
+- volumen: 195
 - scalping:sin_velas_1m: 104
 - scalping:volumen: 39
 - actividad: 23
