@@ -329,6 +329,15 @@
    "valor_salida_usd": 0.0,
    "nota": "sin ruta de venta (/swap/v1/quote HTTP 400: {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}): se cuenta como pérdida total",
    "pnl_usd": -5.0
+  },
+  "solana:9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump:1796899443": {
+   "token": "CASH",
+   "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+   "monto_usd": 3.59,
+   "qty_raw": 3589222,
+   "abierta": "2026-12-10T10:45:06.692463+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
   }
  }
 }
