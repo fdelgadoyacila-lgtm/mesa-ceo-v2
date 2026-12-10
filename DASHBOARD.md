@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 23:14 (hora de Lima) · ronda 124 · última ronda procesada 124
+Última ejecución: 2026-12-09 23:18 (hora de Lima) · ronda 125 · última ronda procesada 125
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.545** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.549** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.824
+- Reserva SOL: 0.03 SOL ≈ $1.828
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.301 (SOL $62.07 → $60.83)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.288 (SOL $62.07 → $60.88)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,25 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 80, desconocida 18, consolidado 5, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 65, desconocida 16, consolidado 5, gaming 1
 
 ## Candidatos de la ronda
-PINO(solana), Fartcoin(solana)
+QEPE(solana), CATE(solana)
 
 ## Veredictos del Guardián
-- PINO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CATE: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
 - Fartcoin: **CLEARED** — sin riesgos críticos
-- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
-- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 5281
-- mcap: 498
-- volumen: 316
+- liquidez: 5313
+- mcap: 505
+- volumen: 319
 - scalping:sin_velas_1m: 109
 - actividad: 45
 - scalping:volumen: 40
