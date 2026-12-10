@@ -53,7 +53,7 @@
    "guardian": "sin riesgos críticos",
    "investigador": "pool creado hace 38.9 h en pumpswap (solana); mcap $22,555, FDV $22,555 (FDV/mcap 1.0x) | alertas: 1",
    "sentimiento": null,
-   "last_check_ts": 1796915917.251564,
+   "last_check_ts": 1796916340.679283,
    "fallos_venta": 0,
    "costos_pagados": 0.13463924931153112,
    "ejec": true,
@@ -111,10 +111,10 @@
    "dev_balance_entrada": 0,
    "valor_pico": 3.31,
    "trail_on": false,
-   "liq_actual": 10638.76,
-   "valor_actual": 2.578254,
-   "pnl_pct": -0.21957094196438962,
-   "pnl_neto_usd": -0.7563426846988408,
+   "liq_actual": 10738.37,
+   "valor_actual": 2.598232,
+   "pnl_pct": -0.21377120545961834,
+   "pnl_neto_usd": -0.7363646846988408,
    "esperando_positivo": true
   },
   {
@@ -160,7 +160,7 @@
    "guardian": "sin riesgos críticos (alertas: clusters_mod)",
    "investigador": "pool creado hace 1917.0 h en raydium (solana); mcap $15,734,255, FDV $15,734,223 (FDV/mcap 1.0x) | alertas: 1",
    "sentimiento": null,
-   "last_check_ts": 1796915917.251564,
+   "last_check_ts": 1796916340.679283,
    "fallos_venta": 0,
    "costos_pagados": 0.12315164667868755,
    "ejec": true,
@@ -221,10 +221,10 @@
    "dev_balance_entrada": 0,
    "valor_pico": 2.99,
    "trail_on": false,
-   "liq_actual": 458438.88,
-   "valor_actual": 2.809782,
-   "pnl_pct": -0.05840966933683039,
-   "pnl_neto_usd": -0.18183815827791117,
+   "liq_actual": 458402.12,
+   "valor_actual": 2.766847,
+   "pnl_pct": -0.07220115939990064,
+   "pnl_neto_usd": -0.2247731582779111,
    "esperando_positivo": true
   }
  ],
@@ -5810,10 +5810,6 @@
  ],
  "cooldowns": {},
  "vetados": {
-  "ahhn5aajm1pw7u9jhra6nrexfg45cwe2stelr9uf3ebc": {
-   "hasta": "2026-12-10T15:19:13.605116+00:00",
-   "motivo": "wallet no-LP con 99.2% del supply (> 20%); top 10 (sin LP) con 99.3% del supply (> 60%: riesgo alto); RugCheck score 66 > 60"
-  },
   "f7peddhjhpuzf5gt9wy9wygg8ytchqn8yxqmvotjqew9": {
    "hasta": "2026-12-10T15:27:24.574513+00:00",
    "motivo": "5 wallets del top10 con 1.334%-1.346% del supply (porcentaje casi idéntico: patrón de wallets controladas)"
@@ -6024,18 +6020,6 @@
    "veces": 1,
    "ult": 224
   },
-  "solana|46e9bgigfhqy4qeulls1a23zhbtbyaukkcwbufhjpump": {
-   "veces": 1,
-   "ult": 203
-  },
-  "solana|e34jn7hca9hmxicogdf2pp46txkjhrzqpdtzyjfyuzv1": {
-   "veces": 1,
-   "ult": 203
-  },
-  "solana|ayglysixenw7a3hmngqu4shxbrwwbwbjjnaoztorfks": {
-   "veces": 1,
-   "ult": 203
-  },
   "solana|hf4jw7fucpesk6gk7ttvffnqgzbuql2ozu3exhfj5czn": {
    "veces": 1,
    "ult": 204
@@ -6145,8 +6129,8 @@
    "ult": 227
   }
  },
- "rounds": 227,
- "sin_operar": 11,
+ "rounds": 228,
+ "sin_operar": 12,
  "relax": 3,
  "consec_perdidas": 0,
  "costos": {
@@ -7062,6 +7046,10 @@
   {
    "t": "2026-12-10 10:18:37",
    "equity": 9.8338
+  },
+  {
+   "t": "2026-12-10 10:25:40",
+   "equity": 9.8
   }
  ],
  "cache_guardian": {
@@ -15894,10 +15882,10 @@
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.7843044948655682,
+ "reserva_usd": 1.7734842075167787,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.39519734186384037,
+ "drawdown_actual": 0.3972747269726481,
  "pausa": "drawdown máximo (40%); reanuda 11:06",
  "regimen": {
   "nombre": "tendencia_bajista",
@@ -16396,17 +16384,6 @@
  },
  "razones_hist": [
   {
-   "en_cartera": 2,
-   "mcap": 3,
-   "liquidez": 41,
-   "actividad": 2,
-   "volumen": 5,
-   "sin_precio": 1,
-   "scalping:volumen": 1,
-   "scalping:sin_velas_1m": 1,
-   "pausa_riesgo": 3
-  },
-  {
    "en_cartera": 1,
    "mcap": 2,
    "liquidez": 22,
@@ -16419,14 +16396,17 @@
    "actividad": 2,
    "volumen": 1,
    "sin_precio": 1
+  },
+  {
+   "liquidez": 20
   }
  ],
- "equity": 9.833801680085145,
- "last_round": "2026-12-10T15:18:37.251564+00:00",
- "ultima_ronda_procesada": 227,
+ "equity": 9.800024392736354,
+ "last_round": "2026-12-10T15:25:40.679283+00:00",
+ "ultima_ronda_procesada": 228,
  "regimen_actual": {
   "nombre": "tendencia_bajista",
-  "detalle": "BTC 24h -5.1%, 1h -0.2%, rango 24h 7.3%, amplitud 19% suben"
+  "detalle": "(último conocido) BTC 24h -5.1%, 1h -0.2%, rango 24h 7.3%, amplitud 19% suben"
  },
  "ejecutor": {
   "dia": "2026-12-10",
@@ -17333,10 +17313,10 @@
  },
  "ultima_entrada_ts": 1796906610.632279,
  "bucle_diag": {
-  "ciclos": 8,
-  "busquedas_entradas": 2,
+  "ciclos": 11,
+  "busquedas_entradas": 3,
   "error": null,
-  "hora_lima": "2026-12-10 10:23:53"
+  "hora_lima": "2026-12-10 10:31:10"
  },
  "cache_guardian_forzado": {
   "solana:hleqkixsmezysws7ygtfktujvqyd6wbzdws4rfurpump": {
