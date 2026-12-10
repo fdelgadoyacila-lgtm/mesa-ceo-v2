@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 23:36 (hora de Lima) · ronda 129 · última ronda procesada 129
+Última ejecución: 2026-12-09 23:40 (hora de Lima) · ronda 130 · última ronda procesada 130
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.551** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.553** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.830
+- Reserva SOL: 0.03 SOL ≈ $1.832
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.583 · operaciones 20/20 · fallidas 1
 - Total realizado: **$+0.583** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 4.8% · actual 4.4%
+- Drawdown máx: 4.8% · actual 4.3%
 - Operaciones cerradas: 10 · ganadoras 3 · perdedoras 7 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.237 (SOL $62.07 → $61.09)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.242 (SOL $62.07 → $61.07)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,30 +66,31 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 39, desconocida 12, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 52, desconocida 15, ia 1, gaming 1
 
 ## Candidatos de la ronda
-Wheel(solana), CBUCKS(solana)
+QEPE(solana), TWO(solana)
 
 ## Veredictos del Guardián
-- Wheel: **CLEARED** — sin riesgos críticos
-- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
-- WW: **CLEARED** — sin riesgos críticos
+- QEPE: **REJECTED** — wallet no-LP con 80.0% del supply (> 20%); solo 82 holders (< 100); top 10 (sin LP) con 81.6% del supply (> 60%: riesgo alto)
+- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
 - Jesus: **CLEARED** — sin riesgos críticos
-- ZOGE: **CLEARED** — sin riesgos críticos
+- GROKAMI: **CLEARED** — sin riesgos críticos
+- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 5505
-- mcap: 522
-- volumen: 333
+- liquidez: 5554
+- mcap: 525
+- volumen: 338
 - scalping:sin_velas_1m: 109
-- actividad: 46
+- actividad: 47
 - scalping:volumen: 40
 - sin_precio: 20
-- veto:concentracion: 16
+- veto:concentracion: 17
 - veto:clusters: 14
 - scalping:momentum: 11
 - no_trade: 8
