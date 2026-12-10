@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 21:14 (hora de Lima) · ronda 96 · última ronda procesada 96
+Última ejecución: 2026-12-09 21:18 (hora de Lima) · ronda 97 · última ronda procesada 97
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.543** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.547** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.822
+- Reserva SOL: 0.03 SOL ≈ $1.826
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.296 (SOL $62.07 → $60.85)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.265 (SOL $62.07 → $60.98)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,22 +66,24 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 43, desconocida 10, defi 5
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 36, desconocida 8, consolidado 2
 
 ## Candidatos de la ronda
-WW(solana), Jesus(solana)
+mihao(solana), Fartcoin(solana)
 
 ## Veredictos del Guardián
-- WW: **CLEARED** — sin riesgos críticos
-- Jesus: **CLEARED** — sin riesgos críticos
-- Suzy: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- mihao: **CLEARED** — sin riesgos críticos
+- Fartcoin: **CLEARED** — sin riesgos críticos
+- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TWO: **CLEARED** — sin riesgos críticos
+- LDR: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 4174
-- mcap: 367
+- liquidez: 4198
+- mcap: 368
 - volumen: 249
 - scalping:sin_velas_1m: 109
 - actividad: 44
