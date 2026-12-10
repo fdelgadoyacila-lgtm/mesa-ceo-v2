@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 00:25 (hora de Lima) · ronda 140 · última ronda procesada 140
+Última ejecución: 2026-12-10 00:29 (hora de Lima) · ronda 141 · última ronda procesada 141
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.545** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.548** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.823
+- Reserva SOL: 0.03 SOL ≈ $1.826
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.303 (SOL $62.07 → $60.82)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.305 (SOL $62.07 → $60.81)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,17 +66,15 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 67, desconocida 18, ia 3, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 58, desconocida 11, ia 1, gaming 1
 
 ## Candidatos de la ronda
-WW(solana), FIGHT(solana)
+OMURA(solana), Chadmas(solana)
 
 ## Veredictos del Guardián
-- WW: **CLEARED** — sin riesgos críticos
-- FIGHT: **REJECTED** — wallet no-LP con 21.2% del supply (> 20%); 3 wallets del top10 con 0.506%-0.517% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- GTA 7 VII: **REJECTED** — wallet no-LP con 32.4% del supply (> 20%); solo 66 holders (< 100)
-- ZAP: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- OMURA: **CLEARED** — sin riesgos críticos
+- Chadmas: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - ZOGE: **CLEARED** — sin riesgos críticos
 - Jesus: **CLEARED** — sin riesgos críticos
 
@@ -84,8 +82,8 @@ WW(solana), FIGHT(solana)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 222
-- mcap: 24
-- volumen: 13
+- liquidez: 270
+- mcap: 26
+- volumen: 17
 - actividad: 3
 - veto:concentracion: 2
