@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 01:57 (hora de Lima) · ronda 160 · última ronda procesada 160
+Última ejecución: 2026-12-10 02:02 (hora de Lima) · ronda 161 · última ronda procesada 161
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.547** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.548** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.826
+- Reserva SOL: 0.03 SOL ≈ $1.827
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.295 (SOL $62.07 → $60.85)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.281 (SOL $62.07 → $60.91)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,26 +66,22 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 79, desconocida 22, consolidado 5, ia 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 61, desconocida 20, consolidado 5, gaming 1
 
 ## Candidatos de la ronda
-QRL(solana), Fartcoin(solana)
+OPCAT(solana), AU79(solana)
 
 ## Veredictos del Guardián
-- QRL: **CHALLENGED** — sin riesgos críticos (alertas: lp_libre, rugcheck_score_mod, rc_riesgo)
-- Fartcoin: **CLEARED** — sin riesgos críticos
-- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- mihao: **CLEARED** — sin riesgos críticos
-- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1100
-- mcap: 106
-- volumen: 90
-- sin_precio: 13
+- liquidez: 1137
+- mcap: 111
+- volumen: 94
+- sin_precio: 14
 - veto:concentracion: 6
 - actividad: 3
 - veto:clusters: 3
