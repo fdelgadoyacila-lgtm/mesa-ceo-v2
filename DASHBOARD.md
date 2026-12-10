@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 20:49 (hora de Lima) · ronda 90 · última ronda procesada 90
+Última ejecución: 2026-12-09 20:53 (hora de Lima) · ronda 91 · última ronda procesada 91
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.539** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.533** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.818
+- Reserva SOL: 0.03 SOL ≈ $1.811
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.583 · operaciones 20/20 · fallidas 1
 - Total realizado: **$+0.583** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 4.8% · actual 4.4%
+- Drawdown máx: 4.8% · actual 4.5%
 - Operaciones cerradas: 10 · ganadoras 3 · perdedoras 7 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.425 (SOL $62.07 → $60.31)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.411 (SOL $62.07 → $60.37)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,28 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 73, desconocida 13, defi 5, consolidado 4
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 43, desconocida 11, ia 2
 
 ## Candidatos de la ronda
-屎币(solana), DCTY(solana)
+NAUGHTY(solana), Wheel(solana)
 
 ## Veredictos del Guardián
-- 屎币: **REJECTED** — wallet no-LP con 80.1% del supply (> 20%); top 10 (sin LP) con 83.3% del supply (> 60%: riesgo alto)
-- DCTY: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
+- NAUGHTY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Wheel: **CLEARED** — sin riesgos críticos
+- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- TWO: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3922
-- mcap: 341
-- volumen: 239
+- liquidez: 3964
+- mcap: 343
+- volumen: 241
 - scalping:sin_velas_1m: 109
 - scalping:volumen: 40
-- actividad: 39
+- actividad: 40
 - veto:clusters: 12
 - scalping:momentum: 11
 - sin_precio: 10
