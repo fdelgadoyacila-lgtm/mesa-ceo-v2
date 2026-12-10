@@ -53,7 +53,7 @@
    "guardian": "sin riesgos críticos (alertas: clusters_mod)",
    "investigador": "pool creado hace 1917.0 h en raydium (solana); mcap $15,734,255, FDV $15,734,223 (FDV/mcap 1.0x) | alertas: 1",
    "sentimiento": null,
-   "last_check_ts": 1796938744.694929,
+   "last_check_ts": 1796939197.03407,
    "fallos_venta": 0,
    "costos_pagados": 0.12315164667868755,
    "ejec": true,
@@ -114,10 +114,10 @@
    "dev_balance_entrada": 0,
    "valor_pico": 2.99,
    "trail_on": false,
-   "liq_actual": 460003.17,
-   "valor_actual": 2.88536,
-   "pnl_pct": -0.03413266372400338,
-   "pnl_neto_usd": -0.10626015827791102,
+   "liq_actual": 459995.86,
+   "valor_actual": 2.851055,
+   "pnl_pct": -0.04515204340523368,
+   "pnl_neto_usd": -0.14056515827791083,
    "esperando_positivo": true
   }
  ],
@@ -5847,10 +5847,6 @@
    "veces": 1,
    "ult": 278
   },
-  "solana|a5uljxnrjejer7gugygjjepxkfc6wijq7nejnh3s5aal": {
-   "veces": 1,
-   "ult": 257
-  },
   "solana|gvzhpxhxlnbvv7jqjbba5rvzgexxm6pxce2ngohlpump": {
    "veces": 2,
    "ult": 269
@@ -5909,7 +5905,7 @@
   },
   "solana|4qsolnav7ewpsugmamqu76wyvt5be4h7sg2amdf7pump": {
    "veces": 1,
-   "ult": 268
+   "ult": 282
   },
   "solana|9pq7alabhdg2ttns22cm6kuyszvczplfe368hwuypump": {
    "veces": 1,
@@ -5970,10 +5966,14 @@
   "solana|5eveufqrxmhktjvvszeg1rjpq13ttjvrxvcqratgpump": {
    "veces": 1,
    "ult": 281
+  },
+  "solana|e34jn7hca9hmxicogdf2pp46txkjhrzqpdtzyjfyuzv1": {
+   "veces": 1,
+   "ult": 282
   }
  },
- "rounds": 281,
- "sin_operar": 24,
+ "rounds": 282,
+ "sin_operar": 25,
  "relax": 3,
  "consec_perdidas": 0,
  "costos": {
@@ -7105,6 +7105,10 @@
   {
    "t": "2026-12-10 16:39:04",
    "equity": 10.8916
+  },
+  {
+   "t": "2026-12-10 16:46:37",
+   "equity": 10.8519
   }
  ],
  "cache_guardian": {
@@ -7469,41 +7473,6 @@
      "dev": "HykB2tTL4BeqMu7rFzFwvEFsSgC41D9UAcoev5xekiJq",
      "dev_balance": 0,
      "liquidez_total": 22068.37875996869
-    },
-    "resumen": "sin riesgos críticos (alertas: clusters_mod)",
-    "veredicto": "CHALLENGED"
-   }
-  },
-  "solana:12hglwrabguncxwlh76ky6tmieatjvlsaylduoaopump": {
-   "ts": 1796895575.916247,
-   "res": {
-    "resultado": "PASA",
-    "flags": [
-     {
-      "cod": "clusters_mod",
-      "txt": "2 wallets del top10 con porcentaje casi igual",
-      "sev": "mod"
-     }
-    ],
-    "vetos": [],
-    "fuentes": [
-     "RugCheck"
-    ],
-    "notas": [],
-    "riesgo_venta": false,
-    "buy_tax": 0.0,
-    "sell_tax": 0.0,
-    "evidencia": {
-     "mayor_wallet_no_lp_pct": 3.52,
-     "insiders_pct": 0,
-     "cluster_wallets_iguales": 2,
-     "lp_bloqueada_pct": 79.6,
-     "holders": 3464,
-     "top10_no_lp_pct": 22.2,
-     "rugcheck_score": 1,
-     "dev": "HjTsAaNjCZvdvjhe1n6bYkPdaJvAvy8wLSJPg2skxTie",
-     "dev_balance": 0,
-     "liquidez_total": 52426.42666058103
     },
     "resumen": "sin riesgos críticos (alertas: clusters_mod)",
     "veredicto": "CHALLENGED"
@@ -8010,10 +7979,16 @@
    }
   },
   "solana:a5uljxnrjejer7gugygjjepxkfc6wijq7nejnh3s5aal": {
-   "ts": 1796925709.124159,
+   "ts": 1796939197.03407,
    "res": {
     "resultado": "PASA",
-    "flags": [],
+    "flags": [
+     {
+      "cod": "clusters_mod",
+      "txt": "2 wallets del top10 con porcentaje casi igual",
+      "sev": "mod"
+     }
+    ],
     "vetos": [],
     "fuentes": [
      "RugCheck"
@@ -8025,17 +8000,17 @@
     "evidencia": {
      "mayor_wallet_no_lp_pct": 2.81,
      "insiders_pct": 0,
-     "cluster_wallets_iguales": 1,
+     "cluster_wallets_iguales": 2,
      "lp_bloqueada_pct": 100,
-     "holders": 12449,
-     "top10_no_lp_pct": 16.69,
+     "holders": 12368,
+     "top10_no_lp_pct": 17.86,
      "rugcheck_score": 1,
      "dev": "FZE77ZL6k7GhmBfwcxJSUkGAMKzCXiJ3RNcrbbRUPLJh",
      "dev_balance": 0,
-     "liquidez_total": 106968.25330723239
+     "liquidez_total": 93024.34957187483
     },
-    "resumen": "sin riesgos críticos",
-    "veredicto": "CLEARED"
+    "resumen": "sin riesgos críticos (alertas: clusters_mod)",
+    "veredicto": "CHALLENGED"
    }
   },
   "solana:aupmnmdvabs5lzsef978pmwlmwsdxxjcxh23cc9kpump": {
@@ -8214,31 +8189,42 @@
    }
   },
   "solana:4qsolnav7ewpsugmamqu76wyvt5be4h7sg2amdf7pump": {
-   "ts": 1796927812.112465,
+   "ts": 1796939197.03407,
    "res": {
-    "resultado": "VETO",
+    "resultado": "PASA",
     "flags": [
      {
-      "cod": "sin_ventas",
-      "txt": "posible honeypot: compras h1=3291/h6=20488 y 0 ventas (DEX pumpswap)",
-      "sev": "veto"
+      "cod": "rugcheck_score_mod",
+      "txt": "RugCheck score 38",
+      "sev": "mod"
      }
     ],
-    "vetos": [
-     "posible honeypot: compras h1=3291/h6=20488 y 0 ventas (DEX pumpswap)"
+    "vetos": [],
+    "fuentes": [
+     "RugCheck"
     ],
-    "fuentes": [],
     "notas": [],
     "riesgo_venta": false,
     "buy_tax": 0.0,
     "sell_tax": 0.0,
-    "evidencia": {},
-    "resumen": "posible honeypot: compras h1=3291/h6=20488 y 0 ventas (DEX pumpswap)",
-    "veredicto": "REJECTED"
+    "evidencia": {
+     "mayor_wallet_no_lp_pct": 0.23,
+     "insiders_pct": 0,
+     "cluster_wallets_iguales": 1,
+     "lp_bloqueada_pct": 100,
+     "holders": 2762,
+     "top10_no_lp_pct": 2.3,
+     "rugcheck_score": 38,
+     "dev": "DFgwaFp67XNzJsPjqCBsHjYFxsdS34SJMLWabQkVbncD",
+     "dev_balance": 0,
+     "liquidez_total": 173735.9525707918
+    },
+    "resumen": "sin riesgos críticos (alertas: rugcheck_score_mod)",
+    "veredicto": "CHALLENGED"
    }
   },
   "solana:9djms1xrzffgybbzanbkhtfhemjtmat9ddq2n4rzpump": {
-   "ts": 1796927812.112465,
+   "ts": 1796939197.03407,
    "res": {
     "resultado": "VETO",
     "flags": [
@@ -8263,12 +8249,12 @@
      "insiders_pct": 0,
      "cluster_wallets_iguales": 10,
      "lp_bloqueada_pct": 100,
-     "holders": 9072,
+     "holders": 8900,
      "top10_no_lp_pct": 14.93,
      "rugcheck_score": 1,
      "dev": "H7pg45TvjQeHGwPPpntWDbJ9soTA7gnjfDDMXXdmNyPH",
      "dev_balance": 0,
-     "liquidez_total": 24900.389671941273
+     "liquidez_total": 26485.82147835161
     },
     "resumen": "10 wallets del top10 con 1.488%-1.499% del supply (porcentaje casi idéntico: patrón de wallets controladas)",
     "veredicto": "REJECTED"
@@ -8394,70 +8380,6 @@
     },
     "resumen": "wallet no-LP con 51.1% del supply (> 20%)",
     "veredicto": "REJECTED"
-   }
-  },
-  "solana:8crqecffx2iomf7z2whydkczzaznzteuugfuwxyfpump": {
-   "ts": 1796895575.916247,
-   "res": {
-    "resultado": "PASA",
-    "flags": [
-     {
-      "cod": "clusters_mod",
-      "txt": "2 wallets del top10 con porcentaje casi igual",
-      "sev": "mod"
-     }
-    ],
-    "vetos": [],
-    "fuentes": [
-     "RugCheck"
-    ],
-    "notas": [],
-    "riesgo_venta": false,
-    "buy_tax": 0.0,
-    "sell_tax": 0.0,
-    "evidencia": {
-     "mayor_wallet_no_lp_pct": 5.24,
-     "insiders_pct": 0,
-     "cluster_wallets_iguales": 2,
-     "lp_bloqueada_pct": 100,
-     "holders": 804,
-     "top10_no_lp_pct": 14.54,
-     "rugcheck_score": 1,
-     "dev": "3s9yFyaQSFYNn3agE5gdS31i4n2rwdhxt8UR4zeHEyW6",
-     "dev_balance": 0,
-     "liquidez_total": 13584.65587316925
-    },
-    "resumen": "sin riesgos críticos (alertas: clusters_mod)",
-    "veredicto": "CHALLENGED"
-   }
-  },
-  "solana:alcrnehjn7mavubnoztdcvjyqfokk3othzobrddopump": {
-   "ts": 1796895783.809691,
-   "res": {
-    "resultado": "PASA",
-    "flags": [],
-    "vetos": [],
-    "fuentes": [
-     "RugCheck"
-    ],
-    "notas": [],
-    "riesgo_venta": false,
-    "buy_tax": 0.0,
-    "sell_tax": 0.0,
-    "evidencia": {
-     "mayor_wallet_no_lp_pct": 3.69,
-     "insiders_pct": 0,
-     "cluster_wallets_iguales": 1,
-     "lp_bloqueada_pct": 100,
-     "holders": 1839,
-     "top10_no_lp_pct": 22.41,
-     "rugcheck_score": 1,
-     "dev": "EHDNutfLSTNUfqf5mZJDND8nXdfsHEmcfA1B1gMnyc1W",
-     "dev_balance": 0,
-     "liquidez_total": 17015.53197957087
-    },
-    "resumen": "sin riesgos críticos",
-    "veredicto": "CLEARED"
    }
   },
   "solana:h1sfpxewby52w485kpnvr6gx7mphfedevumvqz5p3zvo": {
@@ -10647,7 +10569,7 @@
    }
   },
   "solana:e34jn7hca9hmxicogdf2pp46txkjhrzqpdtzyjfyuzv1": {
-   "ts": 1796918041.041234,
+   "ts": 1796939197.03407,
    "res": {
     "resultado": "PASA",
     "flags": [
@@ -10675,12 +10597,12 @@
      "insiders_pct": 0,
      "cluster_wallets_iguales": 1,
      "lp_bloqueada_pct": 100,
-     "holders": 2058,
-     "top10_no_lp_pct": 28.53,
+     "holders": 2211,
+     "top10_no_lp_pct": 28.55,
      "rugcheck_score": 49,
      "dev": "2nXzTAyJGZDkn3PueXp1JCN5trKxWsHFNjaSqrCy3xhq",
      "dev_balance": 894944905229,
-     "liquidez_total": 30480.91061307769
+     "liquidez_total": 30722.073023408855
     },
     "resumen": "sin riesgos críticos (alertas: rugcheck_score_mod, rc_riesgo)",
     "veredicto": "CHALLENGED"
@@ -12550,60 +12472,38 @@
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.7662046199826484,
+ "reserva_usd": 1.7608905793753669,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.0,
+ "drawdown_actual": 0.0036375912346676698,
  "pausa": null,
  "regimen": {
   "nombre": "tendencia_bajista",
-  "detalle": "BTC 24h -5.5%, 1h -0.3%, rango 24h 7.2%, amplitud 22% suben"
+  "detalle": "BTC 24h -5.4%, 1h -0.3%, rango 24h 7.2%, amplitud 23% suben"
  },
  "wallets": {
   "pend": [
    {
-    "token": "CLAUDIA",
+    "token": "QEPE",
     "cadena": "solana",
-    "contrato": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
-    "pool": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
-    "wallet": "AfHNjAnXJKkQ4yrBDop77A3UaLZgFmGKhaSDZC4Msrvk",
-    "compra_usd": 497.3,
-    "tx": "5KGtUuqA5hSMxhQKdXu748JxDd2gPdquhr7ijsPhaH2aaCzowo329ZXfZc9iYsumxE6mM76oiMrzUsup5hbwrFfp",
+    "contrato": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",
+    "pool": "ctAdHpqLb6XFdKMjhKHRnv28uP6pe3f66ABUDv7CKhG",
+    "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+    "compra_usd": 481.55,
+    "tx": "2vpEYztH2gtjz1TziU7gyqpca9kFHWf4sUnec93GzyP5wW7cweN7QiYzhu5qD7eqGjrvrR7c1cfmWy1xE8zFRVtJ",
     "hist": {
-     "pools": 13,
-     "round_trips": 0,
-     "pnl_obs": 0,
-     "ganadores": 0,
-     "verificable": false
+     "pools": 64,
+     "round_trips": 58,
+     "pnl_obs": 43443.51,
+     "ganadores": 39,
+     "verificable": true
     },
-    "t_sig": 1796937804.0,
-    "t_vista": 1796938744.694929,
-    "px_sig": 0.013331415299099491,
-    "liq_sig": 531395.1034,
-    "vol5_sig": 1592.7228546071,
-    "verificable": false
-   },
-   {
-    "token": "mihao",
-    "cadena": "solana",
-    "contrato": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
-    "pool": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
-    "wallet": "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa",
-    "compra_usd": 412.01,
-    "tx": "5TUfZknLYN59AFo4xEJHftG2WzrXyF5LX8APNJFuhWYFCWomuKbRDm9Ryud4bX3oHV1QJpk2EtB4jxndveRodvUy",
-    "hist": {
-     "pools": 2,
-     "round_trips": 1,
-     "pnl_obs": -0.33,
-     "ganadores": 0,
-     "verificable": false
-    },
-    "t_sig": 1796938124.0,
-    "t_vista": 1796938744.694929,
-    "px_sig": 0.0024841761509915503,
-    "liq_sig": 188716.5507,
-    "vol5_sig": 92.3641416595,
-    "verificable": false
+    "t_sig": 1796938003.0,
+    "t_vista": 1796939197.03407,
+    "px_sig": 0.00028159783223769946,
+    "liq_sig": 72649.416,
+    "vol5_sig": 1244.7492276914,
+    "verificable": true
    }
   ],
   "sombra": [
@@ -12617,42 +12517,6 @@
     "net": "solana",
     "pool": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
     "liq": 210509.5177,
-    "cadena": "solana"
-   },
-   {
-    "k": "solana:Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
-    "t": 1796934925.8512,
-    "px": 0.002526217348975952,
-    "ver": true,
-    "token": "mihao",
-    "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
-    "net": "solana",
-    "pool": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
-    "liq": 191766.1243,
-    "cadena": "solana"
-   },
-   {
-    "k": "solana:AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
-    "t": 1796934925.8512,
-    "px": 0.06083114962383646,
-    "ver": false,
-    "token": "STONK",
-    "wallet": "FsdrcTDeEDa3uro2MuWU92efmecvsSKg1pLqKVecCqHy",
-    "net": "solana",
-    "pool": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
-    "liq": 969667.4314,
-    "cadena": "solana"
-   },
-   {
-    "k": "solana:AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
-    "t": 1796935357.404177,
-    "px": 0.05983511680226545,
-    "ver": false,
-    "token": "STONK",
-    "wallet": "74rTm5ueXBfxXRvRuRpggu4FgcFS1h6SMWb6ZTpyUh9M",
-    "net": "solana",
-    "pool": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
-    "liq": 1029591.5332,
     "cadena": "solana"
    },
    {
@@ -12714,26 +12578,21 @@
     "pool": "93tjgwff5Ac5ThyMi8C4WejVVQq4tuMeMuYW1LEYZ7bu",
     "liq": 846589.4185,
     "cadena": "solana"
+   },
+   {
+    "k": "solana:Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+    "t": 1796939197.03407,
+    "px": 0.0024444746668860406,
+    "ver": false,
+    "token": "mihao",
+    "wallet": "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa",
+    "net": "solana",
+    "pool": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+    "liq": 187350.1338,
+    "cadena": "solana"
    }
   ],
   "vistas": [
-   "4zn3kwXh1mamKqByWKs11iBKVdvaapccG5wbkwao92w9xkXj1nRzRHSM2Y1PQBs4HYVszoDQ4r4xyf5pJsQnVGnj",
-   "4MaBY9JSWzvWJVk4hZpuYZuPjVzm1qCSwDPYyhmK1uikSiWP9CbGUPnCuN9nnhyqJ1RYRJcEwaJMqWjmYSZkjvt6",
-   "4UDw1pRVyqEWEFWQBd3HxhCTKd7HTABhxZ5nQKwurAnXnwVdtS81Y9Z87kdbDLGBKwnH2Y3ML4WWnJi7ave19Cno",
-   "4chWc9vK8Ght3T2t6ZPtJkNquHZWPWTJrnMMMf9ddj5JYWC7axQ7d8Xt8dcjaVuKELZp1RLwYcy26UCNYZmqwnnG",
-   "2zP3NSxuGh7VrTHnTradrA6GY856ZX787eo98GkBLEGAX6Ex8iprSS1hCC23Zi77vc796e423NXEzvRWjGjYrRYE",
-   "5Z4eM9CHNAW3CToNuvDdjubweii1hwv86S4QMZzCQUhp12k3rdq2G4pPT7p3NXrnhQ95k3tcQHVgMmAe7meyQc4t",
-   "55wHDMdjFZRdJyk7XRPuN8fgZQw7TYu8URqSk254xoUzY7CMQmZ9HhehRh7HQ5w3Ho9mE2JJM5qp7EtBdaFBHWNR",
-   "3GtcbdqAupQuT2Vcxby29ZBSgfTDHkMspiRog2qtrGJhq4ckxStBt62EE717uiQBiTbpRsky6xnZ72jMBu7qggtk",
-   "57U7QAULXxekH8y4MLmvW5obpckfMBp3VT59BFWuAzhSw8z8ufvGpQ99W27CVT12pP5CchLxeKU4e4Q7Y11VCF1X",
-   "3wyG7YAM3UE67TYuHLLbF5NFPWhVL2h54sTeV9DKJrp9QWaFZTrs5tPmmQHGoEUswnbNLupdLQABpf4KijGnM97y",
-   "5Mkd9hZWHjghaGrw9dPKdqd6YTBQhB3foGdPHfsgZ3xXaaJoUdcxpVBUpccs6S6ZneKV5FKEtegrRM9ouTcJbsdY",
-   "4qvk7KugKmKxcVcVXRF2psjrjhar9RyTERLTWnq22tN7NMCr3YBmxWDvwdSEwRBZJY75xFcrAgxQCFrzH5Ha6tEB",
-   "5xpF5bcRPSoFw55CAaBE9thrW6inr2PkzApbc55uE9N8B64cGN5pkP6TXjaZRJvTkfHMqGrr5kU1e5sLhcVhdo6F",
-   "3NKN999zoRAJyyvYedsmPTw4fU9CtdPZ4ANg2TqkpNBnnfqdkHZSbRjoxofRXAm3HsMapRDEyUHJP9x3zc4BnGhH",
-   "4UKAAsEnsuV5KaiTqYZnz4sLKeaaD8rEph3dPqpRWuE9tkqAZwMxR2t69sRLise7cm9DHFPwrH2bEhCjpatUuhkv",
-   "4BX1GVhHNFbhhJK4q8KfsbuBBKH8ca51ekCM686aNpT5Fv5sbp85xoJePsXZusufFnHRwBqxYNgF4MrRWesoxBrB",
-   "3nyYndWn1euwpnRtcHLahLYpzzECE549rfW4ybFhWsxu6Hs6zEFZjyaezMw7pgeDopx5Z7prK1GL8QDDy3nVZqNi",
    "2gWzoanwsLSybFrDyD427jUrZRDHqUXNsBK4tnQAZBnHDN3ofKyYVM4iB2GtVkQBMXQELVLght7TXd64Hn3djrSq",
    "4Qqsy2L9wf9i3dzBpgvPmPngMi7hbG2Um2A2rfpbctxYzcdRADdo3TP5CrfqwdMCduKD9BjEgYwGSDvX2bFvGdM3",
    "3JaSnEGTEKs1TUySwm4bTZnHoT4DRG5tgYQWHufh8u9cLCDGGZuYCCRiN3cXmRStoxCACycjHcNiYtXGVTEx5XhD",
@@ -13116,18 +12975,27 @@
    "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",
-   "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"
+   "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"
   ]
  },
  "razones_hist": [
-  {
-   "en_cartera": 1,
-   "mcap": 7,
-   "liquidez": 38,
-   "volumen": 5,
-   "actividad": 1,
-   "tiempo_agotado": 1
-  },
   {
    "en_cartera": 1,
    "mcap": 7,
@@ -13143,14 +13011,20 @@
    "volumen": 3,
    "actividad": 1,
    "tiempo_agotado": 1
+  },
+  {
+   "liquidez": 48,
+   "mcap": 3,
+   "volumen": 3,
+   "tiempo_agotado": 1
   }
  ],
- "equity": 10.891559290581615,
- "last_round": "2026-12-10T21:39:04.694929+00:00",
- "ultima_ronda_procesada": 281,
+ "equity": 10.851940249974332,
+ "last_round": "2026-12-10T21:46:37.034070+00:00",
+ "ultima_ronda_procesada": 282,
  "regimen_actual": {
   "nombre": "tendencia_bajista",
-  "detalle": "BTC 24h -5.5%, 1h -0.3%, rango 24h 7.2%, amplitud 22% suben"
+  "detalle": "BTC 24h -5.4%, 1h -0.3%, rango 24h 7.2%, amplitud 23% suben"
  },
  "ejecutor": {
   "dia": "2026-12-10",
@@ -14064,10 +13938,10 @@
  },
  "ultima_entrada_ts": 1796906610.632279,
  "bucle_diag": {
-  "ciclos": 2,
-  "busquedas_entradas": 1,
+  "ciclos": 7,
+  "busquedas_entradas": 2,
   "error": null,
-  "hora_lima": "2026-12-10 16:44:23"
+  "hora_lima": "2026-12-10 16:52:06"
  },
  "cache_guardian_forzado": {
   "solana:hleqkixsmezysws7ygtfktujvqyd6wbzdws4rfurpump": {
