@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 01:53 (hora de Lima) · ronda 159 · última ronda procesada 159
+Última ejecución: 2026-12-10 01:57 (hora de Lima) · ronda 160 · última ronda procesada 160
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.297 (SOL $62.07 → $60.84)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.295 (SOL $62.07 → $60.85)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,26 +66,26 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 61, desconocida 20, consolidado 5, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 79, desconocida 22, consolidado 5, ia 1, gaming 1
 
 ## Candidatos de la ronda
-Downyahu(solana), OPCAT(solana)
+QRL(solana), Fartcoin(solana)
 
 ## Veredictos del Guardián
-- Downyahu: **CLEARED** — sin riesgos críticos
-- OPCAT: **CLEARED** — sin riesgos críticos
-- baton: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- LDR: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- QRL: **CHALLENGED** — sin riesgos críticos (alertas: lp_libre, rugcheck_score_mod, rc_riesgo)
+- Fartcoin: **CLEARED** — sin riesgos críticos
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
 - mihao: **CLEARED** — sin riesgos críticos
+- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1045
-- mcap: 99
-- volumen: 86
-- sin_precio: 12
+- liquidez: 1100
+- mcap: 106
+- volumen: 90
+- sin_precio: 13
 - veto:concentracion: 6
 - actividad: 3
 - veto:clusters: 3
