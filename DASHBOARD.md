@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 19:29 (hora de Lima) · ronda 71 · última ronda procesada 71
+Última ejecución: 2026-12-09 19:33 (hora de Lima) · ronda 72 · última ronda procesada 72
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.580** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.579** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.859
+- Reserva SOL: 0.03 SOL ≈ $1.858
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.033 (SOL $62.07 → $61.94)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.077 (SOL $62.07 → $61.76)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,23 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 37, desconocida 14, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 43, desconocida 12, defi 5
 
 ## Candidatos de la ronda
-HOLD(solana), AU79(solana)
+CBUCKS(solana), STRN(solana)
 
 ## Veredictos del Guardián
-- HOLD: **REJECTED** — 9 wallets del top10 con 1.628%-1.639% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
 - CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
-- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- RUMORS: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- STRN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo)
+- Jesus: **CLEARED** — sin riesgos críticos
 - ZOGE: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3066
-- mcap: 255
+- liquidez: 3112
+- mcap: 259
 - volumen: 202
 - scalping:sin_velas_1m: 104
 - scalping:volumen: 39
