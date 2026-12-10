@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 21:56 (hora de Lima) · ronda 106 · última ronda procesada 106
+Última ejecución: 2026-12-09 22:00 (hora de Lima) · ronda 107 · última ronda procesada 107
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.551** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.554** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.830
+- Reserva SOL: 0.03 SOL ≈ $1.833
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.583 · operaciones 20/20 · fallidas 1
 - Total realizado: **$+0.583** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 4.8% · actual 4.4%
+- Drawdown máx: 4.8% · actual 4.3%
 - Operaciones cerradas: 10 · ganadoras 3 · perdedoras 7 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.236 (SOL $62.07 → $61.10)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.243 (SOL $62.07 → $61.07)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,32 +66,32 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 68, desconocida 14, consolidado 5, ia 2, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 65, desconocida 18, consolidado 5, gaming 1
 
 ## Candidatos de la ronda
-Democat(solana), SI(solana)
+QEPE(solana), Netflix(solana)
 
 ## Veredictos del Guardián
-- Democat: **REJECTED** — wallet no-LP con 99.2% del supply (> 20%); solo 13 holders (< 100); top 10 (sin LP) con 99.2% del supply (> 60%: riesgo alto); RugCheck score 66 > 60
-- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Chadmas: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- OPCAT: **CLEARED** — sin riesgos críticos
-- TWO: **CLEARED** — sin riesgos críticos
+- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Netflix: **REJECTED** — wallet no-LP con 43.2% del supply (> 20%)
 - CATE: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
+- TripleT: **CLEARED** — sin riesgos críticos
+- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- swordcat: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 4519
-- mcap: 405
-- volumen: 274
+- liquidez: 4558
+- mcap: 410
+- volumen: 276
 - scalping:sin_velas_1m: 109
 - actividad: 44
 - scalping:volumen: 40
+- sin_precio: 14
 - veto:clusters: 13
-- sin_precio: 13
-- veto:concentracion: 11
+- veto:concentracion: 12
 - scalping:momentum: 11
 - no_trade: 8
 - sin_velas: 6
