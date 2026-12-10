@@ -336,6 +336,25 @@
    "monto_usd": 3.59,
    "qty_raw": 3589222,
    "abierta": "2026-12-10T10:45:06.692463+00:00",
+   "cerrada": "2026-12-10T10:51:02.903005+00:00",
+   "valor_salida_usd": 3.589542,
+   "pnl_usd": -0.00045800000000006946
+  },
+  "solana:7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump:1796899862": {
+   "token": "FUNNY",
+   "mint": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+   "monto_usd": 1.82,
+   "qty_raw": 5076005892,
+   "abierta": "2026-12-10T10:52:39.658926+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
+  },
+  "solana:GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump:1796899862": {
+   "token": "CASH",
+   "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+   "monto_usd": 3.56,
+   "qty_raw": 3559069,
+   "abierta": "2026-12-10T10:53:13.502235+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
