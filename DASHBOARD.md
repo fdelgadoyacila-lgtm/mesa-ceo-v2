@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 20:32 (hora de Lima) · ronda 86 · última ronda procesada 86
+Última ejecución: 2026-12-09 20:36 (hora de Lima) · ronda 87 · última ronda procesada 87
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -11,7 +11,7 @@
 ## Capital (tope total $15 incluida la reserva de SOL)
 - **Capital total (patrimonio): $15.550** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.828
+- Reserva SOL: 0.03 SOL ≈ $1.829
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.264 (SOL $62.07 → $60.98)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.319 (SOL $62.07 → $60.75)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,24 +66,28 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 76, desconocida 20, consolidado 5, ia 2, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 65, desconocida 35, consolidado 4, ia 1
 
 ## Candidatos de la ronda
-Fartcoin(solana), TripleT(solana)
+USELESS(solana), mihao(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
+- mihao: **CLEARED** — sin riesgos críticos
+- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- JOSE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- OPCAT: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3737
-- mcap: 319
-- volumen: 233
+- liquidez: 3790
+- mcap: 326
+- volumen: 235
 - scalping:sin_velas_1m: 109
 - scalping:volumen: 40
-- actividad: 32
+- actividad: 34
 - veto:clusters: 12
 - scalping:momentum: 11
 - sin_precio: 10
