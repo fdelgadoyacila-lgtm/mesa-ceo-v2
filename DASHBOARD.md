@@ -1,28 +1,28 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 10:02 (hora de Lima) · ronda 224 · última ronda procesada 224
+Última ejecución: 2026-12-10 10:09 (hora de Lima) · ronda 225 · última ronda procesada 225
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
 - Modo: **PAPEL** (real solo con MODO=real + secreto SOLANA_PRIVATE_KEY)
-- PAUSA (sin entradas): no · STOP TOTAL: patrimonio $9.91 <= $10 · Pausa del Tesorero: drawdown máximo (37%); reanuda 11:06
+- PAUSA (sin entradas): no · STOP TOTAL: patrimonio $9.91 <= $10 · Pausa del Tesorero: drawdown máximo (39%); reanuda 11:06
 - Orden pendiente de confirmar: ninguna
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $10.284** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $9.946** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $2.675
-- Reserva SOL: 0.03 SOL ≈ $1.807
-- Posiciones (valor conservador): $5.803
+- Reserva SOL: 0.03 SOL ≈ $1.778
+- Posiciones (valor conservador): $5.493
 
 ## P&L y riesgo
 - Hoy: realizado $-4.489 · operaciones 80 (sin límite diario) · fallidas 0
-- Total realizado: **$-3.905** · no realizado: **$-0.742**
+- Total realizado: **$-3.905** · no realizado: **$-1.051**
 - Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ $10
 - Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 07:43:30 (Lima)
 - Reglas papel: Guardián solo advierte (no veta ni bloquea) · tiempo máximo 15 min y solo se cierra en ganancia neta (si no, 'esperando positivo') · tamaño de la próxima entrada (interés compuesto): $2.62 (base: ingreso neto de la última cerrada mihao $3.46; topes: USDC disponible y capital libre bajo $15)
-- Bucle del job: 2026-12-10 10:02:10 · 7 revisiones · 2 búsquedas de entradas · error: ninguno
+- Bucle del job: 2026-12-10 10:09:38 · 10 revisiones · 3 búsquedas de entradas · error: ninguno
 - Último intento forzado: 2026-12-10 07:22:19 · sin entrada · HYPNOTOAD: NO TRADE: API caída: Jupiter no dio precio
-- Drawdown máx: 39.0% · actual 36.7%
+- Drawdown máx: 39.0% · actual 38.8%
 - Operaciones cerradas: 49 · ganadoras 10 · perdedoras 39 · órdenes fallidas/expiradas 1
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -38,13 +38,13 @@
 | **Total salida** | -4.64976 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (49 cerradas): $-47.143 · mantener SOL (sobre $15): $-0.638 (SOL $62.07 → $59.44)
+- Compra al azar (49 cerradas): $-47.143 · mantener SOL (sobre $15): $-0.664 (SOL $62.07 → $59.33)
 
 ## Posiciones abiertas
 | Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado | Guardián |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RUMORS | 3.445 | 2.914 | -12.20% | 138.7 min | 15 min | 2.22433e-05 (-1.5%) | 0.0077 | $11,374 | esperando positivo | advertencia del Guardián: CLEARED |
-| SI | 3.113 | 2.901 | -2.90% | 138.7 min | 15 min | 0.0150644 (-4.3%) | 0.0613 | $472,742 | esperando positivo | advertencia del Guardián: CHALLENGED |
+| RUMORS | 3.445 | 2.648 | -19.93% | 146.1 min | 15 min | 2.22433e-05 (-1.5%) | 0.0077 | $11,027 | esperando positivo | advertencia del Guardián: CLEARED |
+| SI | 3.113 | 2.858 | -4.29% | 146.1 min | 15 min | 0.0150644 (-4.3%) | 0.0613 | $461,953 | esperando positivo | advertencia del Guardián: CHALLENGED |
 
 ## Operaciones cerradas (scalping) — P&L neto tras costos y duración
 | Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo | Guardián |
@@ -106,28 +106,33 @@
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 50, desconocida 15, consolidado 6
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 55, desconocida 26, consolidado 6, ia 1, gaming 1
 
 ## Candidatos de la ronda
 ninguno
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- ANSEM: **REJECTED** — wallet no-LP con 49.2% del supply (> 20%)
+- mihao: **CLEARED** — sin riesgos críticos
+- TWO: **CLEARED** — sin riesgos críticos
+- HOLD: **REJECTED** — 10 wallets del top10 con 1.619%-1.628% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3475
-- mcap: 344
-- volumen: 256
-- sin_precio: 57
-- actividad: 22
+- liquidez: 3516
+- mcap: 347
+- volumen: 261
+- sin_precio: 58
+- actividad: 24
 - veto:concentracion: 13
 - veto:clusters: 7
-- scalping:sin_velas_1m: 6
+- scalping:sin_velas_1m: 7
 - veto:lp_libre: 4
-- scalping:volumen: 2
+- scalping:volumen: 3
+- pausa: 3
 - veto:mint: 2
 - veto:clusters_mod: 1
 - scalping:no_cubre_costos: 1
