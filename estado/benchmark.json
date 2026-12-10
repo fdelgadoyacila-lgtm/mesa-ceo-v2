@@ -140,6 +140,25 @@
    "monto_usd": 4.56,
    "qty_raw": 4393931012,
    "abierta": "2026-12-10T08:51:37.809919+00:00",
+   "cerrada": "2026-12-10T08:57:55.887790+00:00",
+   "valor_salida_usd": 4.48224,
+   "pnl_usd": -0.07775999999999961
+  },
+  "solana:Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump:1796893075": {
+   "token": "BetOnBlak",
+   "mint": "BnJq4s1gfeVSfbf9iT7gbDLLVP3abUZBe14eK3p9pump",
+   "monto_usd": 4.54,
+   "qty_raw": 8189051176436,
+   "abierta": "2026-12-10T08:58:51.943721+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
+  },
+  "solana:6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump:1796893075": {
+   "token": "$BILL",
+   "mint": "DurY56sgCagJNLGYjz9AYPsmHRtuz1iFwSq9N52ypump",
+   "monto_usd": 3.28,
+   "qty_raw": 1819530726762,
+   "abierta": "2026-12-10T08:59:03.311662+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
