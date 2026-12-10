@@ -457,6 +457,16 @@
    "monto_usd": 3.41,
    "qty_raw": 3106669358,
    "abierta": "2026-12-10T12:05:25.344131+00:00",
+   "cerrada": "2026-12-10T12:10:04.548322+00:00",
+   "valor_salida_usd": 3.44782,
+   "pnl_usd": 0.037819999999999965
+  },
+  "solana:A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL:1796904807": {
+   "token": "Cupsey",
+   "mint": "8nLYWB1q3aAHuMJznxQJpGgazyWo6uxEKxQchmuypump",
+   "monto_usd": 2.69,
+   "qty_raw": 1730289266,
+   "abierta": "2026-12-10T12:14:01.320260+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
