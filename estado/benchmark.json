@@ -129,6 +129,17 @@
    "monto_usd": 2.78,
    "qty_raw": 311675563962937,
    "abierta": "2026-12-10T08:45:27.221241+00:00",
+   "cerrada": "2026-12-10T08:50:54.158588+00:00",
+   "valor_salida_usd": 0.0,
+   "nota": "sin ruta de venta (/swap/v1/quote HTTP 400: {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}): se cuenta como pérdida total",
+   "pnl_usd": -2.78
+  },
+  "solana:4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump:1796892653": {
+   "token": "TWO",
+   "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+   "monto_usd": 4.56,
+   "qty_raw": 4393931012,
+   "abierta": "2026-12-10T08:51:37.809919+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
