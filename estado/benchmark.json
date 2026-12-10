@@ -192,8 +192,10 @@
    "monto_usd": 4.38,
    "qty_raw": 1498,
    "abierta": "2026-12-10T09:12:41.802015+00:00",
-   "cerrada": null,
-   "valor_salida_usd": null
+   "cerrada": "2026-12-10T09:15:03.478116+00:00",
+   "valor_salida_usd": 0.0,
+   "nota": "sin ruta de venta (/swap/v1/quote HTTP 400: {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}): se cuenta como pérdida total",
+   "pnl_usd": -4.38
   },
   "solana:9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump:1796893885": {
    "token": "FUNNY",
@@ -201,6 +203,25 @@
    "monto_usd": 4.31,
    "qty_raw": 11115785595,
    "abierta": "2026-12-10T09:13:29.816351+00:00",
+   "cerrada": "2026-12-10T09:18:30.324101+00:00",
+   "valor_salida_usd": 4.437902,
+   "pnl_usd": 0.12790200000000063
+  },
+  "solana:63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump:1796894309": {
+   "token": "FIND MAYH",
+   "mint": "52fENYWmx42LmThgqJdFMrL5H2qCXcgY4tnzNyf3pump",
+   "monto_usd": 2.79,
+   "qty_raw": 176631117530733,
+   "abierta": "2026-12-10T09:19:13.974927+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
+  },
+  "solana:GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump:1796894309": {
+   "token": "CASH",
+   "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+   "monto_usd": 2.89,
+   "qty_raw": 2889151,
+   "abierta": "2026-12-10T09:19:48.401817+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
