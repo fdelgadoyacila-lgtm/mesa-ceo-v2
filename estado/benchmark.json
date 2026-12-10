@@ -285,6 +285,16 @@
    "monto_usd": 4.28,
    "qty_raw": 3063339805,
    "abierta": "2026-12-10T10:02:40.400727+00:00",
+   "cerrada": "2026-12-10T10:04:25.927018+00:00",
+   "valor_salida_usd": 3e-06,
+   "pnl_usd": -4.279997
+  },
+  "solana:Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk:1796897292": {
+   "token": "SI",
+   "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+   "monto_usd": 4.26,
+   "qty_raw": 263728187,
+   "abierta": "2026-12-10T10:09:50.482717+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
