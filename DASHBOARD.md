@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 01:43 (hora de Lima) · ronda 157 · última ronda procesada 157
+Última ejecución: 2026-12-10 01:48 (hora de Lima) · ronda 158 · última ronda procesada 158
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.541** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.545** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.820
+- Reserva SOL: 0.03 SOL ≈ $1.823
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.328 (SOL $62.07 → $60.72)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.299 (SOL $62.07 → $60.84)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,24 +66,29 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 43, desconocida 14, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 87, desconocida 26, consolidado 5, ia 3, defi 1
 
 ## Candidatos de la ronda
-CBUCKS(solana)
+TWEET(solana), STRN(solana)
 
 ## Veredictos del Guardián
-- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
+- TWEET: **CLEARED** — sin riesgos críticos
+- STRN: **REJECTED** — solo 64 holders (< 100)
+- OPCAT: **CLEARED** — sin riesgos críticos
+- baton: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- mihao: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 943
-- mcap: 87
-- volumen: 78
-- sin_precio: 9
+- liquidez: 1011
+- mcap: 93
+- volumen: 81
+- sin_precio: 11
 - veto:concentracion: 6
 - actividad: 3
 - veto:clusters: 3
+- veto:lp_libre: 2
 - veto:clusters_mod: 1
-- veto:lp_libre: 1
