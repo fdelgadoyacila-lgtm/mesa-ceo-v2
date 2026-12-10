@@ -89,19 +89,33 @@ def costos_ida_vuelta(mint, monto_usd, sol_usd=None):
 
 
 # ------------------------------------------------------------------ señal de entrada
-def evaluar(c, monto_usd, ahora=None, sol_usd=None):
-    """Evalúa un candidato ya aprobado por el Guardián (CLEARED). Devuelve dict con ok, motivos, plan, costos, indicadores."""
-    r = {"ok": False, "motivos": [], "senales": {}, "plan": None, "costos": None, "ind": None}
+def evaluar(c, monto_usd, ahora=None, sol_usd=None, forzada=False):
+    """Evalúa un candidato ya aprobado por el Guardián (CLEARED). Devuelve dict con ok, motivos, plan, costos, indicadores.
+    forzada=True (solo papel, entrada forzada cada 5 min): los filtros de señal NO bloquean (quedan en r['filtros_ignorados']);
+    siguen siendo obligatorios: liquidez mínima forzada, precio válido y cotización REAL de Jupiter de compra y venta."""
+    r = {"ok": False, "motivos": [], "senales": {}, "plan": None, "costos": None, "ind": None, "filtros_ignorados": []}
     mot = r["motivos"]
     liq = float(c.get("liquidity") or 0)
-    if liq < SCALPING["liquidez_min_usd"]:
-        mot.append(f"liquidez ${liq:,.0f} < ${SCALPING['liquidez_min_usd']:,}")
+    liq_min = SCALPING["liquidez_min_forzada_usd"] if forzada else SCALPING["liquidez_min_usd"]
+    if liq < liq_min:
+        mot.append(f"liquidez ${liq:,.0f} < ${liq_min:,}")
     try:
         m1 = velas_1m(c, ahora)
     except Exception as e:
         m1 = []
         mot.append(f"velas 1m no disponibles ({type(e).__name__})")
     ind = analizar_1m(m1)
+    if ind is None and forzada:
+        try:
+            px0 = float(c.get("price") or 0)
+        except (TypeError, ValueError):
+            px0 = 0.0
+        if px0 > 0:   # sin velas suficientes: indicadores neutros construidos solo con el precio real del candidato
+            ind = {"n": 0, "ult": px0, "vol_ratio": 0.0, "ret_3m": 0.0, "ret_5m": 0.0, "verdes_3": 0, "ruptura": False,
+                   "max_prev": px0, "min_5": px0 * (1 - SCALPING["stop_min_pct"]), "rango_1m": 0.003, "sintetico": True}
+            r["filtros_ignorados"].append("menos de 5 velas de 1 min (indicadores neutros)")
+            r["filtros_ignorados"] += [m for m in mot if m.startswith("velas 1m no disponibles")]
+            mot[:] = [m for m in mot if not m.startswith("velas 1m no disponibles")]
     r["ind"] = ind
     if ind is None:
         mot.append(f"menos de {SCALPING['min_velas_1m']} velas de 1 min")
@@ -112,6 +126,7 @@ def evaluar(c, monto_usd, ahora=None, sol_usd=None):
     b5, v5 = (c.get("buys") or {}).get("m5", 0) or 0, (c.get("sells") or {}).get("m5", 0) or 0
     s["compras_verificables"] = b5 >= SCALPING["compras_m5_min"] and b5 >= v5
     s["estructura_favorable"] = ind["verdes_3"] >= 1 and (ind["ruptura"] or ind["ret_5m"] > -0.01)
+    n_motivos_duros = len(mot)   # lo anterior (liquidez, velas) es duro; lo siguiente son filtros de señal
     extendido = ind["ret_5m"] > SCALPING["extension_max_5m"]
     for k, txt in (("volumen_creciente", f"volumen 1m no creciente (x{ind['vol_ratio']:.2f})"),
                    ("momentum_favorable", f"momentum 3 min {ind['ret_3m']:+.2%} no favorable"),
@@ -135,6 +150,9 @@ def evaluar(c, monto_usd, ahora=None, sol_usd=None):
         esperado = max(0.0, ind["max_prev"] / px - 1) if px > 0 else 0.0
         base_esp = "hasta resistencia previa (máx 10 velas)"
     esperado = min(esperado, SCALPING["esperado_max_pct"])
+    if forzada:   # filtros de señal (señales, extensión): se registran pero no bloquean
+        r["filtros_ignorados"] += mot[n_motivos_duros:]
+        del mot[n_motivos_duros:]
     try:
         cst = costos_ida_vuelta(c["contract"], monto_usd, sol_usd)
     except jupiter.ErrorJupiter as e:
@@ -150,7 +168,9 @@ def evaluar(c, monto_usd, ahora=None, sol_usd=None):
     costo_pct = cst["costos_totales_pct"]
     neto_esperado = esperado - costo_pct
     s["movimiento_cubre_costos"] = neto_esperado >= SCALPING["margen_neto_min_pct"]
-    if not s["movimiento_cubre_costos"]:
+    if not s["movimiento_cubre_costos"] and forzada:
+        r["filtros_ignorados"].append(f"movimiento esperado {esperado:.2%} no supera costos {costo_pct:.2%}")
+    elif not s["movimiento_cubre_costos"]:
         mot.append(f"movimiento restante esperado {esperado:.2%} ({base_esp}) no supera costos {costo_pct:.2%} "
                    f"+ margen {SCALPING['margen_neto_min_pct']:.2%}")
     objetivo_bruto_pct = costo_pct + max(neto_esperado, SCALPING["margen_neto_min_pct"])

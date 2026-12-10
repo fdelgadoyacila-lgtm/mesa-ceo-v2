@@ -1,7 +1,7 @@
 import os as _os
 _os.environ["MESA_PAPEL_CHALLENGED"] = "0"   # las pruebas verifican la regla estricta
 """Scalping Solana (especificación de Fabian 2026-12-09): apertura/cierre, salidas por objetivo neto / stop / tiempo 5 min,
-rotación de capital, 3 posiciones, tope 20 operaciones/día, pérdida diaria $2, recuperación de estado, duplicados y
+rotación de capital, 3 posiciones, SIN tope diario de operaciones, pérdida diaria $2 solo en real, recuperación de estado, duplicados y
 ventas fallidas (reintentos -> ATASCADA). Todo con mocks: sin red, sin claves."""
 import json
 import os
@@ -21,7 +21,7 @@ import salidas  # noqa: E402
 import scalping  # noqa: E402
 import tesorero as tz  # noqa: E402
 from config import LIMITES, PERFILES, SCALPING  # noqa: E402
-from ejecutor import mesa  # noqa: E402
+from ejecutor import ajustes, mesa  # noqa: E402
 
 MINTS = ["MintA1111111111111111111111111111111111111", "MintB2222222222222222222222222222222222222",
          "MintC3333333333333333333333333333333333333", "MintD4444444444444444444444444444444444444"]
@@ -72,7 +72,7 @@ class TestReglasScalping(unittest.TestCase):
         self.assertEqual(LIMITES["puntaje_min"], 55)
         self.assertEqual(LIMITES["liquidez_min_usd"], 8_000)
         self.assertEqual(SCALPING["max_hold_min"], 5)
-        self.assertEqual((LIMITES["max_posiciones"], LIMITES["max_operaciones_dia"], LIMITES["perdida_diaria_max_usd"]), (3, 20, 2.0))
+        self.assertEqual((LIMITES["max_posiciones"], LIMITES["max_operaciones_dia"], LIMITES["perdida_diaria_max_usd"]), (3, None, 2.0))
 
 
 class TestSalidas(unittest.TestCase):
@@ -127,22 +127,127 @@ class TestCapitalYLimites(unittest.TestCase):
              "tesorero_ok": True, "puntaje": 80}
         self.assertTrue(any("máximo 3" in b for b in mesa.limites(s, t, 15)))
 
-    def test_tope_20_operaciones_dia(self):
+    def test_sin_tope_diario_de_operaciones(self):
         s = estado()
-        mesa.cuadre_del_dia(s)["operaciones"] = 20
+        mesa.cuadre_del_dia(s)["operaciones"] = 500
         t = {"id": "C-y", "token": "A", "mint": MINTS[0], "lado": "COMPRA", "monto_usd": 3.0, "monto_aprobado_usd": 3.0,
              "slippage_max_bps": 300, "stop": 0.1, "objetivo": 0.2, "precio_ref": 0.15, "guardian": "CLEARED",
              "tesorero_ok": True, "puntaje": 80}
-        self.assertTrue(any("20 operaciones" in b for b in mesa.limites(s, t, 15)))
+        self.assertFalse(any("operaciones" in b for b in mesa.limites(s, t, 15)))
+        self.assertIsNone(LIMITES["max_operaciones_dia"])
 
-    def test_perdida_diaria_2_bloquea_entradas(self):
+    def test_perdida_diaria_2_papel_no_bloquea_real_si(self):
         s = estado()
-        mesa.cuadre_del_dia(s)["realizado_usd"] = -2.0
+        mesa.cuadre_del_dia(s)["realizado_usd"] = -2.5
         t = {"id": "C-z", "token": "A", "mint": MINTS[0], "lado": "COMPRA", "monto_usd": 3.0, "monto_aprobado_usd": 3.0,
              "slippage_max_bps": 300, "stop": 0.1, "objetivo": 0.2, "precio_ref": 0.15, "guardian": "CLEARED",
              "tesorero_ok": True, "puntaje": 80}
-        self.assertTrue(any("pérdida diaria" in b for b in mesa.limites(s, t, 15)))
-        self.assertEqual(mesa.limites(s, dict(t, lado="VENTA", qty_raw=1), 15), [])   # salir siempre permitido
+        self.assertFalse(any("pérdida diaria" in b for b in mesa.limites(s, t, 15)))      # papel: sin bloqueo
+        with mock.patch.object(ajustes, "modo", return_value="real"), mock.patch.object(mesa, "modo", return_value="real"), \
+                mock.patch.object(mesa, "_limites_wallet", return_value=[]):
+            self.assertTrue(any("pérdida diaria" in b for b in mesa.limites(s, t, 15)))   # real: sigue el bloqueo de $2
+            self.assertEqual(mesa.limites(s, dict(t, lado="VENTA", qty_raw=1), 15), [])   # salir siempre permitido
+        self.assertTrue(any("STOP TOTAL" in b for b in mesa.limites(estado(), t, 9.99)))  # equity stop $10 sigue en papel
+
+
+def _dt(min_atras):
+    return datetime.now(timezone.utc) - timedelta(minutes=min_atras)
+
+
+class TestEntradaForzada(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime.now(timezone.utc)
+
+    def test_debida_tras_5_min_sin_entrada(self):
+        s = estado()
+        self.assertTrue(operativa.forzada_debida(s, self.now)[0])                      # nunca hubo entrada
+        s["ultima_entrada_ts"] = (self.now - timedelta(minutes=6)).timestamp()
+        self.assertTrue(operativa.forzada_debida(s, self.now)[0])
+        s["ultima_entrada_ts"] = (self.now - timedelta(minutes=3)).timestamp()
+        self.assertFalse(operativa.forzada_debida(s, self.now)[0])                     # hubo entrada hace 3 min
+        s2 = estado([posicion(edad_min=2)])
+        self.assertFalse(operativa.forzada_debida(s2, self.now)[0])                    # posición abierta hace 2 min cuenta
+
+    def test_no_con_3_posiciones(self):
+        s = estado([posicion(i, edad_min=8, cost=2.0) for i in range(3)])
+        ok, mot = operativa.forzada_debida(s, self.now)
+        self.assertFalse(ok); self.assertIn("cupo", mot)
+
+    def test_no_con_stop_total_ni_pausa(self):
+        s = estado(); s["stop_total"] = "patrimonio $9.99 <= $10"
+        self.assertFalse(operativa.forzada_debida(s, self.now)[0])
+        s = estado(); s["pausa"] = "orden del director"
+        self.assertFalse(operativa.forzada_debida(s, self.now)[0])
+
+    def test_no_en_modo_real(self):
+        with mock.patch.object(ajustes, "modo", return_value="real"):
+            ok, mot = operativa.forzada_debida(estado(), self.now)
+        self.assertFalse(ok); self.assertIn("real", mot)
+        t = {"id": "C-f", "token": "A", "mint": MINTS[0], "lado": "COMPRA", "monto_usd": 3.0, "monto_aprobado_usd": 3.0,
+             "slippage_max_bps": 300, "stop": 0.1, "objetivo": 0.2, "precio_ref": 0.15, "guardian": "REJECTED",
+             "tesorero_ok": True, "puntaje": 10, "forzada": True}
+        with mock.patch.object(ajustes, "modo", return_value="real"), mock.patch.object(mesa, "modo", return_value="real"):
+            m = mesa.verificar_ticket(t)
+            self.assertTrue(any("Guardián" in x for x in m) and any("puntaje" in x for x in m))   # real: reglas normales
+            self.assertFalse(ajustes.entrada_forzada_permitida())
+        self.assertFalse(any("Guardián" in x or "puntaje" in x for x in mesa.verificar_ticket(t)))  # papel: forzada pasa
+
+    def test_entrada_forzada_elige_mejor_puntaje_y_marca_forzada(self):
+        def cand(i, liq):
+            return {"contract": MINTS[i], "chain": "solana", "token": f"T{i}", "pool": "p", "price": 0.1, "liquidity": liq,
+                    "buys": {}, "sells": {}, "vol": {}, "name": f"t{i}"}
+        cands = [cand(0, 5_000), cand(1, 6_000), cand(2, 1_000)]       # el 3.º queda bajo $3,000
+        s = estado(); s["cache_inv"] = {}
+        g = {"resultado": "VETO", "veredicto": "REJECTED", "buy_tax": 0.0, "sell_tax": 0.0,
+             "flags": [{"cod": "liquidez", "sev": "veto", "txt": "liq"}], "resumen": "x"}
+        plan = {"atr_pct": 0.01, "stop_pct": 0.02, "score": 1.0}
+        ev = {"ok": True, "plan": plan, "costos": {}, "senales": {}, "filtros_ignorados": ["x"]}
+        punt = {"T0": 40.0, "T1": 70.0}
+        abiertos = []
+
+        def abrir(state, P_, c, plan_, clase, size, cst, now, rnd, g_, inv, sector, narr, nota, forzada=False):
+            abiertos.append((c["token"], forzada, size))
+            return {"token": c["token"]}, None
+        with mock.patch.object(ronda.guardian, "revisar", return_value=g), \
+                mock.patch.object(ronda.investigador, "investigar", return_value={"hechos": [], "sector": "s"}), \
+                mock.patch.object(ronda.scalping, "evaluar", return_value=ev), \
+                mock.patch.object(ronda.gobierno, "puntaje", side_effect=lambda c, pl: (punt[c["token"]], {})), \
+                mock.patch.object(ronda.costos, "estimar", return_value={}), \
+                mock.patch.object(ronda.tz, "abrir", side_effect=abrir), \
+                mock.patch.object(ronda.mesa, "_persistir"):
+            ab, rech = ronda._entrada_forzada(s, P, datetime.now(timezone.utc), 1, cands)
+        self.assertEqual(len(ab), 1)
+        self.assertEqual(abiertos, [("T1", True, 5.0)])       # mejor puntaje, forzada, $5
+
+    def test_entrada_forzada_descarta_peligro_duro(self):
+        c = {"contract": MINTS[0], "chain": "solana", "token": "T0", "pool": "p", "price": 0.1, "liquidity": 9_000,
+             "buys": {}, "sells": {}, "vol": {}, "name": "t0"}
+        g = {"resultado": "VETO", "veredicto": "REJECTED", "flags": [{"cod": "mint", "sev": "veto", "txt": "mint authority activa"}]}
+        s = estado(); s["cache_inv"] = {}
+        with mock.patch.object(ronda.guardian, "revisar", return_value=g), mock.patch.object(ronda.tz, "abrir") as ab_mock:
+            ab, rech = ronda._entrada_forzada(s, P, datetime.now(timezone.utc), 1, [c])
+        self.assertEqual(ab, []); ab_mock.assert_not_called(); self.assertIn("mint", rech[0])
+
+    def test_peligro_duro_nunca_se_salta(self):
+        self.assertIsNotNone(operativa.peligro_duro({"resultado": "VETO", "flags": [{"cod": "freeze", "sev": "veto", "txt": "freeze authority activa"}]}))
+        self.assertIsNotNone(operativa.peligro_duro({"resultado": "VETO", "flags": [{"cod": "honeypot", "sev": "veto", "txt": "honeypot"}]}))
+        self.assertIsNotNone(operativa.peligro_duro({"resultado": "SIN_DATOS", "flags": []}))
+        self.assertIsNone(operativa.peligro_duro({"resultado": "VETO", "flags": [{"cod": "liquidez", "sev": "veto", "txt": "liq"}]}))
+        self.assertIsNone(operativa.peligro_duro({"resultado": "PASA", "flags": []}))
+
+    def test_evaluar_forzada_ignora_senales_pero_exige_cotizacion_real(self):
+        c = {"contract": MINTS[0], "chain": "solana", "pool": "p", "price": 0.1, "liquidity": 4_000, "buys": {"m5": 0}, "sells": {"m5": 9}}
+        cst = {"costos_totales_pct": 0.01, "qc": {}, "qv": {}}
+        with mock.patch.object(scalping, "velas_1m", return_value=[]), mock.patch.object(scalping, "costos_ida_vuelta", return_value=cst):
+            normal = scalping.evaluar(c, 5.0)
+            forz = scalping.evaluar(c, 5.0, forzada=True)
+        self.assertFalse(normal["ok"])                       # liquidez 4k < 8k y sin velas
+        self.assertTrue(forz["ok"] and forz["plan"] and forz["filtros_ignorados"])
+        with mock.patch.object(scalping, "velas_1m", return_value=[]), mock.patch.object(scalping, "costos_ida_vuelta", return_value=None):
+            self.assertFalse(scalping.evaluar(c, 5.0, forzada=True)["ok"])   # sin ruta real de venta: no hay entrada
+        c["liquidity"] = 2_000
+        with mock.patch.object(scalping, "velas_1m", return_value=[]), mock.patch.object(scalping, "costos_ida_vuelta", return_value=cst):
+            self.assertFalse(scalping.evaluar(c, 5.0, forzada=True)["ok"])   # bajo el mínimo forzado de $3,000
 
 
 class TestEstadoYDuplicados(unittest.TestCase):

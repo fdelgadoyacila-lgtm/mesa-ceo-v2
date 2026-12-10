@@ -76,10 +76,14 @@ class TestTicket(unittest.TestCase):
             os.environ.pop("PAUSA")
         self.assertTrue(any("kill switch" in m for m in r["motivos"]))
 
-    def test_perdida_diaria_bloquea(self):
+    def test_perdida_diaria_bloquea_solo_en_real(self):
+        from unittest import mock
+        from ejecutor import ajustes
         s = estado(); d = mesa.cuadre_del_dia(s); d["realizado_usd"] = -2.0
-        r = mesa.ejecutar(s, ticket(), 15)
-        self.assertTrue(any("pérdida diaria" in m for m in r["motivos"]))
+        self.assertFalse(any("pérdida diaria" in m for m in mesa.limites(s, ticket(), 15)))   # papel: desactivado (Fabian 2026-12-10)
+        with mock.patch.object(ajustes, "modo", return_value="real"), mock.patch.object(mesa, "modo", return_value="real"), \
+                mock.patch.object(mesa, "_limites_wallet", return_value=[]):
+            self.assertTrue(any("pérdida diaria" in m for m in mesa.limites(s, ticket(), 15)))
 
     def test_stop_total_a_10(self):
         s = estado()
@@ -99,9 +103,9 @@ class TestTicket(unittest.TestCase):
         s = estado(orden_pendiente={"firma": "abc"})
         self.assertTrue(any("sin estado on-chain confirmado" in m for m in mesa.ejecutar(s, ticket(), 15)["motivos"]))
 
-    def test_max_operaciones_dia(self):
-        s = estado(); mesa.cuadre_del_dia(s)["operaciones"] = LIMITES["max_operaciones_dia"]
-        self.assertTrue(any("operaciones/día" in m for m in mesa.ejecutar(s, ticket(), 15)["motivos"]))
+    def test_sin_limite_de_operaciones_dia(self):
+        s = estado(); mesa.cuadre_del_dia(s)["operaciones"] = 999
+        self.assertFalse(any("operaciones/día" in m for m in mesa.limites(s, ticket(), 15)))
 
     def test_tesorero_solo_reduce(self):
         m, rech, notas = gobierno.tesorero_revisar(estado(), 9.0, "CLEARED")

@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 from config import BASE_DECIMALES, BASE_MINT, LIMA, LIMITES
 from . import jupiter, registro, rpc
-from .ajustes import SOL_MINT, modo, pausa, wallet_pubkey
+from .ajustes import SOL_MINT, entrada_forzada_permitida, modo, pausa, perdida_diaria_aplica, wallet_pubkey
 
 VIGENCIA_COTIZACION_S = 30
 CAMPOS = ("id", "token", "mint", "lado", "slippage_max_bps", "stop", "objetivo", "guardian", "tesorero_ok")
@@ -35,7 +35,8 @@ def verificar_ticket(t):
     if (t.get("slippage_max_bps") or 0) > LIMITES["slippage_max_pct"] * 100 and t.get("lado") == "COMPRA":
         m.append(f"slippage {t.get('slippage_max_bps')} bps > máximo {LIMITES['slippage_max_pct']}%")
     if t.get("lado") == "COMPRA":
-        if not guardian_aprueba(t.get("guardian")):
+        forzada = bool(t.get("forzada")) and entrada_forzada_permitida()   # entrada forzada: SOLO papel
+        if not forzada and not guardian_aprueba(t.get("guardian")):
             m.append(f"Guardián no aprobó (veredicto {t.get('guardian')})")
         if not t.get("tesorero_ok"):
             m.append("Tesorero no aprobó")
@@ -43,7 +44,7 @@ def verificar_ticket(t):
             m.append("monto inválido")
         elif t["monto_usd"] > min(LIMITES["max_por_operacion_usd"], t.get("monto_aprobado_usd") or 0) + 1e-9:
             m.append(f"monto ${t['monto_usd']:.2f} > aprobado/límite")
-        if (t.get("puntaje") or 0) < LIMITES["puntaje_min"]:
+        if not forzada and (t.get("puntaje") or 0) < LIMITES["puntaje_min"]:
             m.append(f"puntaje {t.get('puntaje')} < {LIMITES['puntaje_min']}")
         if not t.get("precio_ref"):
             m.append("falta precio de referencia")
@@ -71,9 +72,9 @@ def limites(state, t, equity_usd):
         b.append("STOP TOTAL: " + state["stop_total"])
     if state.get("reserva_error") or state.get("reserva_usd") is None:
         b.append(f"reserva de SOL no válida: {state.get('reserva_error') or 'no calculada'}")
-    if d["realizado_usd"] <= -LIMITES["perdida_diaria_max_usd"] or state.get("perdida_dia_usd", 0) <= -LIMITES["perdida_diaria_max_usd"]:
+    if perdida_diaria_aplica() and (d["realizado_usd"] <= -LIMITES["perdida_diaria_max_usd"] or state.get("perdida_dia_usd", 0) <= -LIMITES["perdida_diaria_max_usd"]):
         b.append(f"pérdida diaria >= ${LIMITES['perdida_diaria_max_usd']:.0f}: mesa bloqueada hasta mañana")
-    if d["operaciones"] >= LIMITES["max_operaciones_dia"]:
+    if LIMITES.get("max_operaciones_dia") and d["operaciones"] >= LIMITES["max_operaciones_dia"]:
         b.append(f"máximo {LIMITES['max_operaciones_dia']} operaciones/día alcanzado")
     abiertas = [p for p in state.get("open_positions", []) if p.get("ejec")]
     if len(abiertas) >= LIMITES["max_posiciones"]:

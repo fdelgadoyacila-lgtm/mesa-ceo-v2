@@ -8,6 +8,7 @@ import os
 import time
 
 from config import BASE_DECIMALES, LIMITES, PESOS_PUNTAJE
+from ejecutor.ajustes import entrada_forzada_permitida, perdida_diaria_aplica
 
 TOL_CONFLICTO = 0.08          # DexScreener/GeckoTerminal vs Jupiter: >8% de diferencia = datos en conflicto
 VIGENCIA_DATOS_S = 900        # evidencia de mercado de más de 15 min = vencida
@@ -53,7 +54,7 @@ def puntaje(c, plan):
 
 
 # ---------------------------------------------------------------- NO TRADE
-def no_trade(c, plan, contra, inval, px_jup):
+def no_trade(c, plan, contra, inval, px_jup, forzada=False):
     m = []
     for k in ("contract", "pool", "price", "liquidity"):
         if not c.get(k):
@@ -61,7 +62,7 @@ def no_trade(c, plan, contra, inval, px_jup):
     if not plan or not all(plan.get(k) for k in ("stop", "objetivo", "stop_pct")):
         m.append("campo faltante: stop/objetivo del plan")
     inv = c.get("inv") or {}
-    if not (inv.get("hechos") or []):
+    if not (inv.get("hechos") or []) and not forzada:
         m.append("sin evidencia del Investigador")
     if not inval:
         m.append("el Investigador no entregó condición de invalidación")
@@ -78,7 +79,7 @@ def no_trade(c, plan, contra, inval, px_jup):
 
 
 # ---------------------------------------------------------------- Tesorero: solo reduce o rechaza
-def tesorero_revisar(state, size_propuesto, veredicto):
+def tesorero_revisar(state, size_propuesto, veredicto, forzada=False):
     """Nunca aumenta el tamaño propuesto. Devuelve (monto, motivo_rechazo|None, notas)."""
     notas = []
     monto = size_propuesto
@@ -91,14 +92,14 @@ def tesorero_revisar(state, size_propuesto, veredicto):
         notas.append(f"reducido a ${max(libre, 0):.2f} (capital libre bajo el tope de ${LIMITES['capital_max_usd']:.0f})")
         monto = libre
     monto = min(monto, state.get("cash", 0) - 0.05)
-    if not guardian_aprueba(veredicto):   # el Tesorero no puede autorizar nada que el Guardián no aprobó; un puntaje alto no lo anula
+    if not (forzada and entrada_forzada_permitida()) and not guardian_aprueba(veredicto):   # el Tesorero no puede autorizar nada que el Guardián no aprobó; un puntaje alto no lo anula
         return 0.0, f"Guardián {veredicto}: el Tesorero rechaza", notas
     if state.get("reserva_error") or "reserva_usd" not in state:
         return 0.0, f"reserva de SOL no válida: {state.get('reserva_error') or 'no calculada'}", notas
     if state.get("stop_total"):
         return 0.0, f"STOP TOTAL activo: {state['stop_total']}", notas
     perd = state.get("ejecutor", {}).get("realizado_usd", 0.0)
-    if perd <= -LIMITES["perdida_diaria_max_usd"]:
+    if perdida_diaria_aplica() and perd <= -LIMITES["perdida_diaria_max_usd"]:
         return 0.0, f"pérdida diaria ${-perd:.2f} >= ${LIMITES['perdida_diaria_max_usd']:.0f}: mesa bloqueada", notas
     if monto < 1.0:
         return 0.0, f"monto ${monto:.2f} < $1 tras reducciones", notas

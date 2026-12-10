@@ -150,7 +150,8 @@ def fila_evento(now, rnd, e):
             "sector": p["sector"], "estrategia": p["estrategia"], "clase": p["clase"], "lado": e["lado"],
             "precio": f"{e['precio']:.10g}", "tamano_usd": f"{e['size']:.4f}", "objetivo": f"{p['objetivo']:.8g}",
             "stop": f"{p['stop']:.8g}", "riesgo_usd": f"{p['riesgo_usd']:.4f}", "costos_usd": f"{e['costos']:.4f}",
-            "pnl_neto": f"{e['pnl']:.4f}", "motivo": e["motivo"], "posicion_id": p["id"]}
+            "pnl_neto": f"{e['pnl']:.4f}", "motivo": e["motivo"] + (" [entrada forzada (cada 5 min)]" if p.get("entrada_forzada") else ""),
+            "posicion_id": p["id"]}
 
 
 def cerrar_posicion(state, P, pos, now, ev_final):
@@ -755,7 +756,80 @@ def _entradas_scalping(state, D, P, now, rnd, t0):
         if pos and not fallo:
             abiertas.append(pos)
             mesa._persistir()
+    if not abiertas:
+        debida, _ = operativa.forzada_debida(state, now)
+        if debida:
+            try:
+                ab_f, rech_f = _entrada_forzada(state, P, now, rnd, cands)
+            except Exception as e:
+                ab_f, rech_f = [], [f"error {type(e).__name__}: {e}"]
+            abiertas += ab_f
+            rechazos += rech_f
+            if not ab_f:
+                print(f"  [forzada] sin entrada: {'; '.join(rech_f[:4]) or 'sin candidatos válidos'}")
     return abiertas, rechazos, razones
+
+
+def _entrada_forzada(state, P, now, rnd, cands, max_eval=3, max_guardian=8):
+    """PAPEL: abre la mejor candidata disponible aunque los filtros de señal la rechacen. Sigue exigiendo: liquidez >= mínimo
+    forzado, sin peligro duro del Guardián (honeypot/mint/freeze/sin ventas/sin datos), cotización REAL de Jupiter de compra
+    y venta, y las reglas duras del Ejecutor ($15, $5, 3 posiciones, equity stop $10). Rankea por puntaje 0-100."""
+    ab, rech = [], []
+    liq_min = SCALPING["liquidez_min_forzada_usd"]
+    Pf = dict(P, min_liq=liq_min)
+    vet = {k for k, v in state["vetados"].items() if (datos.parse_iso(v["hasta"]) or now) > now}
+    tenidos = {p["contract"].lower() for p in state["open_positions"]}
+    pool = []
+    for c in cands:
+        if c.get("chain") != "solana" or not c.get("price") or (c.get("liquidity") or 0) < liq_min:
+            continue
+        k = (c.get("contract") or "").lower()
+        if not k or k in tenidos or k in vet:
+            continue
+        c["sector"] = cazador.sector_previo(c, now)
+        c["narrativa"] = cazador.narrativa(c)
+        try:
+            c["score_cazador"], c["motivo_cazador"] = cazador.nota(c, now)
+        except Exception:
+            c["score_cazador"], c["motivo_cazador"] = 0.0, ""
+        pool.append(c)
+    pool.sort(key=lambda c: c["score_cazador"], reverse=True)
+    cache_f = state.setdefault("cache_guardian_forzado", {})   # caché aparte: el veto por liquidez normal no debe tapar los chequeos duros
+    monto_eval = min(LIMITES["max_por_operacion_usd"], max(1.0, state.get("cash", 0.0) - 0.05))
+    listos, g_checks = [], 0
+    for c in pool:
+        if g_checks >= max_guardian or len(listos) >= max_eval:
+            break
+        g_checks += 1
+        g = guardian.revisar(c, Pf, cache_f, now.timestamp())
+        c["guardian"] = g
+        pd = operativa.peligro_duro(g)
+        if pd:
+            rech.append(f"{c['token']}: {pd[:80]}")
+            continue
+        c["inv"] = investigador.investigar(c, P, state["cache_inv"], now, now.timestamp())
+        c["sector"] = (c.get("inv") or {}).get("sector") or c.get("sector") or "desconocido"
+        ev = scalping.evaluar(c, monto_eval, now.timestamp(), forzada=True)
+        if not ev["ok"]:
+            rech.append(f"{c['token']}: {(ev['motivos'] or ['?'])[0][:80]}")
+            continue
+        c["plan"] = ev["plan"]
+        c["costos_scalp"] = {k: v for k, v in (ev["costos"] or {}).items() if k not in ("qc", "qv")}
+        c["senales_scalp"] = ev["senales"]
+        score, _ = gobierno.puntaje(c, ev["plan"])
+        listos.append((score, c, ev, g))
+    listos.sort(key=lambda t: t[0], reverse=True)
+    for score, c, ev, g in listos:
+        plan = ev["plan"]
+        cst = costos.estimar(c, monto_eval, plan["atr_pct"], g["buy_tax"], g["sell_tax"])
+        pos, fallo = tz.abrir(state, P, c, plan, "B", monto_eval, cst, now, rnd, g, c["inv"], c["sector"], c.get("narrativa"), None, forzada=True)
+        if pos and not fallo:
+            pos["filtros_ignorados_forzada"] = ev.get("filtros_ignorados") or []
+            ab.append(pos)
+            mesa._persistir()
+            break
+        rech.append(f"{c['token']}: {(fallo or {}).get('motivo', '?')[:100]}")
+    return ab, rech
 
 
 def bucle_scalping(perfil, D, P, t_inicio):
@@ -764,7 +838,7 @@ def bucle_scalping(perfil, D, P, t_inicio):
     Busca nuevas entradas como mucho cada SCALPING['bucle_entradas_cada_s']. Guarda el estado tras cada acción."""
     fin = t_inicio + SCALPING["bucle_max_s"]
     ciclos, cerradas_tot, abiertas_tot = 0, [], []
-    ult_entradas = time.time()
+    ult_entradas = time.time() - SCALPING["bucle_entradas_cada_s"] / 2   # primera búsqueda a los ~30 s (cadencia de 5 min)
     while time.time() + SCALPING["bucle_intervalo_s"] < fin:
         time.sleep(SCALPING["bucle_intervalo_s"])
         ciclos += 1

@@ -8,7 +8,7 @@ import benchmark
 import tesorero as tz
 from config import DIRS, LIMA, LIMITES
 from ejecutor import mesa, registro
-from ejecutor.ajustes import modo, pausa
+from ejecutor.ajustes import modo, pausa, perdida_diaria_aplica
 from config import SCALPING
 from operativa import RONDA
 
@@ -39,6 +39,12 @@ def _dt(x):
         return datetime.fromisoformat(x)
     except (TypeError, ValueError):
         return None
+
+
+def _ult_entrada(state, now):
+    from operativa import ultima_entrada_ts
+    t = ultima_entrada_ts(state)
+    return f"{datetime.fromtimestamp(t, LIMA):%H:%M:%S} (Lima)" if t else "ninguna"
 
 
 def _hl(x):
@@ -75,7 +81,7 @@ def generar(state, D, info):
     cd = state.get("costos_detalle") or {}
     fall = sum(1 for o in (state.get("ordenes") or {}).values() if o.get("estado") in ("FALLIDA", "EXPIRADA")) + d.get("fallidas", 0)
     estado_mesa = ("STOP TOTAL (requiere a Fabian)" if state.get("stop_total") else "PAUSA (sin nuevas entradas)" if ks else
-                   "BLOQUEADA por pérdida diaria" if d["realizado_usd"] <= -LIMITES["perdida_diaria_max_usd"] else
+                   "BLOQUEADA por pérdida diaria" if perdida_diaria_aplica() and d["realizado_usd"] <= -LIMITES["perdida_diaria_max_usd"] else
                    f"BLOQUEADA: {state['reserva_error']}" if state.get("reserva_error") else "ACTIVA")
     L = ["# Mesa CEO v2 — Dashboard", f"Última ejecución: {now:%Y-%m-%d %H:%M} (hora de Lima) · ronda {state['rounds']} · última ronda procesada {state.get('ultima_ronda_procesada')}", "",
          "## Estado del sistema",
@@ -90,9 +96,12 @@ def generar(state, D, info):
          f"- Reserva SOL: {state.get('reserva_sol', 0)} SOL ≈ ${state.get('reserva_usd', 0):.3f}",
          f"- Posiciones (valor conservador): ${sum(tz.valor_liq(p) for p in ab):.3f}", "",
          "## P&L y riesgo",
-         f"- Hoy: realizado ${d['realizado_usd']:+.3f} · operaciones {d['operaciones']}/{LIMITES['max_operaciones_dia']} · fallidas {d['fallidas']}",
+         f"- Hoy: realizado ${d['realizado_usd']:+.3f} · operaciones {d['operaciones']} (sin límite diario) · fallidas {d['fallidas']}",
          f"- Total realizado: **${realizado:+.3f}** · no realizado: **${abierto:+.3f}**",
-         f"- Riesgo restante hoy: ${max(0, LIMITES['perdida_diaria_max_usd'] + min(0, d['realizado_usd'])):.2f} antes del bloqueo · STOP TOTAL si patrimonio ≤ ${LIMITES['capital_pausa_usd']:.0f}",
+         (f"- Riesgo restante hoy: ${max(0, LIMITES['perdida_diaria_max_usd'] + min(0, d['realizado_usd'])):.2f} antes del bloqueo · STOP TOTAL si patrimonio ≤ ${LIMITES['capital_pausa_usd']:.0f}"
+          if perdida_diaria_aplica() else
+          f"- Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ ${LIMITES['capital_pausa_usd']:.0f}"),
+         f"- Entradas forzadas (papel): si pasan {SCALPING['entrada_forzada_cada_min']} min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: {_ult_entrada(state, now)}",
          f"- Drawdown máx: {_dd(state.get('equity_curve', [])):.1%} · actual {state.get('drawdown_actual', 0):.1%}",
          f"- Operaciones cerradas: {len(cerr)} · ganadoras {len(gan)} · perdedoras {len(per)} · órdenes fallidas/expiradas {fall}", "",
          "## Costos acumulados (por separado; el monto cotizado NO es el recibido)",
@@ -112,7 +121,7 @@ def generar(state, D, info):
         L.append("|---|---|---|---|---|---|---|---|---|---|")
         for p in ab:
             rem = p["cost_total"] * p["qty"] / p["qty_initial"]
-            L.append(f"| {p['token']} | {rem:.3f} | {p.get('valor_actual', 0):.3f} | {p.get('pnl_pct', 0):+.2%} | {_edad(p, now):.1f} min | "
+            L.append(f"| {p['token']}{' (entrada forzada cada 5 min)' if p.get('entrada_forzada') else ''} | {rem:.3f} | {p.get('valor_actual', 0):.3f} | {p.get('pnl_pct', 0):+.2%} | {_edad(p, now):.1f} min | "
                      f"{p.get('max_hold_min', SCALPING['max_hold_min'])} min | {p['stop']:.6g} (-{p.get('stop_pct', 0):.1%}) | "
                      f"{p.get('objetivo_neto_usd', 0):.4f} | ${p.get('liq_actual') or p.get('liq_entrada') or 0:,.0f} | {'ATASCADA' if p.get('atascada') else 'ok'} |")
     else:
@@ -122,7 +131,7 @@ def generar(state, D, info):
         L.append("| Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo |")
         L.append("|---|---|---|---|---|---|---|---|")
         for p in cerr[-30:][::-1]:
-            L.append(f"| {p['token']} | {_hl(p.get('opened_at'))} | {_hl(p.get('closed_at'))} | {_dur(p)} | {p['realized_pnl']:+.4f} | "
+            L.append(f"| {p['token']}{' (entrada forzada cada 5 min)' if p.get('entrada_forzada') else ''} | {_hl(p.get('opened_at'))} | {_hl(p.get('closed_at'))} | {_dur(p)} | {p['realized_pnl']:+.4f} | "
                      f"{p.get('costos_pagados', 0):.4f} | {(p.get('exit_reason') or '')[:80]} | "
                      f"{'PAPEL (fill simulado con cotización real de Jupiter)' if p.get('modo') != 'real' else 'REAL'} |")
     else:
@@ -171,7 +180,7 @@ def generar(state, D, info):
     if state.get("stop_total") and state.get("_alerta_stop_total") != state["stop_total"]:
         al.append(f"**STOP TOTAL / CAPITAL MÍNIMO** — {state['stop_total']}: la mesa no abre nuevas posiciones hasta que Fabian autorice (borrar 'stop_total' en estado.json de la rama `estado`)")
         state["_alerta_stop_total"] = state["stop_total"]
-    if d["realizado_usd"] <= -LIMITES["perdida_diaria_max_usd"] and state.get("_alerta_bloqueo") != d["dia"]:
+    if perdida_diaria_aplica() and d["realizado_usd"] <= -LIMITES["perdida_diaria_max_usd"] and state.get("_alerta_bloqueo") != d["dia"]:
         al.append(f"**PÉRDIDA DIARIA MÁXIMA** — pérdida realizada ${-d['realizado_usd']:.2f} ≥ ${LIMITES['perdida_diaria_max_usd']:.0f}; sin entradas hasta mañana")
         state["_alerta_bloqueo"] = d["dia"]
     if (ks or None) != state.get("_alerta_pausa"):

@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 import costos
 import indicadores
 from config import FALLO_ENTRADA_P, FALLO_VENTA_P, LIMA
+from ejecutor.ajustes import perdida_diaria_aplica
 
 
 def parse(s):
@@ -56,7 +57,7 @@ def actualizar_limites(state, P, now):
             state["piso_proteccion"] = g * 0.90
             avisos.append(f"META ${g:.0f} alcanzada (equity ${eq:.2f}): se frenan entradas 3 rondas, riesgo a la mitad y trailing más corto")
     pausa = None
-    if eq <= state["sod_equity"] * (1 - P["perdida_diaria"]):
+    if perdida_diaria_aplica() and eq <= state["sod_equity"] * (1 - P["perdida_diaria"]):
         pausa = f"pérdida diaria {1 - eq / state['sod_equity']:.0%} >= {P['perdida_diaria']:.0%}"
     dd = 1 - eq / state["peak_equity"] if state["peak_equity"] else 0
     state["drawdown_actual"] = dd
@@ -131,12 +132,12 @@ def dimensionar(state, P, clase, plan, cst):
 
 
 # ---------------------------------------------------------------- ejecución
-def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, narr, nota_sent):
+def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, narr, nota_sent, forzada=False):
     """Intenta abrir. Devuelve (pos|None, evento_fallo|None)."""
     import gobierno
     if gobierno.activo(c.get("chain")):   # Solana: ticket -> Ejecutor (Jupiter); cifras reales de cotización/ejecución
         import operativa
-        return operativa.abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, narr, nota_sent, equity(state))
+        return operativa.abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, narr, nota_sent, equity(state), forzada=forzada)
     px0 = c.get("price")
     try:
         px0 = float(px0) if px0 is not None else 0.0

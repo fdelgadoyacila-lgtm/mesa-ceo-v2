@@ -8,11 +8,56 @@ import benchmark
 from config import BASE_DECIMALES, LIMITES, SCALPING
 import scalping
 from ejecutor import jupiter, mesa, registro
-from ejecutor.ajustes import SOL_MINT, modo
+from ejecutor.ajustes import SOL_MINT, entrada_forzada_permitida, modo
 
 RONDA = {"guardian": [], "candidatos": [], "decisiones": [], "alertas": [], "conexion": []}
 
 COSTO_KEYS = ("comision_red_usd", "priority_fee_usd", "slippage_usd", "price_impact_usd", "apertura_cuenta_token_usd", "renta_recuperada_usd")
+
+
+def ultima_entrada_ts(state):
+    """Epoch de la última apertura de posición (0.0 si nunca). Usa state['ultima_entrada_ts'] y las fechas de apertura."""
+    from datetime import datetime
+    ts = [float(state.get("ultima_entrada_ts") or 0.0)]
+    for p in list(state.get("open_positions") or []) + list(state.get("closed_positions") or [])[-20:]:
+        try:
+            ts.append(datetime.fromisoformat(p["opened_at"]).timestamp())
+        except (KeyError, TypeError, ValueError):
+            pass
+    return max(ts)
+
+
+PELIGRO_DURO = ("honeypot", "mint", "freeze", "sin_ventas")   # códigos de veto del Guardián que NUNCA se saltan
+
+
+def peligro_duro(g):
+    """Motivo (str) si el Guardián marca un peligro duro (honeypot, mint/freeze authority, sin ventas) o no hay datos de
+    seguridad; None si no. Las entradas forzadas jamás se saltan esto."""
+    if (g or {}).get("resultado") == "SIN_DATOS" or not g:
+        return "sin datos de seguridad del Guardián (desconocido no es seguro)"
+    for f in g.get("flags") or []:
+        if f.get("sev") == "veto" and f.get("cod") in PELIGRO_DURO:
+            return f.get("txt") or f.get("cod")
+    return None
+
+
+def forzada_debida(state, now):
+    """(bool, motivo). ¿Toca abrir una entrada forzada ahora? Solo PAPEL, con cupo, sin STOP TOTAL/PAUSA y con >= N min
+    desde la última apertura. Las demás reglas duras (tope $15, $5, equity stop $10) las aplica el Ejecutor al abrir."""
+    from ejecutor.ajustes import pausa
+    if not entrada_forzada_permitida():
+        return False, "modo real: sin entradas forzadas"
+    if state.get("stop_total"):
+        return False, f"STOP TOTAL activo: {state['stop_total']}"
+    if pausa() or state.get("pausa"):
+        return False, "entradas en pausa"
+    if len(state.get("open_positions") or []) >= LIMITES["max_posiciones"]:
+        return False, f"sin cupo ({LIMITES['max_posiciones']} posiciones)"
+    ult = ultima_entrada_ts(state)
+    espera = SCALPING["entrada_forzada_cada_min"] * 60
+    if ult and now.timestamp() - ult < espera:
+        return False, f"última entrada hace {(now.timestamp() - ult) / 60:.1f} min (< {SCALPING['entrada_forzada_cada_min']})"
+    return True, ""
 
 
 def acumular_costos(state, dg, lado):
@@ -46,7 +91,8 @@ def _no(lado, motivo, **extra):
     return None, dict({"lado": lado, "costos": 0.0, "pnl": 0.0, "motivo": motivo}, **extra)
 
 
-def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, narr, nota_sent, equity):
+def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, narr, nota_sent, equity, forzada=False):
+    forzada = bool(forzada) and entrada_forzada_permitida()   # forzada: SOLO en papel
     mint = c["contract"]
     contra, inval = gobierno.evidencia_en_contra(c, plan)
     score, desglose = gobierno.puntaje(c, plan)
@@ -60,19 +106,19 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
     base = dict(ronda=ronda, token=c["token"], mint=mint, estrategia=plan.get("estrategia"), puntaje=score, desglose=desglose,
                 guardian=ver, guardian_resumen=guard.get("resumen"), evidencia_en_contra=contra, invalidacion=inval,
                 tam_propuesto_usd=round(size, 4), precio_dex=c.get("price"), precio_jupiter=px_jup)
-    motivos = gobierno.no_trade(c, plan, contra, inval, px_jup)
+    motivos = gobierno.no_trade(c, plan, contra, inval, px_jup, forzada=forzada)
     if dec is None and not motivos:
         motivos.append("API: Jupiter sin decimales del token")
     if motivos:
         registro.evento("decision", **base, decision="NO TRADE", motivos=motivos)
         RONDA["decisiones"].append((c["token"], "NO TRADE", motivos[0]))
         return _no("NO_TRADE", "NO TRADE: " + "; ".join(motivos))
-    if score < LIMITES["puntaje_min"] or not guardian_aprueba(ver):
+    if not forzada and (score < LIMITES["puntaje_min"] or not guardian_aprueba(ver)):
         mot = f"puntaje {score} (<{LIMITES['puntaje_min']})" if score < LIMITES["puntaje_min"] else f"Guardián {ver}"
         registro.evento("decision", **base, decision="NO ENTRA", motivos=[mot])
         RONDA["decisiones"].append((c["token"], "NO ENTRA", mot))
         return _no("NO_TRADE", f"no entra: {mot}")
-    monto, rech, notas = gobierno.tesorero_revisar(state, size, ver)
+    monto, rech, notas = gobierno.tesorero_revisar(state, size, ver, forzada=forzada)
     if rech:
         registro.evento("decision", **base, decision="TESORERO RECHAZA", motivos=[rech], notas_tesorero=notas)
         RONDA["decisiones"].append((c["token"], "TESORERO RECHAZA", rech))
@@ -87,7 +133,7 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
     stop = px_jup * (1 - plan["stop_pct"]) if plan.get("stop_pct") else plan["stop"]
     ticket = {"id": f"C-R{ronda}-{mint[:10]}", "token": c["token"], "mint": mint, "lado": "COMPRA", "monto_usd": monto,
               "monto_aprobado_usd": monto, "slippage_max_bps": int(LIMITES["slippage_max_pct"] * 100), "stop": stop,
-              "objetivo": plan["objetivo"], "precio_ref": px_jup, "guardian": ver, "tesorero_ok": True, "puntaje": score,
+              "objetivo": plan["objetivo"], "precio_ref": px_jup, "guardian": ver, "tesorero_ok": True, "puntaje": score, "forzada": forzada,
               "cotizacion": q}
     registro.evento("ticket", **{k: v for k, v in ticket.items() if k != "cotizacion"}, notas_tesorero=notas,
                     cotizacion={k: q.get(k) for k in ("inAmount", "outAmount", "otherAmountThreshold", "priceImpactPct", "slippageBps")})
@@ -134,16 +180,20 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
         "liq_entrada": c.get("liquidity"), "dev": ev.get("dev"), "dev_balance_entrada": ev.get("dev_balance"),
         "valor_pico": usd_in, "trail_on": False,
     }
+    if forzada:
+        pos["entrada_forzada"] = True
+        pos["motivo"] = "entrada forzada (cada 5 min) — " + str(pos.get("motivo") or "")
+    state["ultima_entrada_ts"] = now.timestamp()
     state["cash"] -= usd_in + fee_usd
     ac = state.setdefault("costos", {"gas": 0.0, "slippage": 0.0, "impuestos": 0.0})
     ac["gas"] += fee_usd
     state["open_positions"].append(pos)
-    registro.evento("decision", **base, decision="COMPRA", monto_usd=usd_in, qty_raw=qty_raw, fill_usd=fill, costos_usd=fee_usd,
+    registro.evento("decision", **base, decision="COMPRA" + (" (entrada forzada cada 5 min)" if forzada else ""), monto_usd=usd_in, qty_raw=qty_raw, fill_usd=fill, costos_usd=fee_usd,
                     modo=r["modo"], firma=r.get("firma"), monto_cotizado_out_raw=r["cotizado_out_raw"],
                     monto_recibido_out_raw=r["recibido_out_raw"], desglose_costos=r["desglose"])
-    RONDA["decisiones"].append((c["token"], f"COMPRA ${usd_in:.2f} ({r['modo']})", f"puntaje {score}"))
+    RONDA["decisiones"].append((c["token"], f"COMPRA ${usd_in:.2f} ({r['modo']})" + (" · entrada forzada (cada 5 min)" if forzada else ""), f"puntaje {score}"))
     registrar_operada(state, c["token"], mint, c.get("categoria"), "compra", usd_in)
-    RONDA["alertas"].append(f"**COMPRA EJECUTADA ({r['modo']})** — {c['token']} `{mint}` · ${usd_in:.2f} USDC · "
+    RONDA["alertas"].append(f"**COMPRA EJECUTADA ({r['modo']}){' · ENTRADA FORZADA (cada 5 min)' if forzada else ''}** — {c['token']} `{mint}` · ${usd_in:.2f} USDC · "
                             f"{qty:.6f} tokens · costos ${fee_usd:.4f} · puntaje {score} · Guardián {ver} · categoría {c.get('categoria', 'desconocida')}")
     try:
         benchmark.abrir_aleatoria(pos, RONDA["candidatos"], usd_in)

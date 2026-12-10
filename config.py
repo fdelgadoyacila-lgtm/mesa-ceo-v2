@@ -59,7 +59,7 @@ LIMITES = dict(
     perdida_diaria_max_usd=2.0,  # 4. pérdida diaria máxima => bloquea la mesa hasta el día siguiente (Lima)
     slippage_max_pct=3.0,        # 5. slippage máximo (Jupiter slippageBps = 300) y price impact máximo
     liquidez_min_usd=8_000,      # 8. liquidez mínima del pool (bajada por Fabian 2026-12-09 15:32)
-    max_operaciones_dia=20,      # 9. máximo de operaciones (compras+ventas) por día
+    max_operaciones_dia=None,    # 9. SIN límite diario de operaciones (Fabian 2026-12-10 02:24; antes 20)
     capital_pausa_usd=10.0,      # stop total: si el capital baja a $10 la mesa se pausa hasta que Fabian autorice
     reserva_sol=0.03,            # reserva de SOL para comisiones (DENTRO del tope de $15); nunca se opera
     puntaje_min=55,              # entrada con puntaje >= 55 y Guardián CLEARED (bajado por Fabian 2026-12-09 15:32)
@@ -67,6 +67,8 @@ LIMITES = dict(
 )
 # SCALPING Solana (especificación definitiva de Fabian, 2026-12-09): tenencias 1-5 min. Parámetros de señal/salida ajustables.
 SCALPING = dict(
+    entrada_forzada_cada_min=5,   # PAPEL: si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata (Fabian 2026-12-10)
+    liquidez_min_forzada_usd=3_000,   # liquidez mínima SOLO para entradas forzadas en papel
     max_hold_min=5,               # tiempo máximo por posición: a los 5 min se cierra si hay ruta de venta ejecutable
     liquidez_min_usd=8_000,
     slippage_entrada_pct=3.0,

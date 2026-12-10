@@ -18,6 +18,17 @@ def modo():
     return "papel"
 
 
+def perdida_diaria_aplica():
+    """El bloqueo de pérdida diaria ($2) solo rige en modo REAL. En papel (simulación) está desactivado por pedido de
+    Fabian 2026-12-10 02:25. El stop de patrimonio ($10), el tope de $15, los $5 por operación y las 3 posiciones siguen siempre."""
+    return modo() == "real"
+
+
+def entrada_forzada_permitida():
+    """Entradas forzadas (cada 5 min): SOLO en papel. En modo real rigen las reglas normales."""
+    return modo() == "papel"
+
+
 def guardian_aprueba(veredicto):
     """CLEARED siempre pasa. CHALLENGED (alertas moderadas, sin riesgo crítico) pasa SOLO en papel, por pedido de
     Fabian 2026-12-09 16:29 (MESA_PAPEL_CHALLENGED=0 lo apaga). REJECTED nunca pasa. En modo real solo CLEARED."""
