@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 19:21 (hora de Lima) · ronda 69 · última ronda procesada 69
+Última ejecución: 2026-12-09 19:25 (hora de Lima) · ronda 70 · última ronda procesada 70
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.585** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.582** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.863
+- Reserva SOL: 0.03 SOL ≈ $1.860
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.003 (SOL $62.07 → $62.06)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.024 (SOL $62.07 → $61.97)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,25 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 48, desconocida 18, consolidado 2, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 48, desconocida 16, consolidado 2, ia 2
 
 ## Candidatos de la ronda
-ZOGE(solana), mihao(solana)
+USELESS(solana), LDR(solana)
 
 ## Veredictos del Guardián
-- ZOGE: **CHALLENGED** — sin riesgos críticos (alertas: lp_libre, rugcheck_score_mod, rc_riesgo)
-- mihao: **CLEARED** — sin riesgos críticos
 - USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
-- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
-- ZOGE: **CLEARED** — sin riesgos críticos
+- LDR: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Fartcoin: **CLEARED** — sin riesgos críticos
+- QI: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 2997
-- mcap: 250
-- volumen: 195
+- liquidez: 3031
+- mcap: 253
+- volumen: 200
 - scalping:sin_velas_1m: 104
 - scalping:volumen: 39
 - actividad: 23
