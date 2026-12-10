@@ -99,8 +99,9 @@
    "monto_usd": 3.31,
    "qty_raw": 941021238281,
    "abierta": "2026-12-10T00:05:14.683327+00:00",
-   "cerrada": null,
-   "valor_salida_usd": null
+   "cerrada": "2026-12-10T00:10:13.564951+00:00",
+   "valor_salida_usd": 2.998227,
+   "pnl_usd": -0.3117730000000001
   }
  }
 }
