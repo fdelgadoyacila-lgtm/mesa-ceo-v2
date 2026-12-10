@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 21:39 (hora de Lima) · ronda 102 · última ronda procesada 102
+Última ejecución: 2026-12-09 21:44 (hora de Lima) · ronda 103 · última ronda procesada 103
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.554** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.551** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.832
+- Reserva SOL: 0.03 SOL ≈ $1.830
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.583 · operaciones 20/20 · fallidas 1
 - Total realizado: **$+0.583** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 4.8% · actual 4.3%
+- Drawdown máx: 4.8% · actual 4.4%
 - Operaciones cerradas: 10 · ganadoras 3 · perdedoras 7 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.249 (SOL $62.07 → $61.04)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.265 (SOL $62.07 → $60.98)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,25 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 75, desconocida 11, consolidado 5, defi 5
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 42, desconocida 10, consolidado 3, ia 1
 
 ## Candidatos de la ronda
-STONK(solana), USELESS(solana)
+STONK(solana), JOSE(solana)
 
 ## Veredictos del Guardián
 - STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
-- Fartcoin: **CLEARED** — sin riesgos críticos
-- DCTY: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
-- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- JOSE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CATE: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
+- VINE: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod)
+- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 4398
-- mcap: 392
-- volumen: 264
+- liquidez: 4429
+- mcap: 394
+- volumen: 266
 - scalping:sin_velas_1m: 109
 - actividad: 44
 - scalping:volumen: 40
