@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 19:13 (hora de Lima) · ronda 67 · última ronda procesada 67
+Última ejecución: 2026-12-09 19:17 (hora de Lima) · ronda 68 · última ronda procesada 68
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,7 +9,7 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.586** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.585** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
 - Reserva SOL: 0.03 SOL ≈ $1.864
 - Posiciones (valor conservador): $0.000
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $+0.028 (SOL $62.07 → $62.19)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $+0.018 (SOL $62.07 → $62.15)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,33 +66,34 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 26, desconocida 9, ia 1, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 77, desconocida 23, ia 3, consolidado 2, defi 1
 
 ## Candidatos de la ronda
-ninguno
+VCITY(solana), CLAUDIA(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- mihao: **CLEARED** — sin riesgos críticos
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- JOSE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 2892
-- mcap: 245
-- volumen: 189
-- scalping:sin_velas_1m: 99
+- liquidez: 2965
+- mcap: 247
+- volumen: 191
+- scalping:sin_velas_1m: 104
 - scalping:volumen: 39
 - actividad: 23
 - scalping:momentum: 11
 - veto:clusters: 10
-- sin_precio: 9
+- sin_precio: 10
 - sin_velas: 6
 - scalping:no_cubre_costos: 6
 - veto:concentracion: 5
 - no_trade: 5
 - clase_C:debil: 3
 - ventaja: 2
-
-## Alertas de la ronda
-- **VENTA EJECUTADA (papel)** — TripleT `J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump` · recibido neto $3.3712 · P&L neto $-0.0775 · motivo: tiempo máximo 5 min (8.0 min desde la entrada): cierre
