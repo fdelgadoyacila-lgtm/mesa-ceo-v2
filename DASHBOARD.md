@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 02:34 (hora de Lima) · ronda 168 · última ronda procesada 168
+Última ejecución: 2026-12-10 02:37 (hora de Lima) · ronda 169 · última ronda procesada 169
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.539** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.541** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.818
+- Reserva SOL: 0.03 SOL ≈ $1.820
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -35,7 +35,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.351 (SOL $62.07 → $60.62)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.344 (SOL $62.07 → $60.65)
 
 ## Posiciones abiertas
 Ninguna.
@@ -67,25 +67,31 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 52, desconocida 11, consolidado 5
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 39, desconocida 13, ia 1, gaming 1
 
 ## Candidatos de la ronda
-WW(solana), TWO(solana)
+NEPHRO(solana), UBF(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- NEPHRO: **REJECTED** — 3 wallets del top10 con 0.538%-0.545% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Jesus: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1396
-- mcap: 138
-- volumen: 117
-- sin_precio: 20
+- liquidez: 1428
+- mcap: 142
+- volumen: 122
+- sin_precio: 21
 - veto:concentracion: 8
-- scalping:sin_velas_1m: 5
+- scalping:sin_velas_1m: 6
+- veto:clusters: 4
 - actividad: 3
-- veto:clusters: 3
 - veto:lp_libre: 2
+- scalping:volumen: 2
 - veto:clusters_mod: 1
+- scalping:no_cubre_costos: 1
