@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 02:21 (hora de Lima) · ronda 165 · última ronda procesada 165
+Última ejecución: 2026-12-10 02:25 (hora de Lima) · ronda 166 · última ronda procesada 166
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.344 (SOL $62.07 → $60.65)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.332 (SOL $62.07 → $60.70)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,23 +66,28 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 35, desconocida 16, ia 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 49, desconocida 8, consolidado 3
 
 ## Candidatos de la ronda
-QEPE(solana)
+TWO(solana), SI(solana)
 
 ## Veredictos del Guardián
+- TWO: **REJECTED** — wallet no-LP con 99.2% del supply (> 20%); top 10 (sin LP) con 99.3% del supply (> 60%: riesgo alto); RugCheck score 66 > 60
+- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
+- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1298
-- mcap: 127
-- volumen: 109
+- liquidez: 1337
+- mcap: 128
+- volumen: 110
 - sin_precio: 18
-- veto:concentracion: 6
+- veto:concentracion: 7
 - actividad: 3
 - veto:clusters: 3
 - veto:lp_libre: 2
