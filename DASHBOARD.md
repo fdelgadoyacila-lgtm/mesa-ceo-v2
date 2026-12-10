@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 01:06 (hora de Lima) · ronda 149 · última ronda procesada 149
+Última ejecución: 2026-12-10 01:11 (hora de Lima) · ronda 150 · última ronda procesada 150
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.550** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.549** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.829
+- Reserva SOL: 0.03 SOL ≈ $1.828
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.274 (SOL $62.07 → $60.94)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.303 (SOL $62.07 → $60.82)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,27 +66,25 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 51, desconocida 12, consolidado 2, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 44, desconocida 12, defi 5, ia 1
 
 ## Candidatos de la ronda
-Green Cat(solana), Fartcoin(solana)
+QEPE(solana), Chadmas(solana)
 
 ## Veredictos del Guardián
-- Green Cat: **REJECTED** — wallet no-LP con 99.2% del supply (> 20%); top 10 (sin LP) con 99.3% del supply (> 60%: riesgo alto); RugCheck score 66 > 60
-- Fartcoin: **CLEARED** — sin riesgos críticos
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- TripleT: **CLEARED** — sin riesgos críticos
-- RUMORS: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Chadmas: **REJECTED** — solo 0 holders (< 100)
+- GROKAMI: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 603
+- liquidez: 650
 - mcap: 63
-- volumen: 49
+- volumen: 50
 - veto:concentracion: 5
 - actividad: 3
+- sin_precio: 2
 - veto:clusters: 1
-- sin_precio: 1
+- veto:clusters_mod: 1
