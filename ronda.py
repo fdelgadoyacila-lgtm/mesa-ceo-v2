@@ -7,7 +7,7 @@ Uso:
   python3 ronda.py --perfil agresivo --precios  # solo revisa stops/objetivos de lo abierto (rápido, sin explorar)
   python3 ronda.py --perfil agresivo --final    # cierra todo al precio actual y escribe el informe final
 Última línea de stdout: CAMBIOS=si|no (si se abrió o cerró algo)."""
-from ejecutor.ajustes import guardian_aprueba  # noqa: E402
+from ejecutor.ajustes import advertencia_guardian, guardian_aprueba  # noqa: E402
 import argparse
 import csv
 import fcntl
@@ -150,7 +150,8 @@ def fila_evento(now, rnd, e):
             "sector": p["sector"], "estrategia": p["estrategia"], "clase": p["clase"], "lado": e["lado"],
             "precio": f"{e['precio']:.10g}", "tamano_usd": f"{e['size']:.4f}", "objetivo": f"{p['objetivo']:.8g}",
             "stop": f"{p['stop']:.8g}", "riesgo_usd": f"{p['riesgo_usd']:.4f}", "costos_usd": f"{e['costos']:.4f}",
-            "pnl_neto": f"{e['pnl']:.4f}", "motivo": e["motivo"] + (" [entrada forzada (cada 5 min)]" if p.get("entrada_forzada") else ""),
+            "pnl_neto": f"{e['pnl']:.4f}", "motivo": e["motivo"] + (" [entrada forzada (cada 5 min)]" if p.get("entrada_forzada") else "")
+                       + (f" [{p['advertencia_guardian']}]" if p.get("advertencia_guardian") else ""),
             "posicion_id": p["id"]}
 
 
@@ -323,6 +324,8 @@ def ronda(perfil, D, P, args):
         # 2) Cazador
         vet = {k for k, v in state["vetados"].items() if (datos.parse_iso(v["hasta"]) or now) > now}
         state["vetados"] = {k: v for k, v in state["vetados"].items() if k in vet}
+        if guardian_aprueba("REJECTED"):
+            vet = set()   # papel: la lista negra del Guardián no bloquea (solo advertencia)
         tenidos = {p["contract"].lower() for p in state["open_positions"]}
         cds = {k: v for k, v in state["cooldowns"].items() if (datos.parse_iso(v) or now) > now}
         state["cooldowns"] = cds
@@ -361,12 +364,12 @@ def ronda(perfil, D, P, args):
             g = guardian.revisar(c, P, state["cache_guardian"], now.timestamp())
             c["guardian"] = g
             operativa.RONDA["guardian"].append((c["token"], g.get("veredicto", "?"), (g.get("resumen") or "; ".join(g.get("notas") or []))[:160]))
-            if g["resultado"] == "SIN_DATOS":
+            if not guardian_aprueba(g.get("veredicto")) and g["resultado"] == "SIN_DATOS":
                 sin_datos.append(c["token"]); razones["sin_datos_seguridad"] = razones.get("sin_datos_seguridad", 0) + 1
                 rechazos.append({"hora_lima": lima(now), "ronda": rnd, "token": c["token"], "contrato": c["contract"], "cadena": c["chain"],
                                  "etapa": "guardian", "categoria": "sin_datos", "motivo": "; ".join(g["notas"])})
                 continue
-            if g["resultado"] == "VETO":
+            if not guardian_aprueba(g.get("veredicto")) and g["resultado"] == "VETO":
                 cod = g["flags"][0]["cod"] if g["flags"] else "?"
                 razones[f"veto:{cod}"] = razones.get(f"veto:{cod}", 0) + 1
                 vetos_txt.append(f"{c['token']} ({c['chain']}): {g['resumen']}")
@@ -399,7 +402,7 @@ def ronda(perfil, D, P, args):
             if time.time() - t0 > P["tiempo_max_ronda"] * 0.80:
                 razones["tiempo_agotado"] = razones.get("tiempo_agotado", 0) + 1
                 break
-            monto_eval = min(LIMITES["max_por_operacion_usd"], max(1.0, state.get("cash", 0.0) - 0.05))
+            monto_eval = gobierno.tamano_compuesto(state) if gobierno.compuesto_aplica() else min(LIMITES["max_por_operacion_usd"], max(1.0, state.get("cash", 0.0) - 0.05))
             ev = scalping.evaluar(c, monto_eval, now.timestamp())
             c["scalp"] = ev
             if not ev["ok"]:
@@ -443,6 +446,8 @@ def ronda(perfil, D, P, args):
                 size, why = wallets.tamano(state, c, P, tz.equity(state))
             elif c["plan"]["estrategia"] == temprana.EST:   # 40% del efectivo (x factor por riesgos moderados), <=3% mcap
                 size, why = temprana.tamano(state, c, c.get("tam_factor", 1.0))
+            if gobierno.compuesto_aplica():   # papel: interés compuesto (ingreso neto de la última cerrada; $5 si no hay)
+                size = gobierno.tamano_compuesto(state)
             if size <= 0:
                 razones["tamano"] = razones.get("tamano", 0) + 1
                 rechazos.append({"hora_lima": lima(now), "ronda": rnd, "token": c["token"], "contrato": c["contract"], "cadena": c["chain"],
@@ -502,7 +507,7 @@ def ronda(perfil, D, P, args):
                           "precio": f"{pos['entry_price']:.10g}", "tamano_usd": f"{pos['size_usd']:.4f}", "objetivo": f"{pos['objetivo']:.8g}",
                           "stop": f"{pos['stop']:.8g}", "riesgo_usd": f"{pos['riesgo_usd']:.4f}",
                           "costos_usd": f"{pos['costos_pagados']:.4f}", "pnl_neto": "",
-                          "motivo": f"{pos['motivo']} | Guardián: {pos['guardian']} | Inv: {pos['investigador']} | "
+                          "motivo": f"{pos['motivo']} | {pos.get('advertencia_guardian') or ('Guardián: ' + str(pos['guardian']))} | Inv: {pos['investigador']} | "
                                     f"{pos['invalidacion']} | R/R plan {pos['rr_plan']:.2f} | régimen {regimen['nombre']}",
                           "posicion_id": pos["id"], "p_exito": "", "ev_neto_usd": _fmt(gate.get("ev_usd"), ".4f"),
                           "ev_R": "", "rr_neto": _fmt(pos.get("rr_plan"), ".2f"), "metodo_p": gate.get("metodo", "")})
@@ -720,6 +725,8 @@ def _entradas_scalping(state, D, P, now, rnd, t0, hard_end=None):
     if state.get("pausa") or state.get("stop_total"):
         return abiertas, rechazos, razones
     vet = {k for k, v in state["vetados"].items() if (datos.parse_iso(v["hasta"]) or now) > now}
+    if guardian_aprueba("REJECTED"):
+        vet = set()   # papel: lista negra del Guardián = solo advertencia
     tenidos = {p["contract"].lower() for p in state["open_positions"]}
     cds = {k: v for k, v in state["cooldowns"].items() if (datos.parse_iso(v) or now) > now}
     dl = time.time() + 40 if not hard_end else min(time.time() + 40, hard_end - 10)
@@ -737,7 +744,7 @@ def _entradas_scalping(state, D, P, now, rnd, t0, hard_end=None):
             continue
         c["inv"] = investigador.investigar(c, P, state["cache_inv"], now, now.timestamp())
         c["sector"] = (c.get("inv") or {}).get("sector") or c.get("sector") or "desconocido"
-        monto_eval = min(LIMITES["max_por_operacion_usd"], max(1.0, state.get("cash", 0.0) - 0.05))
+        monto_eval = gobierno.tamano_compuesto(state) if gobierno.compuesto_aplica() else min(LIMITES["max_por_operacion_usd"], max(1.0, state.get("cash", 0.0) - 0.05))
         ev = scalping.evaluar(c, monto_eval, now.timestamp())
         if not ev["ok"]:
             continue
@@ -751,6 +758,8 @@ def _entradas_scalping(state, D, P, now, rnd, t0, hard_end=None):
         size, _ = tz.dimensionar(state, P, "B", plan, cst)
         if size <= 0:
             size = monto_eval
+        if gobierno.compuesto_aplica():
+            size = gobierno.tamano_compuesto(state)
         pos, fallo = tz.abrir(state, P, c, plan, "B", size, cst, now, rnd, g, c["inv"], c["sector"], c.get("narrativa"), None)
         if pos and not fallo:
             abiertas.append(pos)
@@ -778,6 +787,8 @@ def _entrada_forzada(state, P, now, rnd, cands, max_eval=3, max_guardian=14, pre
     liq_min = SCALPING["liquidez_min_forzada_usd"]
     Pf = dict(P, min_liq=liq_min)
     vet = {k for k, v in state["vetados"].items() if (datos.parse_iso(v["hasta"]) or now) > now}
+    if guardian_aprueba("REJECTED"):
+        vet = set()
     tenidos = {p["contract"].lower() for p in state["open_positions"]}
     pool = []
     for c in cands:
@@ -795,7 +806,7 @@ def _entrada_forzada(state, P, now, rnd, cands, max_eval=3, max_guardian=14, pre
         pool.append(c)
     pool.sort(key=lambda c: c["score_cazador"], reverse=True)
     cache_f = state.setdefault("cache_guardian_forzado", {})   # caché aparte: el veto por liquidez normal no debe tapar los chequeos duros
-    monto_eval = min(LIMITES["max_por_operacion_usd"], max(1.0, state.get("cash", 0.0) - 0.05))
+    monto_eval = gobierno.tamano_compuesto(state) if gobierno.compuesto_aplica() else min(LIMITES["max_por_operacion_usd"], max(1.0, state.get("cash", 0.0) - 0.05))
     t_fin = time.time() + presupuesto_s
     listos, g_checks, i = [], 0, 0
     while i < len(pool) and g_checks < max_guardian and time.time() < t_fin and not ab:
@@ -804,7 +815,7 @@ def _entrada_forzada(state, P, now, rnd, cands, max_eval=3, max_guardian=14, pre
             g_checks += 1
             g = guardian.revisar(c, Pf, cache_f, now.timestamp())
             c["guardian"] = g
-            pd = operativa.peligro_duro(g)
+            pd = None if guardian_aprueba(g.get("veredicto")) else operativa.peligro_duro(g)   # papel: Guardián solo advierte
             if pd:
                 rech.append(f"{c['token']}: {pd[:80]}")
                 continue

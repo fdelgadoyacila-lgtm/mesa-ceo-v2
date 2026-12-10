@@ -29,18 +29,29 @@ def entrada_forzada_permitida():
     return modo() == "papel"
 
 
+def solo_ganancia():
+    """PAPEL (Fabian 2026-12-10 08:37): las posiciones solo se cierran en ganancia neta tras costos. Sin stop-loss ni salida por
+    tiempo en pérdida: a los 15 min solo se cierra si el P&L neto es positivo; si no, sigue abierta ('esperando positivo').
+    REAL: sin cambios (stop y tiempo máximo normales)."""
+    return modo() == "papel"
+
+
 def guardian_aprueba(veredicto):
-    """CLEARED siempre pasa. CHALLENGED (alertas moderadas, sin riesgo crítico) pasa SOLO en papel, por pedido de
-    Fabian 2026-12-09 16:29 (MESA_PAPEL_CHALLENGED=0 lo apaga). REJECTED nunca pasa. En modo real solo CLEARED."""
-    if veredicto == "CLEARED":
+    """PAPEL: el Guardián es SOLO informativo (Fabian 2026-12-10 08:35): CLEARED, CHALLENGED y REJECTED pasan siempre; su
+    veredicto se muestra como advertencia en cada entrada. REAL: solo CLEARED (sin cambios)."""
+    if modo() == "papel":
         return True
-    if modo() != "papel" or os.environ.get("MESA_PAPEL_CHALLENGED", "1").strip() == "0":
-        return False
-    if veredicto == "CHALLENGED":
-        return True
-    # Papel: Guardián solo informativo (pedido de Fabian 2026-12-09 16:42). REJECTED también entra en papel,
-    # el veto queda registrado. MESA_PAPEL_GUARDIAN=1 vuelve a bloquear REJECTED en papel. Real: solo CLEARED.
-    return veredicto == "REJECTED" and os.environ.get("MESA_PAPEL_GUARDIAN", "0").strip() != "1"
+    return veredicto == "CLEARED"
+
+
+def advertencia_guardian(g):
+    """Texto 'advertencia del Guardián: ...' con el veredicto y sus motivos (solo informativo)."""
+    g = g or {}
+    ver = g.get("veredicto") or "REJECTED"
+    motivos = [f.get("txt") for f in g.get("flags") or [] if f.get("txt")] or list(g.get("vetos") or []) or list(g.get("notas") or [])
+    if not motivos and g.get("resumen"):
+        motivos = [g["resumen"]]
+    return f"advertencia del Guardián: {ver}" + (f" — {'; '.join(str(m) for m in motivos)[:300]}" if motivos else "")
 
 
 def wallet_pubkey():

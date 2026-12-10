@@ -8,7 +8,7 @@ import benchmark
 from config import BASE_DECIMALES, LIMITES, SCALPING
 import scalping
 from ejecutor import jupiter, mesa, registro
-from ejecutor.ajustes import SOL_MINT, entrada_forzada_permitida, modo
+from ejecutor.ajustes import SOL_MINT, advertencia_guardian, entrada_forzada_permitida, modo
 
 RONDA = {"guardian": [], "candidatos": [], "decisiones": [], "alertas": [], "conexion": []}
 
@@ -182,6 +182,7 @@ def abrir(state, P, c, plan, clase, size, cst, now, ronda, guard, inv, sector, n
         "liq_entrada": c.get("liquidity"), "dev": ev.get("dev"), "dev_balance_entrada": ev.get("dev_balance"),
         "valor_pico": usd_in, "trail_on": False,
     }
+    pos["advertencia_guardian"] = advertencia_guardian(guard)
     if forzada:
         pos["entrada_forzada"] = True
         pos["motivo"] = "entrada forzada (cada 5 min) — " + str(pos.get("motivo") or "")
@@ -270,6 +271,8 @@ def vender(state, pos, frac, px, now, motivo, equity):
                             f"recibido neto ${ingreso:.4f} · P&L neto ${pnl:+.4f} · motivo: {motivo}")
     if cerrada:
         pos["qty"] = 0.0
+        pos["ingreso_neto_usd"] = round(ingreso, 6)
+        state["ultimo_ingreso_neto_usd"] = round(ingreso, 6)   # interés compuesto: tamaño de la próxima entrada (papel)
         if pos["realized_pnl"] < 0:
             registro.leccion(pos, motivo, pos["realized_pnl"])
         if "stop" in motivo.lower() or "rug" in motivo.lower():

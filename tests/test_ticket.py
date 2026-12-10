@@ -49,9 +49,15 @@ class TestTicket(unittest.TestCase):
         r = mesa.ejecutar(estado(), ticket(stop=None), 15)
         self.assertEqual(r["estado"], "DEVUELTO"); self.assertIn("falta campo 'stop'", r["motivos"])
 
-    def test_guardian_challenged_devuelto(self):
-        r = mesa.ejecutar(estado(), ticket(guardian="CHALLENGED"), 15)
-        self.assertEqual(r["estado"], "DEVUELTO")
+    def test_guardian_challenged_no_bloquea_en_papel(self):
+        from unittest import mock
+        from ejecutor import ajustes
+        m = mesa.verificar_ticket(ticket(guardian="CHALLENGED"))
+        self.assertFalse(any("Guardián" in x for x in m))
+        m = mesa.verificar_ticket(ticket(guardian="REJECTED"))
+        self.assertFalse(any("Guardián" in x for x in m))
+        with mock.patch.object(ajustes, "modo", return_value="real"):
+            self.assertTrue(any("Guardián" in x for x in mesa.verificar_ticket(ticket(guardian="CHALLENGED"))))   # real: solo CLEARED
 
     def test_puntaje_bajo_devuelto(self):
         self.assertEqual(mesa.ejecutar(estado(), ticket(puntaje=54), 15)["estado"], "DEVUELTO")
@@ -109,11 +115,11 @@ class TestTicket(unittest.TestCase):
 
     def test_tesorero_solo_reduce(self):
         m, rech, notas = gobierno.tesorero_revisar(estado(), 9.0, "CLEARED")
-        self.assertEqual(m, 5.0); self.assertIsNone(rech)
+        self.assertEqual(m, 9.0); self.assertIsNone(rech)      # papel: interés compuesto, sin tope fijo de $5 (topes: USDC y $15)
         m, rech, _ = gobierno.tesorero_revisar(estado(), 3.0, "CLEARED")
         self.assertEqual(m, 3.0)
         m, rech, _ = gobierno.tesorero_revisar(estado(), 3.0, "CHALLENGED")
-        self.assertEqual(m, 0.0); self.assertIn("CHALLENGED", rech)
+        self.assertIsNone(rech)                                   # papel: Guardián solo advierte
 
 
 if __name__ == "__main__":

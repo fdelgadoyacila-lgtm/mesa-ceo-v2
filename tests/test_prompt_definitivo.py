@@ -114,7 +114,12 @@ class TestGuardian(unittest.TestCase):
     def test_tesorero_no_autoriza_lo_rechazado(self):
         for v in ("REJECTED", "CHALLENGED"):
             m, rech, _ = gobierno.tesorero_revisar(estado(), 3.0, v)
-            self.assertEqual(m, 0.0); self.assertIn(v, rech)
+            self.assertIsNone(rech)                               # papel: Guardián solo advierte
+        from unittest import mock
+        from ejecutor import ajustes
+        with mock.patch.object(ajustes, "modo", return_value="real"):
+            m, rech, _ = gobierno.tesorero_revisar(estado(), 3.0, "REJECTED")
+            self.assertEqual(m, 0.0); self.assertIn("REJECTED", rech)   # real: sin cambios
 
     def test_puntaje_alto_no_anula_rechazo(self):
         c = dict(cand(), pool="P", price=0.115, ts_datos=time.time(), nota_sent=9, vol={"h24": 1e6},
@@ -124,7 +129,10 @@ class TestGuardian(unittest.TestCase):
         self.assertGreaterEqual(gobierno.puntaje(c, plan)[0], 90)
         guard = {"veredicto": "REJECTED", "resumen": "veto", "flags": [], "evidencia": {}}
         px = {MINT: {"usd": 0.115, "decimales": 6}, SOL_MINT: {"usd": 62}}
-        with mock.patch.object(jupiter, "precio_usd", return_value=px), \
+        from unittest import mock as _m
+        from ejecutor import ajustes as _aj
+        with _m.patch.object(_aj, "modo", return_value="real"), \
+                mock.patch.object(jupiter, "precio_usd", return_value=px), \
                 mock.patch.object(mesa, "ejecutar", side_effect=AssertionError("no debe llegar al Ejecutor")):
             pos, fallo = operativa.abrir(estado(), P, c, plan, "A", 3.0, {}, __import__("datetime").datetime.now(__import__("datetime").timezone.utc),
                                          1, guard, c["inv"], "s", None, 9, 15.0)
@@ -169,8 +177,8 @@ class TestCapital(unittest.TestCase):
         self.assertLessEqual(s["cash"] + s["reserva_usd"], LIMITES["capital_max_usd"] + 1e-9)
 
     def test_limites_fuera_de_rango_bloquean(self):
-        casos = [dict(monto_usd=5.01, monto_aprobado_usd=5.01), dict(slippage_max_bps=301), dict(puntaje=54), dict(guardian="CHALLENGED"),
-                 dict(tesorero_ok=False)]
+        casos = [dict(monto_usd=5.01, monto_aprobado_usd=4.0), dict(slippage_max_bps=301), dict(puntaje=54),
+                 dict(tesorero_ok=False)]   # papel: el Guardián ya no bloquea; el monto no puede superar lo aprobado
         for kw in casos:
             self.assertEqual(mesa.ejecutar(estado(), ticket(**kw), 15)["estado"], "DEVUELTO", kw)
         self.assertEqual(mesa.ejecutar(estado(cash=3.0), ticket(), 15)["estado"], "DEVUELTO")   # USDC insuficiente

@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import datos
 from config import BASE_DECIMALES, LIMITES, RUG, SCALPING
 from ejecutor import jupiter, mesa, registro
+from ejecutor.ajustes import solo_ganancia
 
 
 def valorar(pos):
@@ -43,10 +44,10 @@ def revisar(state, pos, now):
     except Exception as e:
         registro.evento("error", donde="rug_liquidez", token=pos["token"], error=str(e))
     motivo, pnl = scalping.revisar_salida(pos, now, valor, fee_salida, cierre_1m, liq)
-    if valor is None and scalping.edad_min(pos, now) >= SCALPING["max_hold_min"]:
+    if valor is None and scalping.edad_min(pos, now) >= SCALPING["max_hold_min"] and not solo_ganancia():
         pos["sin_ruta_salida"] = pos.get("sin_ruta_salida", 0) + 1
         motivo = f"tiempo máximo {SCALPING['max_hold_min']} min: se intenta cerrar (Jupiter no cotizó la venta en la valoración)"
-    if not motivo and pos.get("dev") and pos.get("dev_balance_entrada"):
+    if not motivo and not solo_ganancia() and pos.get("dev") and pos.get("dev_balance_entrada"):
         try:
             d = datos.rugcheck(pos["contract"]) or {}
             bal = d.get("creatorBalance")

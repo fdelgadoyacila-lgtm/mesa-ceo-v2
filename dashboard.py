@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import datetime, timezone
 
 import benchmark
+import gobierno
 import tesorero as tz
 from config import DIRS, LIMA, LIMITES
 from ejecutor import mesa, registro
@@ -102,6 +103,9 @@ def generar(state, D, info):
           if perdida_diaria_aplica() else
           f"- Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ ${LIMITES['capital_pausa_usd']:.0f}"),
          f"- Entradas forzadas (papel): si pasan {SCALPING['entrada_forzada_cada_min']} min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: {_ult_entrada(state, now)}",
+         f"- Reglas papel: Guardián solo advierte (no veta ni bloquea) · tiempo máximo {SCALPING['max_hold_min']} min y solo se cierra en ganancia neta (si no, 'esperando positivo') · "
+         f"tamaño de la próxima entrada (interés compuesto): ${gobierno.tamano_compuesto(state):.2f}"
+         + f" (base: {gobierno.base_compuesto(state)[1]}; topes: USDC disponible y capital libre bajo $15)",
          ("- Bucle del job: " + (lambda b: f"{b.get('hora_lima')} · {b.get('ciclos')} revisiones · {b.get('busquedas_entradas')} búsquedas de entradas · error: {b.get('error') or 'ninguno'}")(state["bucle_diag"])) if state.get("bucle_diag") else "- Bucle del job: sin datos",
          ("- Último intento forzado: " + (lambda u: f"{u.get('hora_lima')} · " + (("abrió " + ", ".join(u.get('abrio') or [])) if u.get('abrio') else "sin entrada · " + " | ".join(u.get('rechazos') or [])[:300]))(state["ultima_forzada"])) if state.get("ultima_forzada") else "- Último intento forzado: ninguno todavía",
          f"- Drawdown máx: {_dd(state.get('equity_curve', [])):.1%} · actual {state.get('drawdown_actual', 0):.1%}",
@@ -119,23 +123,26 @@ def generar(state, D, info):
          + (f" (SOL ${bm['sol_inicio']:.2f} → ${bm['sol_ahora']:.2f})" if bm.get("sol_inicio") and bm.get("sol_ahora") else ""), "",
          "## Posiciones abiertas"]
     if ab:
-        L.append("| Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado |")
-        L.append("|---|---|---|---|---|---|---|---|---|---|")
+        L.append("| Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado | Guardián |")
+        L.append("|---|---|---|---|---|---|---|---|---|---|---|")
         for p in ab:
             rem = p["cost_total"] * p["qty"] / p["qty_initial"]
             L.append(f"| {p['token']}{' (entrada forzada cada 5 min)' if p.get('entrada_forzada') else ''} | {rem:.3f} | {p.get('valor_actual', 0):.3f} | {p.get('pnl_pct', 0):+.2%} | {_edad(p, now):.1f} min | "
-                     f"{p.get('max_hold_min', SCALPING['max_hold_min'])} min | {p['stop']:.6g} (-{p.get('stop_pct', 0):.1%}) | "
-                     f"{p.get('objetivo_neto_usd', 0):.4f} | ${p.get('liq_actual') or p.get('liq_entrada') or 0:,.0f} | {'ATASCADA' if p.get('atascada') else 'ok'} |")
+                     f"{SCALPING['max_hold_min']} min | {p['stop']:.6g} (-{p.get('stop_pct', 0):.1%}) | "
+                     f"{p.get('objetivo_neto_usd', 0):.4f} | ${p.get('liq_actual') or p.get('liq_entrada') or 0:,.0f} | "
+                     f"{'ATASCADA' if p.get('atascada') else ('esperando positivo' if p.get('esperando_positivo') else 'ok')} | "
+                     f"{(p.get('advertencia_guardian') or ('advertencia del Guardián: ' + str(p.get('veredicto') or '?')))[:140]} |")
     else:
         L.append("Ninguna.")
     L += ["", "## Operaciones cerradas (scalping) — P&L neto tras costos y duración"]
     if cerr:
-        L.append("| Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo |")
-        L.append("|---|---|---|---|---|---|---|---|")
+        L.append("| Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo | Guardián |")
+        L.append("|---|---|---|---|---|---|---|---|---|")
         for p in cerr[-30:][::-1]:
             L.append(f"| {p['token']}{' (entrada forzada cada 5 min)' if p.get('entrada_forzada') else ''} | {_hl(p.get('opened_at'))} | {_hl(p.get('closed_at'))} | {_dur(p)} | {p['realized_pnl']:+.4f} | "
                      f"{p.get('costos_pagados', 0):.4f} | {(p.get('exit_reason') or '')[:80]} | "
-                     f"{'PAPEL (fill simulado con cotización real de Jupiter)' if p.get('modo') != 'real' else 'REAL'} |")
+                     f"{'PAPEL (fill simulado con cotización real de Jupiter)' if p.get('modo') != 'real' else 'REAL'} | "
+                     f"{(p.get('advertencia_guardian') or ('advertencia del Guardián: ' + str(p.get('veredicto') or '?')))[:140]} |")
     else:
         L.append("Ninguna todavía.")
     invertido = sum(p.get("cost_total", 0) * p["qty"] / p["qty_initial"] for p in ab)

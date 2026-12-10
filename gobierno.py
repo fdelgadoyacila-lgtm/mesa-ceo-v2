@@ -79,12 +79,45 @@ def no_trade(c, plan, contra, inval, px_jup, forzada=False):
     return m
 
 
+def compuesto_aplica():
+    from ejecutor.ajustes import modo
+    return modo() == "papel"
+
+
+def base_compuesto(state):
+    """(ingreso neto de la última operación cerrada | None, texto)."""
+    base = state.get("ultimo_ingreso_neto_usd")
+    tok = None
+    if base is None:
+        cerr = [p for p in state.get("closed_positions") or [] if p.get("ejec")]
+        if cerr:
+            u = cerr[-1]
+            tok = u.get("token")
+            base = u.get("ingreso_neto_usd")
+            if base is None:
+                base = (u.get("cost_total") or 0.0) + (u.get("realized_pnl") or 0.0)
+    if base and base > 0:
+        return float(base), f"ingreso neto de la última cerrada{' ' + tok if tok else ''} ${float(base):.2f}"
+    return None, "sin cierre previo: $5"
+
+
+def tamano_compuesto(state):
+    """PAPEL (Fabian 2026-12-10 08:37): tamaño de la próxima entrada = ingreso neto de la última operación cerrada
+    (costo + P&L neto). Sin operación cerrada previa: $5. Topes: USDC disponible y capital libre bajo el tope de $15."""
+    base, _ = base_compuesto(state)
+    monto = base if base else LIMITES["max_por_operacion_usd"]
+    expo = sum(p.get("cost_total", 0) for p in state.get("open_positions", []) if p.get("ejec"))
+    libre = LIMITES["capital_max_usd"] - (state.get("reserva_usd") or 0.0) - expo
+    return max(0.0, min(monto, libre, (state.get("cash") or 0.0) - 0.05))
+
+
 # ---------------------------------------------------------------- Tesorero: solo reduce o rechaza
 def tesorero_revisar(state, size_propuesto, veredicto, forzada=False):
     """Nunca aumenta el tamaño propuesto. Devuelve (monto, motivo_rechazo|None, notas)."""
     notas = []
     monto = size_propuesto
-    if monto > LIMITES["max_por_operacion_usd"]:
+    tope_op = float("inf") if compuesto_aplica() else LIMITES["max_por_operacion_usd"]   # papel: compuesto, sin tope fijo de $5
+    if monto > tope_op:
         notas.append(f"reducido de ${monto:.2f} a ${LIMITES['max_por_operacion_usd']:.2f} (máx por operación)")
         monto = LIMITES["max_por_operacion_usd"]
     expo = sum(p.get("cost_total", 0) for p in state["open_positions"] if p.get("ejec"))

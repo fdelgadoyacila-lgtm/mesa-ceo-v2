@@ -42,7 +42,8 @@ def verificar_ticket(t):
             m.append("Tesorero no aprobó")
         if not t.get("monto_usd") or t["monto_usd"] <= 0:
             m.append("monto inválido")
-        elif t["monto_usd"] > min(LIMITES["max_por_operacion_usd"], t.get("monto_aprobado_usd") or 0) + 1e-9:
+        tope_op = float("inf") if modo() == "papel" else LIMITES["max_por_operacion_usd"]   # papel: interés compuesto
+        if t["monto_usd"] > min(tope_op, t.get("monto_aprobado_usd") or 0) + 1e-9:
             m.append(f"monto ${t['monto_usd']:.2f} > aprobado/límite")
         if not forzada and (t.get("puntaje") or 0) < LIMITES["puntaje_min"]:
             m.append(f"puntaje {t.get('puntaje')} < {LIMITES['puntaje_min']}")

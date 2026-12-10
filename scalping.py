@@ -9,6 +9,7 @@ from datetime import datetime
 import datos
 from config import BASE_DECIMALES, BASE_MINT, CHAINS, SCALPING
 from ejecutor import jupiter, mesa
+from ejecutor.ajustes import solo_ganancia
 
 EST = "scalping_1m"
 
@@ -201,15 +202,24 @@ def revisar_salida(pos, now, valor_venta, fee_salida_usd, precio_1m_cierre=None,
     Devuelve (motivo|None, pnl_neto_usd|None)."""
     edad = edad_min(pos, now)
     if valor_venta is None:
-        if edad >= SCALPING["max_hold_min"]:
-            return None, None     # sin ruta ejecutable: no se registra venta; el llamador reintenta (ATASCADA)
-        return None, None
+        if solo_ganancia() and edad >= SCALPING["max_hold_min"]:
+            pos["esperando_positivo"] = True
+        return None, None     # sin ruta ejecutable: no se registra venta
     neto = valor_venta - fee_salida_usd + pos.get("renta_ata_usd", 0.0)
     pnl = neto - pos["cost_total"]
     pnl_pct = pnl / pos["cost_total"] if pos["cost_total"] else 0.0
     pos["valor_actual"], pos["pnl_pct"], pos["pnl_neto_usd"] = valor_venta, pnl_pct, pnl
     if pnl >= pos.get("objetivo_neto_usd", float("inf")) and pnl > 0:
+        pos.pop("esperando_positivo", None)
         return f"objetivo neto alcanzado: P&L neto ${pnl:+.4f} >= objetivo neto ${pos['objetivo_neto_usd']:.4f}", pnl
+    if solo_ganancia():
+        # Papel: nunca se cierra en pérdida (sin stop ni salida por tiempo en pérdida).
+        if pnl > 0 and edad >= SCALPING["max_hold_min"]:
+            pos.pop("esperando_positivo", None)
+            return f"tiempo máximo {SCALPING['max_hold_min']} min ({edad:.1f} min) con P&L neto positivo ${pnl:+.4f}: cierre", pnl
+        if edad >= SCALPING["max_hold_min"]:
+            pos["esperando_positivo"] = True
+        return None, pnl
     if pos.get("stop") and precio_1m_cierre is not None and precio_1m_cierre <= pos["stop"]:
         return f"stop pre-compra: precio ejecutable {precio_1m_cierre:.6g} <= stop {pos['stop']:.6g}", pnl
     if pnl_pct <= -pos.get("stop_pct", SCALPING["stop_max_pct"]):

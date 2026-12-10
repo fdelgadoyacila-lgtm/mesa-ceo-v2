@@ -15,6 +15,7 @@ os.environ["MESA_REGISTRO"] = "/tmp/mesa_test_registro"
 os.environ.pop("SOLANA_PRIVATE_KEY", None)
 os.environ["MODO"] = "papel"
 
+import gobierno  # noqa: E402
 import operativa  # noqa: E402
 import ronda  # noqa: E402
 import salidas  # noqa: E402
@@ -71,7 +72,7 @@ class TestReglasScalping(unittest.TestCase):
             self.assertNotIn(k, LIMITES)
         self.assertEqual(LIMITES["puntaje_min"], 55)
         self.assertEqual(LIMITES["liquidez_min_usd"], 8_000)
-        self.assertEqual(SCALPING["max_hold_min"], 5)
+        self.assertEqual(SCALPING["max_hold_min"], 15)
         self.assertEqual((LIMITES["max_posiciones"], LIMITES["max_operaciones_dia"], LIMITES["perdida_diaria_max_usd"]), (3, None, 2.0))
 
 
@@ -84,17 +85,28 @@ class TestSalidas(unittest.TestCase):
         self.assertEqual(s["open_positions"], [])
         self.assertAlmostEqual(s["closed_positions"][0]["realized_pnl"], 5.20 - 0.00131 - 5.0, places=6)
 
-    def test_cierre_por_stop_precompra(self):
+    def test_papel_stop_no_cierra_en_perdida(self):
         s = estado([posicion()])
-        _, cerradas, _, _, _ = cerrar_con(s, 4.80, 0.48)       # -4% neto < -3% stop
-        self.assertEqual(len(cerradas), 1)
-        self.assertIn("stop", cerradas[0][2])
+        _, cerradas, _, _, _ = cerrar_con(s, 4.80, 0.48)       # -4% neto < -3% stop: en papel NO se cierra
+        self.assertEqual(cerradas, [])
+        self.assertEqual(len(s["open_positions"]), 1)
+        with mock.patch.object(scalping, "solo_ganancia", return_value=False):   # real: el stop sigue
+            _, cerradas, _, _, _ = cerrar_con(s, 4.80, 0.48)
+        self.assertEqual(len(cerradas), 1); self.assertIn("stop", cerradas[0][2])
 
-    def test_cierre_por_tiempo_5_min(self):
-        s = estado([posicion(edad_min=5.2)])
-        _, cerradas, _, _, _ = cerrar_con(s, 5.01, 0.501)      # P&L casi plano pero pasaron 5 min
+    def test_papel_15_min_en_perdida_espera_positivo(self):
+        s = estado([posicion(edad_min=16)])
+        _, cerradas, _, _, _ = cerrar_con(s, 4.90, 0.49)       # pérdida tras 16 min: sigue abierta
+        self.assertEqual(cerradas, [])
+        self.assertTrue(s["open_positions"][0].get("esperando_positivo"))
+        _, cerradas, _, _, _ = cerrar_con(s, 5.05, 0.505)      # luego queda en positivo: se cierra
         self.assertEqual(len(cerradas), 1)
-        self.assertIn("tiempo máximo 5 min", cerradas[0][2])
+        self.assertIn("positivo", cerradas[0][2])
+
+    def test_papel_no_cierra_por_tiempo_antes_de_15_min(self):
+        s = estado([posicion(edad_min=6)])
+        _, cerradas, _, _, _ = cerrar_con(s, 5.01, 0.501)
+        self.assertEqual(cerradas, [])
 
     def test_no_cierra_antes_de_5_min_si_nada_se_cumple(self):
         s = estado([posicion(edad_min=2.0)])
@@ -102,9 +114,11 @@ class TestSalidas(unittest.TestCase):
         self.assertEqual(cerradas, [])
         self.assertEqual(len(s["open_positions"]), 1)
 
-    def test_posicion_vieja_al_inicio_de_la_ejecucion_se_cierra(self):
-        s = estado([posicion(edad_min=12)])
-        _, cerradas, _, _, _ = cerrar_con(s, 4.99, 0.499)
+    def test_posicion_vieja_al_inicio_de_la_ejecucion_papel_espera_si_pierde(self):
+        s = estado([posicion(edad_min=20)])
+        _, cerradas, _, _, _ = cerrar_con(s, 4.99, 0.499)      # pérdida: no se cierra en papel
+        self.assertEqual(cerradas, [])
+        _, cerradas, _, _, _ = cerrar_con(s, 5.30, 0.53)       # ganancia neta: se cierra
         self.assertEqual(len(cerradas), 1)
 
 
@@ -219,14 +233,19 @@ class TestEntradaForzada(unittest.TestCase):
         self.assertEqual(len(ab), 1)
         self.assertEqual(abiertos, [("T1", True, 5.0)])       # mejor puntaje, forzada, $5
 
-    def test_entrada_forzada_descarta_peligro_duro(self):
+    def test_entrada_forzada_peligro_duro_solo_advierte_en_papel(self):
         c = {"contract": MINTS[0], "chain": "solana", "token": "T0", "pool": "p", "price": 0.1, "liquidity": 9_000,
              "buys": {}, "sells": {}, "vol": {}, "name": "t0"}
-        g = {"resultado": "VETO", "veredicto": "REJECTED", "flags": [{"cod": "mint", "sev": "veto", "txt": "mint authority activa"}]}
+        g = {"resultado": "VETO", "veredicto": "REJECTED", "buy_tax": 0.0, "sell_tax": 0.0, "flags": [{"cod": "mint", "sev": "veto", "txt": "mint authority activa"}]}
         s = estado(); s["cache_inv"] = {}
-        with mock.patch.object(ronda.guardian, "revisar", return_value=g), mock.patch.object(ronda.tz, "abrir") as ab_mock:
+        ev = {"ok": False, "plan": None, "costos": None, "senales": {}, "motivos": ["sin ruta real de salida (Jupiter no cotiza la venta)"]}
+        with mock.patch.object(ronda.guardian, "revisar", return_value=g), \
+                mock.patch.object(ronda.investigador, "investigar", return_value={"hechos": [], "sector": "s"}), \
+                mock.patch.object(ronda.scalping, "evaluar", return_value=ev) as ev_mock:
             ab, rech = ronda._entrada_forzada(s, P, datetime.now(timezone.utc), 1, [c])
-        self.assertEqual(ab, []); ab_mock.assert_not_called(); self.assertIn("mint", rech[0])
+        self.assertEqual(ab, [])
+        ev_mock.assert_called()                                   # papel: el veto del Guardián no lo descarta; sigue a la cotización
+        self.assertFalse(any("mint" in r for r in rech))
 
     def test_peligro_duro_nunca_se_salta(self):
         self.assertIsNotNone(operativa.peligro_duro({"resultado": "VETO", "flags": [{"cod": "freeze", "sev": "veto", "txt": "freeze authority activa"}]}))
@@ -270,12 +289,12 @@ class TestEstadoYDuplicados(unittest.TestCase):
 
 class TestVentasFallidasScalping(unittest.TestCase):
     def test_fallo_reintentos_y_atascada_con_alerta(self):
-        s = estado([posicion(edad_min=6)])
+        s = estado([posicion(edad_min=6, objetivo_neto_usd=0.0)])   # valor 5.30 > costo: salida en ganancia, se intenta vender
         intentos = []
         def falla(st, t, eq):
             intentos.append(t["slippage_max_bps"])
             return {"estado": "FALLIDA", "motivos": ["slippage"]}
-        with mock.patch.object(salidas, "valorar", return_value=(5.0, 0.5)), \
+        with mock.patch.object(salidas, "valorar", return_value=(5.30, 0.53)), \
                 mock.patch.object(salidas.datos, "ds_token_pairs", return_value=[]), \
                 mock.patch.object(mesa, "cotizar_venta", return_value={"outAmount": "5000000", "inAmount": "1", "priceImpactPct": "0", "slippageBps": 300}), \
                 mock.patch.object(mesa, "ejecutar", side_effect=falla), \
@@ -342,3 +361,31 @@ class TestBucleDefinidoAntesDeMain(unittest.TestCase):
         src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ronda.py"), encoding="utf-8").read()
         self.assertGreater(src.index('if __name__ == "__main__":'), src.rindex("\ndef bucle_scalping("))
         self.assertTrue(hasattr(ronda, "bucle_scalping"))
+
+
+class TestCompuestoYAdvertencia(unittest.TestCase):
+    def test_tamano_base_5_sin_cierre_previo(self):
+        s = estado(); s["closed_positions"] = []
+        self.assertAlmostEqual(gobierno.tamano_compuesto(s), 5.0)
+
+    def test_tamano_igual_al_ingreso_neto_de_la_ultima_cerrada(self):
+        s = estado(); s["ultimo_ingreso_neto_usd"] = 6.81
+        self.assertAlmostEqual(gobierno.tamano_compuesto(s), 6.81)
+        s2 = estado(); s2["closed_positions"] = [{"ejec": True, "cost_total": 5.0, "realized_pnl": 1.81}]
+        self.assertAlmostEqual(gobierno.tamano_compuesto(s2), 6.81)
+
+    def test_tamano_topado_por_usdc_y_tope_15(self):
+        s = estado(); s["ultimo_ingreso_neto_usd"] = 20.0
+        self.assertLessEqual(gobierno.tamano_compuesto(s), s["cash"] - 0.05 + 1e-9)
+        s = estado(); s["ultimo_ingreso_neto_usd"] = 20.0; s["cash"] = 30.0
+        self.assertAlmostEqual(gobierno.tamano_compuesto(s), 15.0 - s["reserva_usd"])
+
+    def test_real_mantiene_tope_5(self):
+        with mock.patch.object(ajustes, "modo", return_value="real"):
+            m, rech, notas = gobierno.tesorero_revisar(estado(), 9.0, "CLEARED")
+        self.assertEqual(m, 5.0)
+
+    def test_advertencia_guardian_texto(self):
+        t = ajustes.advertencia_guardian({"veredicto": "REJECTED", "flags": [{"cod": "mint", "txt": "mint authority activa"}]})
+        self.assertTrue(t.startswith("advertencia del Guardián: REJECTED"))
+        self.assertIn("mint authority activa", t)

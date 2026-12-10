@@ -17,9 +17,9 @@ class TestChallengedPapel(unittest.TestCase):
         self.assertTrue(ajustes.guardian_aprueba("CLEARED"))
         self.assertTrue(ajustes.guardian_aprueba("CHALLENGED"))
         self.assertTrue(ajustes.guardian_aprueba("REJECTED"))   # papel: Guardián informativo
-        self.assertFalse(ajustes.guardian_aprueba(None))
+        self.assertTrue(ajustes.guardian_aprueba(None))         # papel: el Guardián nunca bloquea
         os.environ["MESA_PAPEL_GUARDIAN"] = "1"
-        self.assertFalse(ajustes.guardian_aprueba("REJECTED"))
+        self.assertTrue(ajustes.guardian_aprueba("REJECTED"))
 
     def test_real_solo_cleared(self):
         os.environ["MODO"] = "real"; os.environ["SOLANA_PRIVATE_KEY"] = "x"; os.environ["MESA_PAPEL_CHALLENGED"] = "1"

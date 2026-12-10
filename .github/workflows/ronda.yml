@@ -16,7 +16,6 @@ concurrency:
 
 jobs:
   ronda:
-    if: false   # DETENIDA por Fabian 2026-12-10 07:41 Lima
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
