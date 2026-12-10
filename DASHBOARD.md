@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 20:40 (hora de Lima) · ronda 88 · última ronda procesada 88
+Última ejecución: 2026-12-09 20:44 (hora de Lima) · ronda 89 · última ronda procesada 89
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.549** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.545** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.828
+- Reserva SOL: 0.03 SOL ≈ $1.824
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.291 (SOL $62.07 → $60.87)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.315 (SOL $62.07 → $60.77)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,33 +66,34 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 70, desconocida 14, consolidado 4, ia 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 58, desconocida 20, consolidado 2
 
 ## Candidatos de la ronda
-Pois(solana), swordcat(solana)
+Nshld(solana), SI(solana)
 
 ## Veredictos del Guardián
-- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- swordcat: **CLEARED** — sin riesgos críticos
-- mihao: **CLEARED** — sin riesgos críticos
+- Nshld: **REJECTED** — wallet no-LP con 89.6% del supply (> 20%); solo 62 holders (< 100); top 10 (sin LP) con 95.1% del supply (> 60%: riesgo alto); RugCheck score 67 > 60
 - SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Fartcoin: **CLEARED** — sin riesgos críticos
+- TripleT: **CLEARED** — sin riesgos críticos
+- RUMORS: **CLEARED** — sin riesgos críticos
+- VINE: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod)
+- Pois: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3831
-- mcap: 332
-- volumen: 237
+- liquidez: 3876
+- mcap: 334
+- volumen: 239
 - scalping:sin_velas_1m: 109
 - scalping:volumen: 40
-- actividad: 38
+- actividad: 39
 - veto:clusters: 12
 - scalping:momentum: 11
 - sin_precio: 10
 - no_trade: 8
-- veto:concentracion: 6
+- veto:concentracion: 7
 - sin_velas: 6
 - scalping:no_cubre_costos: 6
 - clase_C:debil: 3
