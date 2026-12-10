@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 00:11 (hora de Lima) · ronda 137 · última ronda procesada 137
+Última ejecución: 2026-12-10 00:16 (hora de Lima) · ronda 138 · última ronda procesada 138
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,7 +9,7 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.548** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.547** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
 - Reserva SOL: 0.03 SOL ≈ $1.826
 - Posiciones (valor conservador): $0.000
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.277 (SOL $62.07 → $60.93)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.301 (SOL $62.07 → $60.83)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,23 +66,23 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 62, desconocida 16, consolidado 5, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 81, desconocida 12, consolidado 5, defi 5, ia 2
 
 ## Candidatos de la ronda
-TripleT(solana), Punch(solana)
+OPCAT(solana), Fartcoin(solana)
 
 ## Veredictos del Guardián
-- TripleT: **CLEARED** — sin riesgos críticos
-- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Fartcoin: **CLEARED** — sin riesgos críticos
 - OPCAT: **CLEARED** — sin riesgos críticos
-- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Fartcoin: **CLEARED** — sin riesgos críticos
+- PINO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- mihao: **CLEARED** — sin riesgos críticos
+- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 64
-- mcap: 12
-- volumen: 6
-- actividad: 2
+- liquidez: 119
+- mcap: 15
+- volumen: 7
+- actividad: 3
