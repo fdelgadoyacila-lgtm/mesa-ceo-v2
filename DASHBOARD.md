@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 20:03 (hora de Lima) · ronda 79 · última ronda procesada 79
+Última ejecución: 2026-12-09 20:07 (hora de Lima) · ronda 80 · última ronda procesada 80
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.563** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.561** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.842
+- Reserva SOL: 0.03 SOL ≈ $1.840
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -66,29 +66,30 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 64, desconocida 15, consolidado 5, ia 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 78, desconocida 18, consolidado 5, ia 3, defi 1
 
 ## Candidatos de la ronda
-Punch(solana), Fartcoin(solana)
+CLAWDE(solana), TWO(solana)
 
 ## Veredictos del Guardián
-- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Fartcoin: **CLEARED** — sin riesgos críticos
+- CLAWDE: **REJECTED** — 6 wallets del top10 con 0.533%-0.543% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- TWO: **CLEARED** — sin riesgos críticos
+- VINE: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
+- OPCAT: **CLEARED** — sin riesgos críticos
 - QI: **CLEARED** — sin riesgos críticos
-- baton: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - SI: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3424
-- mcap: 286
-- volumen: 219
+- liquidez: 3477
+- mcap: 291
+- volumen: 221
 - scalping:sin_velas_1m: 109
 - scalping:volumen: 40
 - actividad: 27
-- veto:clusters: 11
+- veto:clusters: 12
 - scalping:momentum: 11
 - sin_precio: 10
 - no_trade: 8
