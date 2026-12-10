@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 22:05 (hora de Lima) · ronda 108 · última ronda procesada 108
+Última ejecución: 2026-12-09 22:09 (hora de Lima) · ronda 109 · última ronda procesada 109
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.553** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.554** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.832
+- Reserva SOL: 0.03 SOL ≈ $1.833
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.248 (SOL $62.07 → $61.05)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.237 (SOL $62.07 → $61.09)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,31 +66,32 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 74, desconocida 13, defi 5, consolidado 4
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 40, desconocida 5, consolidado 3
 
 ## Candidatos de la ronda
-UGR(solana), CATE(solana)
+SPRTN(solana), TWO(solana)
 
 ## Veredictos del Guardián
-- UGR: **CHALLENGED** — sin riesgos críticos (alertas: lp_libre, rugcheck_score_mod, rc_riesgo)
-- CATE: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
-- DCTY: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
+- SPRTN: **REJECTED** — wallet no-LP con 40.6% del supply (> 20%); top 10 (sin LP) con 61.5% del supply (> 60%: riesgo alto)
+- TWO: **CLEARED** — sin riesgos críticos
 - TripleT: **CLEARED** — sin riesgos críticos
-- OPCAT: **CLEARED** — sin riesgos críticos
+- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- ZOGE: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 4605
-- mcap: 416
+- liquidez: 4630
+- mcap: 417
 - volumen: 276
 - scalping:sin_velas_1m: 109
 - actividad: 44
 - scalping:volumen: 40
 - sin_precio: 14
+- veto:concentracion: 13
 - veto:clusters: 13
-- veto:concentracion: 12
 - scalping:momentum: 11
 - no_trade: 8
 - sin_velas: 6
