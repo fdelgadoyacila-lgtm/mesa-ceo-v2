@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 00:53 (hora de Lima) · ronda 146 · última ronda procesada 146
+Última ejecución: 2026-12-10 00:58 (hora de Lima) · ronda 147 · última ronda procesada 147
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.323 (SOL $62.07 → $60.74)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.333 (SOL $62.07 → $60.70)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,25 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 72, desconocida 22, consolidado 5, ia 4, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 57, desconocida 22, consolidado 5, ia 1, gaming 1
 
 ## Candidatos de la ronda
-BITCAT(solana), TWO(solana)
+OPCAT(solana), ZOGE(solana)
 
 ## Veredictos del Guardián
-- BITCAT: **CLEARED** — sin riesgos críticos
-- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- mihao: **CLEARED** — sin riesgos críticos
-- PINO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 - OPCAT: **CLEARED** — sin riesgos críticos
+- ZOGE: **CLEARED** — sin riesgos críticos
+- Pois: **CLEARED** — sin riesgos críticos
+- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TripleT: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 493
-- mcap: 50
-- volumen: 36
+- liquidez: 525
+- mcap: 55
+- volumen: 42
 - veto:concentracion: 4
 - actividad: 3
 - veto:clusters: 1
