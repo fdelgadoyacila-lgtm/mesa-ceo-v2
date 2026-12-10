@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 02:59 (hora de Lima) · ronda 174 · última ronda procesada 174
+Última ejecución: 2026-12-10 03:03 (hora de Lima) · ronda 175 · última ronda procesada 175
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.538** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.539** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.816
+- Reserva SOL: 0.03 SOL ≈ $1.817
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -36,7 +36,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.344 (SOL $62.07 → $60.65)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.361 (SOL $62.07 → $60.58)
 
 ## Posiciones abiertas
 Ninguna.
@@ -68,28 +68,27 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 90, desconocida 18, consolidado 5, defi 5
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 65, desconocida 22, consolidado 5, gaming 1
 
 ## Candidatos de la ronda
-AU79(solana), OPCAT(solana)
+TWO(solana), QEPE(solana)
 
 ## Veredictos del Guardián
-- AU79: **REJECTED** — solo 94 holders (< 100)
-- OPCAT: **CLEARED** — sin riesgos críticos
-- JOSE: **CLEARED** — sin riesgos críticos
-- mihao: **CLEARED** — sin riesgos críticos
-- baton: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- SPCX: **REJECTED** — mint authority activa ({'lampor…): puede imprimir supply; freeze authority activa ({'lampor…): puede congelar ventas; RugCheck score 81 > 60
-- ZOGE: **CLEARED** — sin riesgos críticos
+- TWO: **CLEARED** — sin riesgos críticos
+- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- ABR: **REJECTED** — posible honeypot: compras h1=3448/h6=20701 y 0 ventas (DEX pumpswap)
+- Pois: **CLEARED** — sin riesgos críticos
+- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- swordcat: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1646
-- mcap: 162
-- volumen: 129
-- sin_precio: 24
+- liquidez: 1688
+- mcap: 170
+- volumen: 134
+- sin_precio: 25
 - veto:concentracion: 9
 - scalping:sin_velas_1m: 6
 - veto:clusters: 4
@@ -99,3 +98,4 @@ Ninguna.
 - veto:clusters_mod: 1
 - scalping:no_cubre_costos: 1
 - veto:mint: 1
+- veto:sin_ventas: 1
