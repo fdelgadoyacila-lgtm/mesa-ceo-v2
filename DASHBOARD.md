@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 04:56 (hora de Lima) · ronda 193 · última ronda procesada 193
+Última ejecución: 2026-12-10 05:03 (hora de Lima) · ronda 194 · última ronda procesada 194
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,45 +9,46 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $13.850** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
-- USDC disponible: $3.742
-- Reserva SOL: 0.03 SOL ≈ $1.793
-- Posiciones (valor conservador): $8.314
+- **Capital total (patrimonio): $14.047** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- USDC disponible: $8.078
+- Reserva SOL: 0.03 SOL ≈ $1.788
+- Posiciones (valor conservador): $4.181
 
 ## P&L y riesgo
-- Hoy: realizado $-1.202 · operaciones 32 (sin límite diario) · fallidas 0
-- Total realizado: **$-0.618** · no realizado: **$-0.463**
+- Hoy: realizado $-1.230 · operaciones 35 (sin límite diario) · fallidas 0
+- Total realizado: **$-0.646** · no realizado: **$-0.233**
 - Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ $10
-- Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 04:54:09 (Lima)
-- Bucle del job: 2026-12-10 04:56:26 · 1 revisiones · 1 búsquedas de entradas · error: ninguno
+- Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 05:01:00 (Lima)
+- Bucle del job: 2026-12-10 05:03:25 · 1 revisiones · 1 búsquedas de entradas · error: ninguno
 - Último intento forzado: 2026-12-10 04:39:35 · sin entrada · NEURABRAIN: NO TRADE: datos en conflicto: Jupiter $1.34471e-05 vs DEX $5.64039e-06 (138%)
-- Drawdown máx: 15.4% · actual 15.4%
-- Operaciones cerradas: 25 · ganadoras 5 · perdedoras 20 · órdenes fallidas/expiradas 1
+- Drawdown máx: 15.4% · actual 14.3%
+- Operaciones cerradas: 27 · ganadoras 6 · perdedoras 21 · órdenes fallidas/expiradas 1
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
 | Concepto | USD |
 |---|---|
-| Comisión de red | 0.02334 |
-| Priority fee | 0.47243 |
+| Comisión de red | 0.02483 |
+| Priority fee | 0.50763 |
 | Slippage (medido; en papel = 0, no existe fill real) | 0.00000 |
-| Price impact (ya incluido en la cotización) | 1.17207 |
-| Apertura de cuenta de token (renta) | 3.33701 |
-| Renta recuperada al cerrar cuenta | 3.09381 |
-| **Total entrada** | 4.31219 |
-| **Total salida** | -2.40115 |
+| Price impact (ya incluido en la cotización) | 1.18493 |
+| Apertura de cuenta de token (renta) | 3.45857 |
+| Renta recuperada al cerrar cuenta | 3.33701 |
+| **Total entrada** | 4.45261 |
+| **Total salida** | -2.61366 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (25 cerradas): $-29.296 · mantener SOL (sobre $15): $-0.596 (SOL $62.07 → $59.61)
+- Compra al azar (27 cerradas): $-33.722 · mantener SOL (sobre $15): $-0.601 (SOL $62.07 → $59.59)
 
 ## Posiciones abiertas
 | Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| mihao | 4.424 | 0.000 | +0.00% | 2.3 min | 5 min | 0.00251998 (-1.5%) | 0.0574 | $195,439 | ok |
-| QEPE | 4.354 | 0.000 | +0.00% | 2.3 min | 5 min | 0.000440143 (-2.9%) | 0.0874 | $79,575 | ok |
+| PINO | 4.414 | 0.000 | +0.00% | 2.4 min | 5 min | 0.0018458 (-1.7%) | 0.0267 | $104,190 | ok |
 
 ## Operaciones cerradas (scalping) — P&L neto tras costos y duración
 | Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo |
 |---|---|---|---|---|---|---|---|
+| QEPE | 04:54:09 | 05:01:00 | 6.9 min | -0.2176 | 0.1463 | stop pre-compra: precio ejecutable 0.000436184 <= stop 0.000440143 | PAPEL (fill simulado con cotización real de Jupiter) |
+| mihao | 04:54:09 | 05:01:00 | 6.9 min | +0.1897 | 0.1458 | objetivo neto alcanzado: P&L neto $+0.1893 >= objetivo neto $0.0574 | PAPEL (fill simulado con cotización real de Jupiter) |
 | TWO | 04:47:08 | 04:54:09 | 7.0 min | +0.4031 | 0.1466 | objetivo neto alcanzado: P&L neto $+0.4034 >= objetivo neto $0.0517 | PAPEL (fill simulado con cotización real de Jupiter) |
 | STONK | 04:32:48 | 04:39:35 | 6.8 min | -0.0164 | 0.1278 | tiempo máximo 5 min (6.8 min desde la entrada): cierre | PAPEL (fill simulado con cotización real de Jupiter) |
 | LIANG | 04:25:18 | 04:29:12 | 3.9 min | -0.2565 | 0.1388 | stop pre-compra: precio ejecutable 0.000110897 <= stop 0.000115121 | PAPEL (fill simulado con cotización real de Jupiter) |
@@ -75,46 +76,41 @@
 | mihao | 16:58:25 | 17:06:25 | 8.0 min | -0.0421 | 0.1363 | tiempo máximo 5 min (8.0 min desde la entrada): cierre | PAPEL (fill simulado con cotización real de Jupiter) |
 
 ## Criptomonedas operadas y capital invertido
-- **Capital invertido ahora: $8.778** en 2 posición(es) · disponible en USDC: $3.742
+- **Capital invertido ahora: $4.414** en 1 posición(es) · disponible en USDC: $8.078
 | Token | Categoría | Compras | Ventas | Comprado $ | Vendido $ |
 |---|---|---|---|---|---|
-| mihao (`4CxjZy…`) | memecoin | 3 | 2 | 13.350 | 8.968 |
+| mihao (`4CxjZy…`) | memecoin | 3 | 3 | 13.350 | 13.472 |
 | TripleT (`J8PSdN…`) | memecoin | 3 | 3 | 12.560 | 12.494 |
 | TWO (`7jHGjf…`) | memecoin | 3 | 3 | 10.860 | 11.595 |
 | CATE (`Ai66LH…`) | memecoin | 2 | 2 | 9.340 | 9.287 |
 | JOSE (`nHNRQx…`) | desconocida | 2 | 2 | 9.040 | 9.650 |
 | STONK (`6GmAFS…`) | desconocida | 2 | 2 | 8.760 | 8.757 |
-| QEPE (`A5uLjx…`) | desconocida | 2 | 1 | 7.000 | 2.704 |
+| PINO (`6d9fD5…`) | memecoin | 2 | 1 | 7.560 | 3.322 |
+| QEPE (`A5uLjx…`) | desconocida | 2 | 2 | 7.000 | 6.731 |
 | VINE (`6AJcP7…`) | memecoin | 1 | 1 | 4.720 | 4.676 |
 | GROKAMI (`AUpmNm…`) | ia | 1 | 1 | 4.530 | 4.171 |
 | Punch (`NV2RYH…`) | memecoin | 1 | 1 | 4.460 | 4.363 |
 | Fartcoin (`9BB6NF…`) | memecoin | 1 | 1 | 4.310 | 4.306 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | RUMORS (`CV8u67…`) | memecoin | 1 | 1 | 3.330 | 3.204 |
-| PINO (`6d9fD5…`) | memecoin | 1 | 1 | 3.280 | 3.322 |
 | FUNNY (`GVzhPx…`) | memecoin | 1 | 1 | 2.890 | 2.819 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 | LDR (`63SErN…`) | memecoin | 1 | 1 | 2.790 | 2.656 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 92, desconocida 29, consolidado 6, ia 2, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 95, desconocida 30, consolidado 5, ia 1
 
 ## Candidatos de la ronda
 ninguno
 
 ## Veredictos del Guardián
-- Jacky Lian: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, rugcheck_score_mod, rc_riesgo, rc_riesgo)
-- OPCAT: **CLEARED** — sin riesgos críticos
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- PINO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- SHRINCS: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- mihao: **COMPRA $4.29 (papel)** — puntaje 76.0
-- QEPE: **COMPRA $4.22 (papel)** — puntaje 86.2
+- PINO: **COMPRA $4.28 (papel)** — puntaje 81.5
 
 ## Rechazos de hoy por motivo
-- liquidez: 2353
-- mcap: 239
+- liquidez: 2383
+- mcap: 244
 - volumen: 183
 - sin_precio: 38
 - veto:concentracion: 12
@@ -129,6 +125,7 @@ ninguno
 - veto:sin_ventas: 1
 
 ## Alertas de la ronda
-- **VENTA EJECUTADA (papel)** — TWO `7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump` · recibido neto $2.6172 · P&L neto $+0.4031 · motivo: objetivo neto alcanzado: P&L neto $+0.4034 >= objetivo neto $0.0517
-- **COMPRA EJECUTADA (papel)** — mihao `4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump` · $4.29 USDC · 1670.299930 tokens · costos $0.1339 · puntaje 76.0 · Guardián CLEARED · categoría memecoin
-- **COMPRA EJECUTADA (papel)** — QEPE `A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL` · $4.22 USDC · 9233.168573 tokens · costos $0.1338 · puntaje 86.2 · Guardián CHALLENGED · categoría desconocida
+- **VENTA EJECUTADA (papel)** — mihao `4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump` · recibido neto $4.6136 · P&L neto $+0.1897 · motivo: objetivo neto alcanzado: P&L neto $+0.1893 >= objetivo neto $0.0574
+- **VENTA EJECUTADA (papel)** — QEPE `A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL` · recibido neto $4.1362 · P&L neto $-0.2176 · motivo: stop pre-compra: precio ejecutable 0.000436184 <= stop 0.000440143
+- **STOP** — QEPE: stop pre-compra: precio ejecutable 0.000436184 <= stop 0.000440143 · P&L neto $-0.218
+- **COMPRA EJECUTADA (papel)** — PINO `6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump` · $4.28 USDC · 2275.507080 tokens · costos $0.1338 · puntaje 81.5 · Guardián CHALLENGED · categoría memecoin

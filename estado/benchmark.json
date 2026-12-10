@@ -264,8 +264,10 @@
    "monto_usd": 4.29,
    "qty_raw": 5960454992313,
    "abierta": "2026-12-10T09:55:15.711033+00:00",
-   "cerrada": null,
-   "valor_salida_usd": null
+   "cerrada": "2026-12-10T10:01:00.855810+00:00",
+   "valor_salida_usd": 0.0,
+   "nota": "sin ruta de venta (/swap/v1/quote HTTP 400: {\"error\":\"No routes found\",\"errorCode\":\"NO_ROUTES_FOUND\"}): se cuenta como pérdida total",
+   "pnl_usd": -4.29
   },
   "solana:A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL:1796896449": {
    "token": "FIGHT",
@@ -273,6 +275,16 @@
    "monto_usd": 4.22,
    "qty_raw": 3592594463702,
    "abierta": "2026-12-10T09:56:03.639082+00:00",
+   "cerrada": "2026-12-10T10:01:01.360705+00:00",
+   "valor_salida_usd": 4.08318,
+   "pnl_usd": -0.13682000000000016
+  },
+  "solana:6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump:1796896860": {
+   "token": "Patchup",
+   "mint": "DSKrnoSUzeLVTDAQN34pGzHfDc1fy9ceDJKSmVfWRmHP",
+   "monto_usd": 4.28,
+   "qty_raw": 3063339805,
+   "abierta": "2026-12-10T10:02:40.400727+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
