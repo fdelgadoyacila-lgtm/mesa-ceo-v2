@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 23:53 (hora de Lima) · ronda 133 · última ronda procesada 133
+Última ejecución: 2026-12-09 23:58 (hora de Lima) · ronda 134 · última ronda procesada 134
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.552** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.551** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.831
+- Reserva SOL: 0.03 SOL ≈ $1.830
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.583 · operaciones 20/20 · fallidas 1
 - Total realizado: **$+0.583** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 4.8% · actual 4.3%
+- Drawdown máx: 4.8% · actual 4.4%
 - Operaciones cerradas: 10 · ganadoras 3 · perdedoras 7 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.256 (SOL $62.07 → $61.02)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.282 (SOL $62.07 → $60.91)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,28 +66,27 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 62, desconocida 21, consolidado 5, ia 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 46, desconocida 16, ia 4, defi 1
 
 ## Candidatos de la ronda
-QOGE(solana), TWO(solana)
+AU79(solana), VCITY(solana)
 
 ## Veredictos del Guardián
-- QOGE: **REJECTED** — wallet no-LP con 99.2% del supply (> 20%); solo 17 holders (< 100); top 10 (sin LP) con 99.3% del supply (> 60%: riesgo alto); RugCheck score 70 > 60
-- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- ZOGE: **CLEARED** — sin riesgos críticos
+- Jesus: **CLEARED** — sin riesgos críticos
 - ZAP: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- PINO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- OPCAT: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 5695
-- mcap: 538
-- volumen: 341
+- liquidez: 5745
+- mcap: 542
+- volumen: 343
 - scalping:sin_velas_1m: 109
-- actividad: 47
+- actividad: 48
 - scalping:volumen: 40
 - veto:concentracion: 20
 - sin_precio: 20
