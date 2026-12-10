@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 23:27 (hora de Lima) · ronda 127 · última ronda procesada 127
+Última ejecución: 2026-12-09 23:32 (hora de Lima) · ronda 128 · última ronda procesada 128
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.547** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.551** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.826
+- Reserva SOL: 0.03 SOL ≈ $1.830
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.273 (SOL $62.07 → $60.94)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.261 (SOL $62.07 → $60.99)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,25 +66,21 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 51, desconocida 13, consolidado 2, gaming 1, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 88, desconocida 24, consolidado 5, ia 4, defi 1
 
 ## Candidatos de la ronda
-Punch(solana), USELESS(solana)
+ONEPIECE(solana), Fartcoin(solana)
 
 ## Veredictos del Guardián
-- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
-- Fartcoin: **CLEARED** — sin riesgos críticos
-- mihao: **CLEARED** — sin riesgos críticos
-- CATE: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 5409
-- mcap: 512
-- volumen: 323
+- liquidez: 5474
+- mcap: 519
+- volumen: 328
 - scalping:sin_velas_1m: 109
 - actividad: 46
 - scalping:volumen: 40
