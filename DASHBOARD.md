@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 00:16 (hora de Lima) · ronda 138 · última ronda procesada 138
+Última ejecución: 2026-12-10 00:20 (hora de Lima) · ronda 139 · última ronda procesada 139
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.547** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.545** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.826
+- Reserva SOL: 0.03 SOL ≈ $1.824
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.301 (SOL $62.07 → $60.83)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.324 (SOL $62.07 → $60.74)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,23 +66,23 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 81, desconocida 12, consolidado 5, defi 5, ia 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 65, desconocida 13, consolidado 5, gaming 1
 
 ## Candidatos de la ronda
-OPCAT(solana), Fartcoin(solana)
+baton(solana), TWO(solana)
 
 ## Veredictos del Guardián
-- OPCAT: **CLEARED** — sin riesgos críticos
-- Fartcoin: **CLEARED** — sin riesgos críticos
-- PINO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- baton: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TripleT: **CLEARED** — sin riesgos críticos
+- UBF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
 - mihao: **CLEARED** — sin riesgos críticos
-- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 119
-- mcap: 15
-- volumen: 7
+- liquidez: 152
+- mcap: 20
+- volumen: 11
 - actividad: 3
