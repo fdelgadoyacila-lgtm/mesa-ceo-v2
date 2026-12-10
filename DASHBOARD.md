@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 20:16 (hora de Lima) · ronda 82 · última ronda procesada 82
+Última ejecución: 2026-12-09 20:20 (hora de Lima) · ronda 83 · última ronda procesada 83
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.557** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.554** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.836
+- Reserva SOL: 0.03 SOL ≈ $1.833
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.235 (SOL $62.07 → $61.10)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.244 (SOL $62.07 → $61.06)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,34 +66,35 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 77, desconocida 24, consolidado 5, ia 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 37, desconocida 12, gaming 1
 
 ## Candidatos de la ronda
-OPCAT(solana), ZOGE(solana)
+MINT(solana), AU79(solana)
 
 ## Veredictos del Guardián
-- OPCAT: **CLEARED** — sin riesgos críticos
-- ZOGE: **CLEARED** — sin riesgos críticos
-- baton: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- STRN: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod, lp_libre, top10_moderado, rugcheck_score_mod, rc_riesgo)
-- QI: **CLEARED** — sin riesgos críticos
+- MINT: **REJECTED** — wallet no-LP con 98.8% del supply (> 20%); solo 22 holders (< 100); top 10 (sin LP) con 98.8% del supply (> 60%: riesgo alto); RugCheck score 66 > 60
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- Buttcoin: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- WW: **CLEARED** — sin riesgos críticos
+- Jesus: **CLEARED** — sin riesgos críticos
+- LC: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, top10_moderado)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3567
-- mcap: 304
-- volumen: 228
+- liquidez: 3599
+- mcap: 306
+- volumen: 229
 - scalping:sin_velas_1m: 109
 - scalping:volumen: 40
-- actividad: 31
+- actividad: 32
 - veto:clusters: 12
 - scalping:momentum: 11
 - sin_precio: 10
 - no_trade: 8
+- veto:concentracion: 6
 - sin_velas: 6
 - scalping:no_cubre_costos: 6
-- veto:concentracion: 5
 - clase_C:debil: 3
 - ventaja: 2
