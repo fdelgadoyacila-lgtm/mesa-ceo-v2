@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 21:35 (hora de Lima) · ronda 101 · última ronda procesada 101
+Última ejecución: 2026-12-09 21:39 (hora de Lima) · ronda 102 · última ronda procesada 102
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,7 +9,7 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.553** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.554** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
 - Reserva SOL: 0.03 SOL ≈ $1.832
 - Posiciones (valor conservador): $0.000
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.247 (SOL $62.07 → $61.05)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.249 (SOL $62.07 → $61.04)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,22 +66,25 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 64, desconocida 19, consolidado 5, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 75, desconocida 11, consolidado 5, defi 5
 
 ## Candidatos de la ronda
-FIGHT(solana), AU79(solana)
+STONK(solana), USELESS(solana)
 
 ## Veredictos del Guardián
-- FIGHT: **CLEARED** — sin riesgos críticos
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
+- Fartcoin: **CLEARED** — sin riesgos críticos
+- DCTY: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_sin_respuesta)
+- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 4349
-- mcap: 387
-- volumen: 263
+- liquidez: 4398
+- mcap: 392
+- volumen: 264
 - scalping:sin_velas_1m: 109
 - actividad: 44
 - scalping:volumen: 40
