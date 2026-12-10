@@ -1478,10 +1478,6 @@
    "veces": 1,
    "ult": 169
   },
-  "solana|61zexsqwkqdbsbdjkpyya4ufhgvctdctazz34iyuf4a4": {
-   "veces": 1,
-   "ult": 147
-  },
   "solana|2dgzou2gwvxqoekkheo8rdgtd8vnqfrxfpaqn7tdnj8c": {
    "veces": 1,
    "ult": 148
@@ -1540,7 +1536,7 @@
   },
   "solana|dz9mq9nzkbccsugpfj3r1bs4wgqkmhbpivuniw8mbonk": {
    "veces": 1,
-   "ult": 163
+   "ult": 172
   },
   "solana|9fo4qq2riu5cvggkmue2ajjqx5xxwjfejtbz9edrcyx2": {
    "veces": 1,
@@ -1573,10 +1569,14 @@
   "solana|j9mxc1ltadn3h7o3kxtn4vwg4f2m2wvorlzyh5xstnga": {
    "veces": 1,
    "ult": 171
+  },
+  "solana|j8xjdfv4wl4jafqwqiewme5ny44mycch7zxjxmejjxbu": {
+   "veces": 1,
+   "ult": 172
   }
  },
- "rounds": 171,
- "sin_operar": 104,
+ "rounds": 172,
+ "sin_operar": 105,
  "relax": 3,
  "consec_perdidas": 6,
  "costos": {
@@ -2268,6 +2268,10 @@
   {
    "t": "2026-12-10 02:43:33",
    "equity": 15.5415
+  },
+  {
+   "t": "2026-12-10 02:48:07",
+   "equity": 15.5422
   }
  ],
  "cache_guardian": {
@@ -2891,74 +2895,6 @@
     },
     "resumen": "sin riesgos críticos (alertas: clusters_mod)",
     "veredicto": "CHALLENGED"
-   }
-  },
-  "solana:gpzzmpn7v9nxgsyi5ottkfy9hpdugwjbr9qe7qwsrvrv": {
-   "ts": 1796845502.487968,
-   "res": {
-    "resultado": "VETO",
-    "flags": [
-     {
-      "cod": "concentracion",
-      "txt": "wallet no-LP con 64.0% del supply (> 20%)",
-      "sev": "veto"
-     },
-     {
-      "cod": "clusters_mod",
-      "txt": "2 wallets del top10 con porcentaje casi igual",
-      "sev": "mod"
-     },
-     {
-      "cod": "top10",
-      "txt": "top 10 (sin LP) con 84.9% del supply (> 60%: riesgo alto)",
-      "sev": "veto"
-     },
-     {
-      "cod": "rugcheck_score_mod",
-      "txt": "RugCheck score 59",
-      "sev": "mod"
-     },
-     {
-      "cod": "rc_riesgo",
-      "txt": "RugCheck: Top 10 holders high ownership ()",
-      "sev": "mod"
-     },
-     {
-      "cod": "rc_riesgo",
-      "txt": "RugCheck: Single holder ownership (63.96%)",
-      "sev": "mod"
-     },
-     {
-      "cod": "rc_riesgo",
-      "txt": "RugCheck: High ownership ()",
-      "sev": "mod"
-     }
-    ],
-    "vetos": [
-     "wallet no-LP con 64.0% del supply (> 20%)",
-     "top 10 (sin LP) con 84.9% del supply (> 60%: riesgo alto)"
-    ],
-    "fuentes": [
-     "RugCheck"
-    ],
-    "notas": [],
-    "riesgo_venta": false,
-    "buy_tax": 0.0,
-    "sell_tax": 0.0,
-    "evidencia": {
-     "mayor_wallet_no_lp_pct": 63.96,
-     "insiders_pct": 0,
-     "cluster_wallets_iguales": 2,
-     "lp_bloqueada_pct": 100,
-     "holders": 132,
-     "top10_no_lp_pct": 84.88,
-     "rugcheck_score": 59,
-     "dev": null,
-     "dev_balance": 0,
-     "liquidez_total": 0.0012247747077648613
-    },
-    "resumen": "wallet no-LP con 64.0% del supply (> 20%); top 10 (sin LP) con 84.9% del supply (> 60%: riesgo alto)",
-    "veredicto": "REJECTED"
    }
   },
   "solana:24wzwcmrfeqrgt7cybsalmfgx3lxxwkekzwpkqjypump": {
@@ -10176,6 +10112,35 @@
     "resumen": "wallet no-LP con 80.0% del supply (> 20%); top 10 (sin LP) con 87.4% del supply (> 60%: riesgo alto)",
     "veredicto": "REJECTED"
    }
+  },
+  "solana:j8xjdfv4wl4jafqwqiewme5ny44mycch7zxjxmejjxbu": {
+   "ts": 1796888887.496089,
+   "res": {
+    "resultado": "PASA",
+    "flags": [],
+    "vetos": [],
+    "fuentes": [
+     "RugCheck"
+    ],
+    "notas": [],
+    "riesgo_venta": false,
+    "buy_tax": 0.0,
+    "sell_tax": 0.0,
+    "evidencia": {
+     "mayor_wallet_no_lp_pct": 2.79,
+     "insiders_pct": 0,
+     "cluster_wallets_iguales": 1,
+     "lp_bloqueada_pct": 100.0,
+     "holders": 483,
+     "top10_no_lp_pct": 21.55,
+     "rugcheck_score": 1,
+     "dev": "wMJApr7Wt8YQ3ody2gMp16kGY4QLyCVXyv2ZLRDvsHy",
+     "dev_balance": 0,
+     "liquidez_total": 12921.478813101163
+    },
+    "resumen": "sin riesgos críticos",
+    "veredicto": "CLEARED"
+   }
   }
  },
  "cache_inv": {
@@ -10752,42 +10717,18 @@
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.8202264674047388,
+ "reserva_usd": 1.8209645508009864,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.04416287585177736,
+ "drawdown_actual": 0.04411748193246723,
  "pausa": null,
  "regimen": {
   "nombre": "alta_volatilidad",
-  "detalle": "BTC 24h +0.5%, 1h +0.3%, rango 24h 6.2%, amplitud 76% suben"
+  "detalle": "BTC 24h +0.6%, 1h +0.3%, rango 24h 6.2%, amplitud 77% suben"
  },
  "wallets": {
   "pend": [],
   "sombra": [
-   {
-    "k": "solana:58fzJMbX5PatnfJPqWWsqkVFPRKptkbb5r2vCw4Qq3z9",
-    "t": 1796884814.920533,
-    "px": 0.00690861552174755,
-    "ver": false,
-    "token": "VINE",
-    "wallet": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd",
-    "net": "solana",
-    "pool": "58fzJMbX5PatnfJPqWWsqkVFPRKptkbb5r2vCw4Qq3z9",
-    "liq": 1180934.4181,
-    "cadena": "solana"
-   },
-   {
-    "k": "solana:B4Cp45PGifVM5FAXfh6AeV8QZ3eUNQnqGBw7KuC7MHnB",
-    "t": 1796885109.715405,
-    "px": 0.0031009921430034675,
-    "ver": false,
-    "token": "CBUCKS",
-    "wallet": "9p8SVfzXq3priKVuU4Qc6HtMVx2UwsqALuki1nv3k6dQ",
-    "net": "solana",
-    "pool": "B4Cp45PGifVM5FAXfh6AeV8QZ3eUNQnqGBw7KuC7MHnB",
-    "liq": 202199.0356,
-    "cadena": "solana"
-   },
    {
     "k": "solana:GjTpwasQpHWQGCaCqG5V4WHfUWXxsWLD47giJ5qQVEHR",
     "t": 1796885399.512202,
@@ -11410,17 +11351,6 @@
  },
  "razones_hist": [
   {
-   "liquidez": 32,
-   "volumen": 5,
-   "mcap": 4,
-   "vetado": 7,
-   "sin_precio": 1,
-   "veto:clusters": 1,
-   "scalping:no_cubre_costos": 1,
-   "scalping:sin_velas_1m": 1,
-   "scalping:volumen": 2
-  },
-  {
    "vetado": 16,
    "mcap": 6,
    "liquidez": 52,
@@ -11431,14 +11361,20 @@
   {
    "liquidez": 35,
    "veto:concentracion": 1
+  },
+  {
+   "vetado": 9,
+   "mcap": 6,
+   "liquidez": 38,
+   "volumen": 1
   }
  ],
- "equity": 15.541454044370992,
- "last_round": "2026-12-10T07:43:33.127507+00:00",
- "ultima_ronda_procesada": 171,
+ "equity": 15.54219212776724,
+ "last_round": "2026-12-10T07:48:07.496089+00:00",
+ "ultima_ronda_procesada": 172,
  "regimen_actual": {
   "nombre": "alta_volatilidad",
-  "detalle": "BTC 24h +0.5%, 1h +0.3%, rango 24h 6.2%, amplitud 76% suben"
+  "detalle": "BTC 24h +0.6%, 1h +0.3%, rango 24h 6.2%, amplitud 77% suben"
  },
  "ejecutor": {
   "dia": "2026-12-10",
