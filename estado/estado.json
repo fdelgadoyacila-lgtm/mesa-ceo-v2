@@ -3,7 +3,7 @@
  "perfil": "agresivo",
  "modo": "PAPEL",
  "capital_inicial": 15.0,
- "cash": 5.521854452433562,
+ "cash": 10.58679686142644,
  "inicio": "2026-12-09T18:24:45.549735+00:00",
  "fin": null,
  "day": "2026-12-10",
@@ -11,96 +11,97 @@
  "peak_equity": 16.259521263332896,
  "open_positions": [
   {
-   "id": "solana:CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump:1796891815",
-   "token": "RUMORS",
-   "contract": "CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump",
+   "id": "solana:A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL:1796892247",
+   "token": "QEPE",
+   "contract": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",
    "chain": "solana",
-   "pool": "FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb",
-   "sector": "memecoin",
+   "pool": "ctAdHpqLb6XFdKMjhKHRnv28uP6pe3f66ABUDv7CKhG",
+   "sector": "nuevo_lanzamiento",
    "narrativa": null,
    "estrategia": "scalping_1m",
    "clase": "B",
    "establecida": false,
-   "opened_at": "2026-12-10T08:36:55.644574+00:00",
-   "ronda_apertura": 182,
-   "entry_price": 2.3546785597865407e-05,
-   "entry_fill": 2.3546785597865407e-05,
-   "size_usd": 3.33,
-   "cost_total": 3.464765875520077,
-   "qty": 141420.576756,
-   "qty_initial": 141420.576756,
-   "stop": 2.2111883141297894e-05,
+   "opened_at": "2026-12-10T08:44:07.480622+00:00",
+   "ronda_apertura": 183,
+   "entry_price": 0.0005380255710265839,
+   "entry_fill": 0.0005380255710265839,
+   "size_usd": 2.78,
+   "cost_total": 2.9030215292141213,
+   "qty": 5167.040657,
+   "qty_initial": 5167.040657,
+   "stop": 0.0005066123021063468,
    "stop_pct": 0.050000000000000044,
-   "objetivo": 2.4117555437842563e-05,
-   "tp1": 2.3716597256186946e-05,
+   "objetivo": 0.0005729628736775788,
+   "tp1": 0.0005566161700223385,
    "horizonte_min": 5,
-   "peak": 2.3546785597865407e-05,
+   "peak": 0.0005380255710265839,
    "parcial": false,
-   "riesgo_usd": 0.3012658755200772,
-   "slip_in": 0.011359679259144639,
-   "slip_out": 0.01635967925914464,
+   "riesgo_usd": 0.26202152921412153,
+   "slip_in": 0.009583136155937673,
+   "slip_out": 0.014583136155937673,
    "buy_tax": 0.0,
    "sell_tax": 0.0,
-   "gas_in": 0.13476587552007704,
-   "gas_out": 0.012309908757217918,
+   "gas_in": 0.12302152921412139,
+   "gas_out": 0.0008832993088944562,
    "riesgo_venta": false,
    "realized_pnl": 0.0,
-   "last_price": 2.3546785597865407e-05,
+   "last_price": 0.0005380255710265839,
    "motivo": "scalping: volumen_creciente, momentum_favorable, compras_verificables, estructura_favorable, ruta_salida, movimiento_cubre_costos",
    "temporalidad": "scalping 1m · máximo 5 min",
-   "invalidacion": "cierre de vela de 1 min bajo 2.21488e-05 (mínimo de las últimas 5 velas de 1 min)",
-   "rr_plan": 0.68886736257354,
+   "invalidacion": "cierre de vela de 1 min bajo 0.000504193 (mínimo de las últimas 5 velas de 1 min)",
+   "rr_plan": 1.5915386702602285,
    "guardian": "sin riesgos críticos (alertas: clusters_mod)",
-   "investigador": "pool creado hace 34.8 h en pumpswap (solana); mcap $22,639, FDV $22,639 (FDV/mcap 1.0x) | alertas: 1",
+   "investigador": "pool creado hace 9.4 h en pumpswap (solana); mcap $525,301, FDV $525,301 (FDV/mcap 1.0x) | alertas: 1",
    "sentimiento": null,
-   "last_check_ts": 1796891815.644574,
+   "last_check_ts": 1796892247.480622,
    "fallos_venta": 0,
-   "costos_pagados": 0.13476587552007704,
+   "costos_pagados": 0.12302152921412139,
    "ejec": true,
-   "categoria": "memecoin",
+   "categoria": "desconocida",
    "modo": "papel",
    "firma_compra": null,
-   "qty_raw": 141420576756,
+   "qty_raw": 5167040657,
    "decimales": 6,
-   "renta_ata_usd": 0.12245596676285911,
-   "puntaje": 76.5,
+   "renta_ata_usd": 0.12213822990522692,
+   "puntaje": 85.5,
    "desglose": {
     "investigador": 19.0,
     "grafico": 30.0,
     "termometro": 7.5,
     "termometro_neutro": true,
-    "liquidez_volumen": 20.0
+    "liquidez_volumen": 29.0
    },
    "veredicto": "CHALLENGED",
    "contra": [
     "sin sitio web ni redes declaradas",
     "figura en listas de DexScreener (boosts/trending): atención pagada o de mercado, no es un hecho sobre el proyecto",
-    "2 wallets del top10 con porcentaje casi igual"
+    "2 wallets del top10 con porcentaje casi igual",
+    "ya subió 1240% en 24h (riesgo de comprar el techo)"
    ],
    "guardian_flags": [
     "clusters_mod"
    ],
    "scalping": true,
-   "entrada_ref": 2.32756664645241e-05,
+   "entrada_ref": 0.0005332761074803651,
    "max_hold_min": 5,
-   "inval_px": 2.2111883141297894e-05,
+   "inval_px": 0.0005066123021063468,
    "costos_previos": {
-    "qty_raw": 212280127286,
+    "qty_raw": 9287638848,
     "usdc_in": 5.0,
-    "usdc_back_inmediato": 4.86859,
-    "costo_mercado_usd": 0.1314099999999998,
-    "comision_red_usd": 0.0006004862832120117,
-    "priority_fee_usd": 0.024019451328480466,
-    "renta_cuenta_token_usd": 0.12245596676285911,
-    "costos_totales_usd": 0.1560299376116923,
-    "costos_totales_pct": 0.031205987522338458,
-    "impacto_compra_pct": 1.1653375847143914,
-    "impacto_venta_pct": 1.4801107015865769,
-    "sol_usd": 60.048628321201164
+    "usdc_back_inmediato": 4.9561,
+    "costo_mercado_usd": 0.04389999999999983,
+    "comision_red_usd": 0.0005989281996843344,
+    "priority_fee_usd": 0.023957127987373372,
+    "renta_cuenta_token_usd": 0.12213822990522692,
+    "costos_totales_usd": 0.06845605618705754,
+    "costos_totales_pct": 0.013691211237411507,
+    "impacto_compra_pct": 1.017992279444985,
+    "impacto_venta_pct": 0.0,
+    "sol_usd": 59.89281996843343
    },
-   "objetivo_neto_pct": 0.0032373806063385434,
-   "objetivo_neto_usd": 0.011217,
-   "movimiento_esperado_pct": 0.034443368128677,
+   "objetivo_neto_pct": 0.06588572227559993,
+   "objetivo_neto_usd": 0.191268,
+   "movimiento_esperado_pct": 0.07957693351301143,
    "senales": {
     "volumen_creciente": true,
     "momentum_favorable": true,
@@ -109,112 +110,10 @@
     "ruta_salida": true,
     "movimiento_cubre_costos": true
    },
-   "liq_entrada": 12163.6442,
-   "dev": "FR8JyXWmjUAf7RatNiVtXc4cUFKfJg79Tb6ZA66B2Npi",
+   "liq_entrada": 84703.8305,
+   "dev": "FZE77ZL6k7GhmBfwcxJSUkGAMKzCXiJ3RNcrbbRUPLJh",
    "dev_balance_entrada": 0,
-   "valor_pico": 3.33,
-   "trail_on": false
-  },
-  {
-   "id": "solana:J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump:1796891815",
-   "token": "TripleT",
-   "contract": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
-   "chain": "solana",
-   "pool": "3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD",
-   "sector": "memecoin",
-   "narrativa": null,
-   "estrategia": "scalping_1m",
-   "clase": "B",
-   "establecida": false,
-   "opened_at": "2026-12-10T08:36:55.644574+00:00",
-   "ronda_apertura": 182,
-   "entry_price": 0.002423433033370082,
-   "entry_fill": 0.002423433033370082,
-   "size_usd": 4.6,
-   "cost_total": 4.734607249012614,
-   "qty": 1898.133737,
-   "qty_initial": 1898.133737,
-   "stop": 0.00236149652455823,
-   "stop_pct": 0.015000000000000124,
-   "objetivo": 0.0024532638316853476,
-   "tp1": 0.002426159583669068,
-   "horizonte_min": 5,
-   "peak": 0.002423433033370082,
-   "parcial": false,
-   "riesgo_usd": 0.20360724901261426,
-   "slip_in": 0.010563608152881017,
-   "slip_out": 0.015563608152881016,
-   "buy_tax": 0.0,
-   "sell_tax": 0.0,
-   "gas_in": 0.1346072490126137,
-   "gas_out": 0.012295419348635706,
-   "riesgo_venta": false,
-   "realized_pnl": 0.0,
-   "last_price": 0.002423433033370082,
-   "motivo": "scalping: compras_verificables, estructura_favorable, ruta_salida, movimiento_cubre_costos",
-   "temporalidad": "scalping 1m · máximo 5 min",
-   "invalidacion": "cierre de vela de 1 min bajo 0.00236499 (mínimo de las últimas 5 velas de 1 min)",
-   "rr_plan": 1.4510914075962353,
-   "guardian": "sin riesgos críticos",
-   "investigador": "pool creado hace 6935.9 h en pumpswap (solana); mcap $2,400,678, FDV $2,400,678 (FDV/mcap 1.0x) | alertas: 1",
-   "sentimiento": null,
-   "last_check_ts": 1796891815.644574,
-   "fallos_venta": 0,
-   "costos_pagados": 0.1346072490126137,
-   "ejec": true,
-   "categoria": "memecoin",
-   "modo": "papel",
-   "firma_compra": null,
-   "qty_raw": 1898133737,
-   "decimales": 6,
-   "renta_ata_usd": 0.12231182966397798,
-   "puntaje": 76.5,
-   "desglose": {
-    "investigador": 19.0,
-    "grafico": 20.0,
-    "termometro": 7.5,
-    "termometro_neutro": true,
-    "liquidez_volumen": 30.0
-   },
-   "veredicto": "CLEARED",
-   "contra": [
-    "sin sitio web ni redes declaradas",
-    "figura en listas de DexScreener (boosts/trending): atención pagada o de mercado, no es un hecho sobre el proyecto"
-   ],
-   "guardian_flags": [],
-   "scalping": true,
-   "entrada_ref": 0.002397458400566731,
-   "max_hold_min": 5,
-   "inval_px": 0.00236149652455823,
-   "costos_previos": {
-    "qty_raw": 2063244463,
-    "usdc_in": 5.0,
-    "usdc_back_inmediato": 4.93994,
-    "costo_mercado_usd": 0.06006,
-    "comision_red_usd": 0.0005997794793455434,
-    "priority_fee_usd": 0.02399117917382174,
-    "renta_cuenta_token_usd": 0.12231182966397798,
-    "costos_totales_usd": 0.08465095865316728,
-    "costos_totales_pct": 0.016930191730633457,
-    "impacto_compra_pct": 1.0536935411034603,
-    "impacto_venta_pct": 0.14907727653059547,
-    "sol_usd": 59.977947934554344
-   },
-   "objetivo_neto_pct": 0.004836179383310071,
-   "objetivo_neto_usd": 0.022897,
-   "movimiento_esperado_pct": 0.021766371113943528,
-   "senales": {
-    "volumen_creciente": false,
-    "momentum_favorable": false,
-    "compras_verificables": true,
-    "estructura_favorable": true,
-    "ruta_salida": true,
-    "movimiento_cubre_costos": true
-   },
-   "liq_entrada": 282023.9242,
-   "dev": "AXT4hVMF2wLxDLPWH4gL9LpEP7jdVn3BExjB93Xpx9Ez",
-   "dev_balance_entrada": 0,
-   "valor_pico": 4.6,
+   "valor_pico": 2.78,
    "trail_on": false
   }
  ],
@@ -1440,9 +1339,233 @@
    "ultimo_intento_ts": 1796861413.5250573,
    "closed_at": "2026-12-10T00:10:12.821153+00:00",
    "exit_reason": "tiempo máximo 5 min (8.0 min desde la entrada): cierre"
+  },
+  {
+   "id": "solana:J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump:1796891815",
+   "token": "TripleT",
+   "contract": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+   "chain": "solana",
+   "pool": "3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD",
+   "sector": "memecoin",
+   "narrativa": null,
+   "estrategia": "scalping_1m",
+   "clase": "B",
+   "establecida": false,
+   "opened_at": "2026-12-10T08:36:55.644574+00:00",
+   "ronda_apertura": 182,
+   "entry_price": 0.002423433033370082,
+   "entry_fill": 0.002423433033370082,
+   "size_usd": 4.6,
+   "cost_total": 4.734607249012614,
+   "qty": 0.0,
+   "qty_initial": 1898.133737,
+   "stop": 0.00236149652455823,
+   "stop_pct": 0.015000000000000124,
+   "objetivo": 0.0024532638316853476,
+   "tp1": 0.002426159583669068,
+   "horizonte_min": 5,
+   "peak": 0.002423433033370082,
+   "parcial": false,
+   "riesgo_usd": 0.20360724901261426,
+   "slip_in": 0.010563608152881017,
+   "slip_out": 0.015563608152881016,
+   "buy_tax": 0.0,
+   "sell_tax": 0.0,
+   "gas_in": 0.1346072490126137,
+   "gas_out": 0.012295419348635706,
+   "riesgo_venta": false,
+   "realized_pnl": -0.08072221121012912,
+   "last_price": 0.002423433033370082,
+   "motivo": "scalping: compras_verificables, estructura_favorable, ruta_salida, movimiento_cubre_costos",
+   "temporalidad": "scalping 1m · máximo 5 min",
+   "invalidacion": "cierre de vela de 1 min bajo 0.00236499 (mínimo de las últimas 5 velas de 1 min)",
+   "rr_plan": 1.4510914075962353,
+   "guardian": "sin riesgos críticos",
+   "investigador": "pool creado hace 6935.9 h en pumpswap (solana); mcap $2,400,678, FDV $2,400,678 (FDV/mcap 1.0x) | alertas: 1",
+   "sentimiento": null,
+   "last_check_ts": 1796892008.792031,
+   "fallos_venta": 0,
+   "costos_pagados": 0.14720404087410774,
+   "ejec": true,
+   "categoria": "memecoin",
+   "modo": "papel",
+   "firma_compra": null,
+   "qty_raw": 0,
+   "decimales": 6,
+   "renta_ata_usd": 0.12231182966397798,
+   "puntaje": 76.5,
+   "desglose": {
+    "investigador": 19.0,
+    "grafico": 20.0,
+    "termometro": 7.5,
+    "termometro_neutro": true,
+    "liquidez_volumen": 30.0
+   },
+   "veredicto": "CLEARED",
+   "contra": [
+    "sin sitio web ni redes declaradas",
+    "figura en listas de DexScreener (boosts/trending): atención pagada o de mercado, no es un hecho sobre el proyecto"
+   ],
+   "guardian_flags": [],
+   "scalping": true,
+   "entrada_ref": 0.002397458400566731,
+   "max_hold_min": 5,
+   "inval_px": 0.00236149652455823,
+   "costos_previos": {
+    "qty_raw": 2063244463,
+    "usdc_in": 5.0,
+    "usdc_back_inmediato": 4.93994,
+    "costo_mercado_usd": 0.06006,
+    "comision_red_usd": 0.0005997794793455434,
+    "priority_fee_usd": 0.02399117917382174,
+    "renta_cuenta_token_usd": 0.12231182966397798,
+    "costos_totales_usd": 0.08465095865316728,
+    "costos_totales_pct": 0.016930191730633457,
+    "impacto_compra_pct": 1.0536935411034603,
+    "impacto_venta_pct": 0.14907727653059547,
+    "sol_usd": 59.977947934554344
+   },
+   "objetivo_neto_pct": 0.004836179383310071,
+   "objetivo_neto_usd": 0.022897,
+   "movimiento_esperado_pct": 0.021766371113943528,
+   "senales": {
+    "volumen_creciente": false,
+    "momentum_favorable": false,
+    "compras_verificables": true,
+    "estructura_favorable": true,
+    "ruta_salida": true,
+    "movimiento_cubre_costos": true
+   },
+   "liq_entrada": 282023.9242,
+   "dev": "AXT4hVMF2wLxDLPWH4gL9LpEP7jdVn3BExjB93Xpx9Ez",
+   "dev_balance_entrada": 0,
+   "valor_pico": 4.6,
+   "trail_on": false,
+   "liq_actual": 280371.66,
+   "valor_actual": 4.54417,
+   "pnl_pct": -0.01698574653980906,
+   "pnl_neto_usd": -0.0804208386972709,
+   "ultimo_intento_ts": 1796892014.648802,
+   "closed_at": "2026-12-10T08:40:08.792031+00:00",
+   "exit_reason": "stop pre-compra -1.5%: P&L neto -1.70%"
+  },
+  {
+   "id": "solana:CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump:1796891815",
+   "token": "RUMORS",
+   "contract": "CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump",
+   "chain": "solana",
+   "pool": "FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb",
+   "sector": "memecoin",
+   "narrativa": null,
+   "estrategia": "scalping_1m",
+   "clase": "B",
+   "establecida": false,
+   "opened_at": "2026-12-10T08:36:55.644574+00:00",
+   "ronda_apertura": 182,
+   "entry_price": 2.3546785597865407e-05,
+   "entry_fill": 2.3546785597865407e-05,
+   "size_usd": 3.33,
+   "cost_total": 3.464765875520077,
+   "qty": 0.0,
+   "qty_initial": 141420.576756,
+   "stop": 2.2111883141297894e-05,
+   "stop_pct": 0.050000000000000044,
+   "objetivo": 2.4117555437842563e-05,
+   "tp1": 2.3716597256186946e-05,
+   "horizonte_min": 5,
+   "peak": 2.3546785597865407e-05,
+   "parcial": false,
+   "riesgo_usd": 0.3012658755200772,
+   "slip_in": 0.011359679259144639,
+   "slip_out": 0.01635967925914464,
+   "buy_tax": 0.0,
+   "sell_tax": 0.0,
+   "gas_in": 0.13476587552007704,
+   "gas_out": 0.012309908757217918,
+   "riesgo_venta": false,
+   "realized_pnl": -0.15068697511556417,
+   "last_price": 2.3546785597865407e-05,
+   "motivo": "scalping: volumen_creciente, momentum_favorable, compras_verificables, estructura_favorable, ruta_salida, movimiento_cubre_costos",
+   "temporalidad": "scalping 1m · máximo 5 min",
+   "invalidacion": "cierre de vela de 1 min bajo 2.21488e-05 (mínimo de las últimas 5 velas de 1 min)",
+   "rr_plan": 0.68886736257354,
+   "guardian": "sin riesgos críticos (alertas: clusters_mod)",
+   "investigador": "pool creado hace 34.8 h en pumpswap (solana); mcap $22,639, FDV $22,639 (FDV/mcap 1.0x) | alertas: 1",
+   "sentimiento": null,
+   "last_check_ts": 1796892247.480622,
+   "fallos_venta": 0,
+   "costos_pagados": 0.1473429418784231,
+   "ejec": true,
+   "categoria": "memecoin",
+   "modo": "papel",
+   "firma_compra": null,
+   "qty_raw": 0,
+   "decimales": 6,
+   "renta_ata_usd": 0.12245596676285911,
+   "puntaje": 76.5,
+   "desglose": {
+    "investigador": 19.0,
+    "grafico": 30.0,
+    "termometro": 7.5,
+    "termometro_neutro": true,
+    "liquidez_volumen": 20.0
+   },
+   "veredicto": "CHALLENGED",
+   "contra": [
+    "sin sitio web ni redes declaradas",
+    "figura en listas de DexScreener (boosts/trending): atención pagada o de mercado, no es un hecho sobre el proyecto",
+    "2 wallets del top10 con porcentaje casi igual"
+   ],
+   "guardian_flags": [
+    "clusters_mod"
+   ],
+   "scalping": true,
+   "entrada_ref": 2.32756664645241e-05,
+   "max_hold_min": 5,
+   "inval_px": 2.2111883141297894e-05,
+   "costos_previos": {
+    "qty_raw": 212280127286,
+    "usdc_in": 5.0,
+    "usdc_back_inmediato": 4.86859,
+    "costo_mercado_usd": 0.1314099999999998,
+    "comision_red_usd": 0.0006004862832120117,
+    "priority_fee_usd": 0.024019451328480466,
+    "renta_cuenta_token_usd": 0.12245596676285911,
+    "costos_totales_usd": 0.1560299376116923,
+    "costos_totales_pct": 0.031205987522338458,
+    "impacto_compra_pct": 1.1653375847143914,
+    "impacto_venta_pct": 1.4801107015865769,
+    "sol_usd": 60.048628321201164
+   },
+   "objetivo_neto_pct": 0.0032373806063385434,
+   "objetivo_neto_usd": 0.011217,
+   "movimiento_esperado_pct": 0.034443368128677,
+   "senales": {
+    "volumen_creciente": true,
+    "momentum_favorable": true,
+    "compras_verificables": true,
+    "estructura_favorable": true,
+    "ruta_salida": true,
+    "movimiento_cubre_costos": true
+   },
+   "liq_entrada": 12163.6442,
+   "dev": "FR8JyXWmjUAf7RatNiVtXc4cUFKfJg79Tb6ZA66B2Npi",
+   "dev_balance_entrada": 0,
+   "valor_pico": 3.33,
+   "trail_on": false,
+   "liq_actual": 12010.39,
+   "valor_actual": 3.2042,
+   "pnl_pct": -0.043414136169260584,
+   "pnl_neto_usd": -0.150419817514436,
+   "ultimo_intento_ts": 1796892247.8590064,
+   "closed_at": "2026-12-10T08:44:07.480622+00:00",
+   "exit_reason": "tiempo máximo 5 min (7.2 min desde la entrada): cierre"
   }
  ],
- "cooldowns": {},
+ "cooldowns": {
+  "j8psdnp3qewkq2z1jjjfdmaqf7kcaijhr7gbr5kzpump": "2026-12-10T10:10:08.792031+00:00",
+  "cv8u678l71xav21rgrjnaxvxkhsxvsb99w8z1ncnpump": "2026-12-10T09:29:07.480622+00:00"
+ },
  "vetados": {
   "bqaxnga9h6aib8byztg4tre3v98ih3vijmcef568pump": {
    "hasta": "2026-12-10T09:30:02.905485+00:00",
@@ -1656,7 +1779,7 @@
   },
   "solana|7jhgjfwer6d7emjvpuhjdxprxsqk7tdz7bxvyhefpump": {
    "veces": 1,
-   "ult": 175
+   "ult": 183
   },
   "solana|bjl6ugrcegfc5jvtx7eprvqdcbertqntyvdafwyhetch": {
    "veces": 1,
@@ -1670,14 +1793,6 @@
    "veces": 1,
    "ult": 170
   },
-  "solana|7lkn7igaqf31suytvy7w4fannpej5uwkpxomkv1xpump": {
-   "veces": 1,
-   "ult": 158
-  },
-  "solana|hudh4nuqpme17lhurztyagstn7t7gatjs7cbbyys8pgw": {
-   "veces": 1,
-   "ult": 158
-  },
   "solana|x7x6vfzgrxuz3d2akbjuaordhl7595jf1bafz5dpump": {
    "veces": 1,
    "ult": 159
@@ -1687,8 +1802,8 @@
    "ult": 160
   },
   "solana|4cxjzymnof1p6exhxhv1twps2x47cuumlwtge18spump": {
-   "veces": 2,
-   "ult": 167
+   "veces": 1,
+   "ult": 183
   },
   "solana|dz9mq9nzkbccsugpfj3r1bs4wgqkmhbpivuniw8mbonk": {
    "veces": 1,
@@ -1751,8 +1866,8 @@
    "ult": 180
   },
   "solana|ai66lhzg9mczg1wkdawwqduvaxpnduuv8m3uyq5ppump": {
-   "veces": 1,
-   "ult": 180
+   "veces": 2,
+   "ult": 183
   },
   "solana|9gny5qxnft6tbeoj3zzjguqd7dcgizbvdajxwq3furda": {
    "veces": 1,
@@ -1773,14 +1888,18 @@
   "solana|63serntbma4om2p2qffu62ytzunqctxwbufh5rlhpump": {
    "veces": 1,
    "ult": 182
+  },
+  "solana|53kntbfacpy9dagauc4r5jdldpybvrr3hnxguqroewsf": {
+   "veces": 1,
+   "ult": 183
   }
  },
- "rounds": 182,
- "sin_operar": 115,
+ "rounds": 183,
+ "sin_operar": 0,
  "relax": 3,
- "consec_perdidas": 6,
+ "consec_perdidas": 8,
  "costos": {
-  "gas": 1.742669200023804,
+  "gas": 1.8908645874577654,
   "slippage": 0.0,
   "impuestos": 0.0
  },
@@ -2512,6 +2631,10 @@
   {
    "t": "2026-12-10 03:33:02",
    "equity": 15.5251
+  },
+  {
+   "t": "2026-12-10 03:40:08",
+   "equity": 15.1816
   }
  ],
  "cache_guardian": {
@@ -10452,6 +10575,96 @@
     "resumen": "mint authority activa ({'lampor…): puede imprimir supply; freeze authority activa ({'lampor…): puede congelar ventas; wallet no-LP con 23.3% del supply (> 20%); top 10 (sin LP) con 61.7% del supply (> 60%: riesgo alto); RugCheck score 82 > 60",
     "veredicto": "REJECTED"
    }
+  },
+  "solana:fwmtn6dcuuncy4ybfhry8agafntntftwzovgyk8syueq": {
+   "ts": 1796892008.792031,
+   "res": {
+    "resultado": "PASA",
+    "flags": [
+     {
+      "cod": "lp_libre",
+      "txt": "liquidez LP bloqueada solo 0%",
+      "sev": "mod"
+     },
+     {
+      "cod": "rugcheck_score_mod",
+      "txt": "RugCheck score 52",
+      "sev": "mod"
+     },
+     {
+      "cod": "rc_riesgo",
+      "txt": "RugCheck: Large Amount of LP Unlocked (100.00%)",
+      "sev": "mod"
+     }
+    ],
+    "vetos": [],
+    "fuentes": [
+     "RugCheck"
+    ],
+    "notas": [],
+    "riesgo_venta": false,
+    "buy_tax": 0.0,
+    "sell_tax": 0.0,
+    "evidencia": {
+     "mayor_wallet_no_lp_pct": 1.25,
+     "insiders_pct": 0,
+     "cluster_wallets_iguales": 1,
+     "lp_bloqueada_pct": 0,
+     "holders": 181,
+     "top10_no_lp_pct": 5.97,
+     "rugcheck_score": 52,
+     "dev": "D5PXC8kC3K2jZGRyf7SgXugNUDcMMeKPtcoVsbRUZTBb",
+     "dev_balance": 0,
+     "liquidez_total": 24229.63769217386
+    },
+    "resumen": "sin riesgos críticos (alertas: lp_libre, rugcheck_score_mod, rc_riesgo)",
+    "veredicto": "CHALLENGED"
+   }
+  },
+  "solana:53kntbfacpy9dagauc4r5jdldpybvrr3hnxguqroewsf": {
+   "ts": 1796892247.480622,
+   "res": {
+    "resultado": "PASA",
+    "flags": [
+     {
+      "cod": "lp_libre",
+      "txt": "liquidez LP bloqueada solo 0%",
+      "sev": "mod"
+     },
+     {
+      "cod": "rugcheck_score_mod",
+      "txt": "RugCheck score 55",
+      "sev": "mod"
+     },
+     {
+      "cod": "rc_riesgo",
+      "txt": "RugCheck: Large Amount of LP Unlocked (100.00%)",
+      "sev": "mod"
+     }
+    ],
+    "vetos": [],
+    "fuentes": [
+     "RugCheck"
+    ],
+    "notas": [],
+    "riesgo_venta": false,
+    "buy_tax": 0.0,
+    "sell_tax": 0.0,
+    "evidencia": {
+     "mayor_wallet_no_lp_pct": 4.72,
+     "insiders_pct": 0,
+     "cluster_wallets_iguales": 1,
+     "lp_bloqueada_pct": 0,
+     "holders": 153,
+     "top10_no_lp_pct": 8.78,
+     "rugcheck_score": 55,
+     "dev": "9uGYxRjvwzP5nnpdWky5qHpiS8FhC72N8nEjAuRj1f28",
+     "dev_balance": 884989662631708,
+     "liquidez_total": 1.0279647494041375
+    },
+    "resumen": "sin riesgos críticos (alertas: lp_libre, rugcheck_score_mod, rc_riesgo)",
+    "veredicto": "CHALLENGED"
+   }
   }
  },
  "cache_inv": {
@@ -10732,8 +10945,28 @@
    }
   },
   "solana:6gmafsys4gk3fdao5fzzysqppzawsa4rujhacpmpungx": {
-   "ts": 1796870186.108357,
-   "info": null
+   "ts": 1796892247.480622,
+   "info": {
+    "imageUrl": "https://cdn.dexscreener.com/cms/images/bJ1wrZe7IYIknT9a?width=800&height=800&quality=95&format=auto",
+    "header": "https://cdn.dexscreener.com/cms/images/xs4xvIESQllaMzR-?width=1500&height=500&quality=95&format=auto",
+    "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx?timestamp=1796892300000",
+    "websites": [
+     {
+      "url": "https://www.stonkfun.xyz/",
+      "label": "Website"
+     }
+    ],
+    "socials": [
+     {
+      "url": "https://x.com/LaunchOnSF",
+      "type": "twitter"
+     },
+     {
+      "url": "https://t.me/StonkFunXyz",
+      "type": "telegram"
+     }
+    ]
+   }
   },
   "solana:2j5sas7xy776qcbpypqbzjyqsatkifgrwjferthnw2zm": {
    "ts": 1796872259.151075,
@@ -11049,89 +11282,26 @@
      }
     ]
    }
+  },
+  "solana:53kntbfacpy9dagauc4r5jdldpybvrr3hnxguqroewsf": {
+   "ts": 1796892247.480622,
+   "info": {}
   }
  },
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.8038762472434946,
+ "reserva_usd": 1.7991691325916501,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.04516845405401604,
+ "drawdown_actual": 0.06629491310382296,
  "pausa": null,
  "regimen": {
   "nombre": "alta_volatilidad",
-  "detalle": "BTC 24h -0.3%, 1h -0.6%, rango 24h 6.0%, amplitud 71% suben"
+  "detalle": "BTC 24h -0.3%, 1h -0.6%, rango 24h 6.0%, amplitud 70% suben"
  },
  "wallets": {
-  "pend": [
-   {
-    "token": "AU79",
-    "cadena": "solana",
-    "contrato": "DXsX4RjV6NZHNBMH9H8RwrH7TFP7kWEsJLRz5xUNtkXt",
-    "pool": "4hNG2KyBuCD2k8vi8ddYZEev4HTWwd67BZJurJ2tCStq",
-    "wallet": "2KWm3fv5Wrq5FQrA3nYyctNYNtPhGmppqNmPYRWeF8dk",
-    "compra_usd": 1686.22,
-    "tx": "4XGFBx6BfW6e4t94vHMP5vNh2Zt5717APjXN5dsFbNGbuyBrEWm1kYWnAowq8G2stfA9Pe78DJDcxKotKe1HkgjL",
-    "hist": {
-     "pools": 1,
-     "round_trips": 0,
-     "pnl_obs": 0,
-     "ganadores": 0,
-     "verificable": false
-    },
-    "t_sig": 1796891479.0,
-    "t_vista": 1796891582.200418,
-    "px_sig": 4.146887427531959e-05,
-    "liq_sig": 89553.3405,
-    "vol5_sig": 81413.566943794,
-    "verificable": false
-   },
-   {
-    "token": "Pablo ",
-    "cadena": "solana",
-    "contrato": "8BFk6EUKqHwiJHeRt1HnddfhRpzW4QT9JaAFyEiPpump",
-    "pool": "6u4oF9dZ8WRYi7yvApQozunKLGjY9Z5nx5Zuxe7NhPyL",
-    "wallet": "CAPn1yH4oSywsxGU456jfgTrSSUidf9jgeAnHceNUJdw",
-    "compra_usd": 883.2,
-    "tx": "4ibwiDjktNrhbEnn8pJd9JUVcmTsi8qyqpmT1FktYVSZQQhSiUhgbFnkFAmPexdsRaLQyqmbLVkMFipVrJNib7Zs",
-    "hist": {
-     "pools": 1,
-     "round_trips": 0,
-     "pnl_obs": 0,
-     "ganadores": 0,
-     "verificable": false
-    },
-    "t_sig": 1796891532.0,
-    "t_vista": 1796891582.200418,
-    "px_sig": 2.3245124012228047e-05,
-    "liq_sig": 10370.03,
-    "vol5_sig": 21012.98,
-    "verificable": false
-   },
-   {
-    "token": "Jesus",
-    "cadena": "solana",
-    "contrato": "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump",
-    "pool": "6QBZTrQjWFe5o57yVivdHbjizXoWRV4pw5nZ9iCSgBby",
-    "wallet": "kEFiAX3jo5NmemysQov342TZ9mGh6yp92GDRjhA8XDf",
-    "compra_usd": 145.48,
-    "tx": "25A7TEJsEXfyjgTVwEUSEVazWymsKfZZFJj6mh3LjyJbV8gcbPjYE149x3ZGC5tWx9uM99aGbvJhuG6G54YhKMkH",
-    "hist": {
-     "pools": 17,
-     "round_trips": 14,
-     "pnl_obs": 3100.22,
-     "ganadores": 10,
-     "verificable": true
-    },
-    "t_sig": 1796891269.0,
-    "t_vista": 1796891582.200418,
-    "px_sig": 0.00011722996473066153,
-    "liq_sig": 29867.38,
-    "vol5_sig": 1077.78,
-    "verificable": true
-   }
-  ],
+  "pend": [],
   "sombra": [
    {
     "k": "solana:A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
@@ -11479,6 +11649,30 @@
     "net": "solana",
     "pool": "FV7dYygZZS9vKmZxSeCqUrNNkUXBBCurWaQM2rTqgSNc",
     "liq": 54232.6903,
+    "cadena": "solana"
+   },
+   {
+    "k": "solana:6u4oF9dZ8WRYi7yvApQozunKLGjY9Z5nx5Zuxe7NhPyL",
+    "t": 1796892008.792031,
+    "px": 2.433423895368684e-05,
+    "ver": false,
+    "token": "Pablo ",
+    "wallet": "CAPn1yH4oSywsxGU456jfgTrSSUidf9jgeAnHceNUJdw",
+    "net": "solana",
+    "pool": "6u4oF9dZ8WRYi7yvApQozunKLGjY9Z5nx5Zuxe7NhPyL",
+    "liq": 10311.2421,
+    "cadena": "solana"
+   },
+   {
+    "k": "solana:6QBZTrQjWFe5o57yVivdHbjizXoWRV4pw5nZ9iCSgBby",
+    "t": 1796892008.792031,
+    "px": 0.000117681646636799,
+    "ver": true,
+    "token": "Jesus",
+    "wallet": "kEFiAX3jo5NmemysQov342TZ9mGh6yp92GDRjhA8XDf",
+    "net": "solana",
+    "pool": "6QBZTrQjWFe5o57yVivdHbjizXoWRV4pw5nZ9iCSgBby",
+    "liq": 29722.5407,
     "cadena": "solana"
    }
   ],
@@ -11887,15 +12081,6 @@
  },
  "razones_hist": [
   {
-   "vetado": 13,
-   "liquidez": 53,
-   "mcap": 5,
-   "volumen": 1,
-   "sin_precio": 1,
-   "veto:clusters": 1,
-   "tiempo_agotado": 1
-  },
-  {
    "vetado": 12,
    "liquidez": 51,
    "mcap": 7,
@@ -11912,28 +12097,36 @@
    "sin_precio": 1,
    "veto:mint": 1,
    "tiempo_agotado": 1
+  },
+  {
+   "vetado": 2,
+   "cooldown": 1,
+   "en_cartera": 1,
+   "liquidez": 20,
+   "mcap": 1,
+   "volumen": 1
   }
  ],
- "equity": 15.525103824209747,
- "last_round": "2026-12-10T08:33:02.200418+00:00",
- "ultima_ronda_procesada": 182,
+ "equity": 15.181597714070481,
+ "last_round": "2026-12-10T08:40:08.792031+00:00",
+ "ultima_ronda_procesada": 183,
  "regimen_actual": {
   "nombre": "alta_volatilidad",
-  "detalle": "BTC 24h -0.3%, 1h -0.6%, rango 24h 6.0%, amplitud 71% suben"
+  "detalle": "BTC 24h -0.3%, 1h -0.6%, rango 24h 6.0%, amplitud 70% suben"
  },
  "ejecutor": {
   "dia": "2026-12-10",
-  "operaciones": 2,
-  "realizado_usd": 0.0,
-  "comisiones_usd": 0.26937312453269074,
+  "operaciones": 5,
+  "realizado_usd": -0.2314091863256933,
+  "comisiones_usd": 0.41696913153579684,
   "fallidas": 0
  },
  "_ult_cuadre": [
   "2026-12-10",
-  0.0,
+  -0.0807,
+  3,
   0,
-  0,
-  0
+  1
  ],
  "ordenes": {
   "C-R34-CV8u678L71": {
@@ -12096,17 +12289,38 @@
    "token": "TripleT",
    "firma": null,
    "ts": 1796891871.5033746
+  },
+  "V-R183-1796891815-J8PSdNP3Qe-100-i1": {
+   "estado": "EJECUTADA",
+   "lado": "VENTA",
+   "token": "TripleT",
+   "firma": null,
+   "ts": 1796892014.6487908
+  },
+  "V-R183-1796891815-CV8u678L71-100-i1": {
+   "estado": "EJECUTADA",
+   "lado": "VENTA",
+   "token": "RUMORS",
+   "firma": null,
+   "ts": 1796892247.8589897
+  },
+  "C-R183-A5uLjxNRJE": {
+   "estado": "EJECUTADA",
+   "lado": "COMPRA",
+   "token": "QEPE",
+   "firma": null,
+   "ts": 1796892327.1938832
   }
  },
  "costos_detalle": {
-  "comision_red_usd": 0.009925512325170834,
-  "priority_fee_usd": 0.21998421226941384,
+  "comision_red_usd": 0.011423737286723775,
+  "priority_fee_usd": 0.24454314483659542,
   "slippage_usd": 0.0,
-  "price_impact_usd": 0.5780920799076112,
-  "apertura_cuenta_token_usd": 1.5127594754292193,
-  "renta_recuperada_usd": 1.2679916790023822,
-  "total_entrada_usd": 2.0542172854446465,
-  "total_salida_usd": -1.0014476845156135
+  "price_impact_usd": 0.6135879208855727,
+  "apertura_cuenta_token_usd": 1.6348977053344462,
+  "renta_recuperada_usd": 1.5127594754292193,
+  "total_entrada_usd": 2.2038799331722747,
+  "total_salida_usd": -1.2121869002581558
  },
  "operadas": {
   "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump": {
@@ -12129,9 +12343,9 @@
    "token": "TripleT",
    "categoria": "memecoin",
    "compras": 3,
-   "ventas": 2,
+   "ventas": 3,
    "comprado_usd": 12.56,
-   "vendido_usd": 7.94939
+   "vendido_usd": 12.49356
   },
   "nHNRQxyPyqb5DJrKgV9e3rkgqUgZ2wW1iqm3tkMaFDJ": {
    "token": "JOSE",
@@ -12177,16 +12391,24 @@
    "token": "RUMORS",
    "categoria": "memecoin",
    "compras": 1,
-   "ventas": 0,
+   "ventas": 1,
    "comprado_usd": 3.33,
+   "vendido_usd": 3.2042
+  },
+  "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL": {
+   "token": "QEPE",
+   "categoria": "desconocida",
+   "compras": 1,
+   "ventas": 0,
+   "comprado_usd": 2.78,
    "vendido_usd": 0.0
   }
  },
- "ultima_entrada_ts": 1796891815.644574,
+ "ultima_entrada_ts": 1796892247.480622,
  "bucle_diag": {
   "ciclos": 1,
   "busquedas_entradas": 1,
   "error": null,
-  "hora_lima": "2026-12-10 03:38:48"
+  "hora_lima": "2026-12-10 03:46:13"
  }
 }
