@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 19:37 (hora de Lima) · ronda 73 · última ronda procesada 73
+Última ejecución: 2026-12-09 19:41 (hora de Lima) · ronda 74 · última ronda procesada 74
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.574** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.576** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.853
+- Reserva SOL: 0.03 SOL ≈ $1.855
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $+0.000
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.076 (SOL $62.07 → $61.76)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,26 +66,21 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 47, desconocida 18, consolidado 2, ia 2, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 83, desconocida 22, consolidado 6, ia 3, defi 1
 
 ## Candidatos de la ronda
-Punch(solana), JOSE(solana)
+Fartcoin(solana), AU79(solana)
 
 ## Veredictos del Guardián
-- Punch: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- JOSE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- LDR: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- NAUGHTY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- CATE: **CLEARED** — sin riesgos críticos
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- LDR: **NO TRADE** — datos en conflicto: Jupiter $0.000145718 vs DEX $0.000168196 (13%)
-- Punch: **DEVUELTO** — máximo 20 operaciones/día alcanzado
+Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3151
-- mcap: 261
-- volumen: 204
+- liquidez: 3214
+- mcap: 266
+- volumen: 208
 - scalping:sin_velas_1m: 107
 - scalping:volumen: 39
 - actividad: 24
