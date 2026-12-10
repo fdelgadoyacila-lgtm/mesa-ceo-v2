@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 02:55 (hora de Lima) · ronda 173 · última ronda procesada 173
+Última ejecución: 2026-12-10 02:59 (hora de Lima) · ronda 174 · última ronda procesada 174
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.541** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.538** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.820
+- Reserva SOL: 0.03 SOL ≈ $1.816
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -19,6 +19,7 @@
 - Total realizado: **$+0.583** · no realizado: **$+0.000**
 - Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ $10
 - Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 19:02:10 (Lima)
+- Último intento forzado: ninguno todavía
 - Drawdown máx: 4.8% · actual 4.4%
 - Operaciones cerradas: 10 · ganadoras 3 · perdedoras 7 · órdenes fallidas/expiradas 1
 
@@ -35,7 +36,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.342 (SOL $62.07 → $60.66)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.344 (SOL $62.07 → $60.65)
 
 ## Posiciones abiertas
 Ninguna.
@@ -67,31 +68,34 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 36, desconocida 11, consolidado 3
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 90, desconocida 18, consolidado 5, defi 5
 
 ## Candidatos de la ronda
-QEPE(solana), USELESS(solana)
+AU79(solana), OPCAT(solana)
 
 ## Veredictos del Guardián
-- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
-- TripleT: **CLEARED** — sin riesgos críticos
-- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Fartcoin: **CLEARED** — sin riesgos críticos
+- AU79: **REJECTED** — solo 94 holders (< 100)
+- OPCAT: **CLEARED** — sin riesgos críticos
+- JOSE: **CLEARED** — sin riesgos críticos
+- mihao: **CLEARED** — sin riesgos críticos
+- baton: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- SPCX: **REJECTED** — mint authority activa ({'lampor…): puede imprimir supply; freeze authority activa ({'lampor…): puede congelar ventas; RugCheck score 81 > 60
+- ZOGE: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1576
-- mcap: 157
-- volumen: 127
-- sin_precio: 23
+- liquidez: 1646
+- mcap: 162
+- volumen: 129
+- sin_precio: 24
 - veto:concentracion: 9
 - scalping:sin_velas_1m: 6
 - veto:clusters: 4
 - actividad: 3
-- veto:lp_libre: 2
+- veto:lp_libre: 3
 - scalping:volumen: 2
 - veto:clusters_mod: 1
 - scalping:no_cubre_costos: 1
+- veto:mint: 1
