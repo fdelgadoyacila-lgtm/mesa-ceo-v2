@@ -389,6 +389,24 @@
    "cerrada": "2026-12-10T11:20:10.755865+00:00",
    "valor_salida_usd": 4.850879,
    "pnl_usd": -0.14912100000000006
+  },
+  "solana:6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump:1796902501": {
+   "token": "cap",
+   "mint": "FF8Mcrt4mc8t3QK5cAqwXEcZPxxh4DPfqZPcbFXKpump",
+   "monto_usd": 3.53,
+   "qty_raw": 3813257464854,
+   "abierta": "2026-12-10T11:36:15.874425+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
+  },
+  "solana:Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk:1796902501": {
+   "token": "JOB",
+   "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+   "monto_usd": 3.47,
+   "qty_raw": 1006277896,
+   "abierta": "2026-12-10T11:36:38.310294+00:00",
+   "cerrada": null,
+   "valor_salida_usd": null
   }
  }
 }
