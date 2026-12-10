@@ -295,6 +295,16 @@
    "monto_usd": 4.26,
    "qty_raw": 263728187,
    "abierta": "2026-12-10T10:09:50.482717+00:00",
+   "cerrada": "2026-12-10T10:15:13.425070+00:00",
+   "valor_salida_usd": 4.158003,
+   "pnl_usd": -0.1019969999999999
+  },
+  "solana:DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP:1796897713": {
+   "token": "UBF",
+   "mint": "GqnGXHfVyQWvCSEmqzAEMyHe8XdPmYJzNMxCYcqFpump",
+   "monto_usd": 4.24,
+   "qty_raw": 2101271247844,
+   "abierta": "2026-12-10T10:16:49.547381+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
