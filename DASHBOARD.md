@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 02:42 (hora de Lima) · ronda 170 · última ronda procesada 170
+Última ejecución: 2026-12-10 02:47 (hora de Lima) · ronda 171 · última ronda procesada 171
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -11,7 +11,7 @@
 ## Capital (tope total $15 incluida la reserva de SOL)
 - **Capital total (patrimonio): $15.541** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.819
+- Reserva SOL: 0.03 SOL ≈ $1.820
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -35,7 +35,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.333 (SOL $62.07 → $60.69)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.333 (SOL $62.07 → $60.70)
 
 ## Posiciones abiertas
 Ninguna.
@@ -67,27 +67,23 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 72, desconocida 22, consolidado 5, ia 4, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 28, desconocida 8
 
 ## Candidatos de la ronda
-satoshipad(solana), VINE(solana)
+satoship(solana)
 
 ## Veredictos del Guardián
-- satoshipad: **CLEARED** — sin riesgos críticos
-- VINE: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
-- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- OPCAT: **CLEARED** — sin riesgos críticos
-- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- satoship: **REJECTED** — wallet no-LP con 80.0% del supply (> 20%); top 10 (sin LP) con 87.4% del supply (> 60%: riesgo alto)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1480
+- liquidez: 1515
 - mcap: 148
 - volumen: 125
 - sin_precio: 22
-- veto:concentracion: 8
+- veto:concentracion: 9
 - scalping:sin_velas_1m: 6
 - veto:clusters: 4
 - actividad: 3
