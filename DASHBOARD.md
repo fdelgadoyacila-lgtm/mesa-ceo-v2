@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 21:05 (hora de Lima) · ronda 94 · última ronda procesada 94
+Última ejecución: 2026-12-09 21:10 (hora de Lima) · ronda 95 · última ronda procesada 95
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.539** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.544** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.818
+- Reserva SOL: 0.03 SOL ≈ $1.823
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.347 (SOL $62.07 → $60.64)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.325 (SOL $62.07 → $60.73)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,10 +66,10 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 38, desconocida 5, ia 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 65, desconocida 17, consolidado 4, gaming 1
 
 ## Candidatos de la ronda
-AU79(solana), Buttcoin(solana)
+梁杰财(solana), QEPE(solana)
 
 ## Veredictos del Guardián
 Sin revisiones esta ronda.
@@ -78,9 +78,9 @@ Sin revisiones esta ronda.
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 4098
-- mcap: 357
-- volumen: 246
+- liquidez: 4131
+- mcap: 363
+- volumen: 249
 - scalping:sin_velas_1m: 109
 - actividad: 44
 - scalping:volumen: 40
