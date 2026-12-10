@@ -6380,3 +6380,5 @@
 {"hora": "2026-12-10T09:01:04.321981+00:00", "estado": "sombra_resuelta", "wallet": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp", "token": "USELESS", "verificable": true, "res": "timeout", "r_reglas": -0.19}
 {"hora": "2026-12-10T09:01:04.321981+00:00", "estado": "sombra_resuelta", "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7", "token": "OPCAT", "verificable": false, "res": "timeout", "r_reglas": -0.18}
 {"hora": "2026-12-10T09:01:04.321981+00:00", "estado": "sombra_resuelta", "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51", "token": "mihao", "verificable": false, "res": "timeout", "r_reglas": -0.34}
+{"hora": "2026-12-10T09:08:05.905756+00:00", "estado": "sombra_resuelta", "wallet": "Fgej4SPuW282TdrQRfizRHAeRasNqCtAWZizL3jDqMdS", "token": "QEPE", "verificable": true, "res": "timeout", "r_reglas": 0.68}
+{"hora": "2026-12-10T09:08:05.905756+00:00", "estado": "sombra_resuelta", "wallet": "HM293dDjKf1qX2txWXhr4Jx7ufK18eTRAk6fYRWw3JaM", "token": "Pois", "verificable": false, "res": "timeout", "r_reglas": -0.01}

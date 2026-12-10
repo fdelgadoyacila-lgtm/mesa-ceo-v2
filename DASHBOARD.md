@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 04:07 (hora de Lima) · ronda 186 · última ronda procesada 186
+Última ejecución: 2026-12-10 04:13 (hora de Lima) · ronda 187 · última ronda procesada 187
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,45 +9,47 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $14.626** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
-- USDC disponible: $4.067
-- Reserva SOL: 0.03 SOL ≈ $1.788
-- Posiciones (valor conservador): $8.771
+- **Capital total (patrimonio): $14.139** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- USDC disponible: $3.866
+- Reserva SOL: 0.03 SOL ≈ $1.787
+- Posiciones (valor conservador): $8.485
 
 ## P&L y riesgo
-- Hoy: realizado $-0.406 · operaciones 14 (sin límite diario) · fallidas 0
-- Total realizado: **$+0.177** · no realizado: **$-0.477**
+- Hoy: realizado $-0.898 · operaciones 18 (sin límite diario) · fallidas 0
+- Total realizado: **$-0.314** · no realizado: **$-0.472**
 - Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ $10
-- Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 04:04:46 (Lima)
-- Bucle del job: 2026-12-10 04:07:12 · 1 revisiones · 1 búsquedas de entradas · error: ninguno
+- Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 04:11:25 (Lima)
+- Bucle del job: 2026-12-10 04:13:29 · 1 revisiones · 1 búsquedas de entradas · error: ninguno
 - Último intento forzado: ninguno todavía
-- Drawdown máx: 8.6% · actual 8.6%
-- Operaciones cerradas: 16 · ganadoras 4 · perdedoras 12 · órdenes fallidas/expiradas 1
+- Drawdown máx: 10.1% · actual 10.1%
+- Operaciones cerradas: 18 · ganadoras 4 · perdedoras 14 · órdenes fallidas/expiradas 1
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
 | Concepto | USD |
 |---|---|
-| Comisión de red | 0.01530 |
-| Priority fee | 0.30656 |
+| Comisión de red | 0.01708 |
+| Priority fee | 0.35061 |
 | Slippage (medido; en papel = 0, no existe fill real) | 0.00000 |
-| Price impact (ya incluido en la cotización) | 0.78290 |
-| Apertura de cuenta de token (renta) | 2.24246 |
-| Renta recuperada al cerrar cuenta | 1.99944 |
-| **Total entrada** | 2.94679 |
-| **Total salida** | -1.59901 |
+| Price impact (ya incluido en la cotización) | 0.93695 |
+| Apertura de cuenta de token (renta) | 2.48569 |
+| Renta recuperada al cerrar cuenta | 2.24246 |
+| **Total entrada** | 3.30086 |
+| **Total salida** | -1.75298 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (16 cerradas): $-17.583 · mantener SOL (sobre $15): $-0.603 (SOL $62.07 → $59.58)
+- Compra al azar (18 cerradas): $-22.180 · mantener SOL (sobre $15): $+0.000
 
 ## Posiciones abiertas
 | Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| GROKAMI | 4.654 | 0.000 | +0.00% | 2.4 min | 5 min | 7.86175e-05 (-4.8%) | 0.0260 | $20,247 | ok |
-| Punch | 4.594 | 0.000 | +0.00% | 2.4 min | 5 min | 0.000387862 (-1.5%) | 0.0558 | $128,763 | ok |
+| JOSE | 4.514 | 0.000 | +0.00% | 2.1 min | 5 min | 2.29968e-05 (-3.2%) | 0.2191 | $10,836 | ok |
+| Fartcoin | 4.444 | 0.000 | +0.00% | 2.1 min | 5 min | 0.0570218 (-1.5%) | 0.0891 | $3,637,618 | ok |
 
 ## Operaciones cerradas (scalping) — P&L neto tras costos y duración
 | Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo |
 |---|---|---|---|---|---|---|---|
+| Punch | 04:04:46 | 04:08:05 | 3.3 min | -0.1217 | 0.1462 | stop pre-compra -1.5%: P&L neto -2.64% | PAPEL (fill simulado con cotización real de Jupiter) |
+| GROKAMI | 04:04:46 | 04:08:05 | 3.3 min | -0.3700 | 0.1330 | stop pre-compra: precio ejecutable 7.6181e-05 <= stop 7.86175e-05 | PAPEL (fill simulado con cotización real de Jupiter) |
 | PINO | 03:57:55 | 04:04:46 | 6.9 min | +0.0173 | 0.1462 | tiempo máximo 5 min (6.9 min desde la entrada): cierre | PAPEL (fill simulado con cotización real de Jupiter) |
 | CATE | 03:57:55 | 04:04:46 | 6.9 min | -0.0335 | 0.1260 | tiempo máximo 5 min (6.9 min desde la entrada): cierre | PAPEL (fill simulado con cotización real de Jupiter) |
 | mihao | 03:50:53 | 03:57:55 | 7.0 min | -0.0693 | 0.1309 | tiempo máximo 5 min (7.0 min desde la entrada): cierre | PAPEL (fill simulado con cotización real de Jupiter) |
@@ -66,24 +68,25 @@
 | mihao | 16:58:25 | 17:06:25 | 8.0 min | -0.0421 | 0.1363 | tiempo máximo 5 min (8.0 min desde la entrada): cierre | PAPEL (fill simulado con cotización real de Jupiter) |
 
 ## Criptomonedas operadas y capital invertido
-- **Capital invertido ahora: $9.248** en 2 posición(es) · disponible en USDC: $4.067
+- **Capital invertido ahora: $8.958** en 2 posición(es) · disponible en USDC: $3.866
 | Token | Categoría | Compras | Ventas | Comprado $ | Vendido $ |
 |---|---|---|---|---|---|
 | TripleT (`J8PSdN…`) | memecoin | 3 | 3 | 12.560 | 12.494 |
 | CATE (`Ai66LH…`) | memecoin | 2 | 2 | 9.340 | 9.287 |
 | mihao (`4CxjZy…`) | memecoin | 2 | 2 | 9.060 | 8.968 |
+| JOSE (`nHNRQx…`) | desconocida | 2 | 1 | 9.040 | 5.416 |
 | TWO (`7jHGjf…`) | memecoin | 2 | 2 | 8.780 | 9.087 |
 | VINE (`6AJcP7…`) | memecoin | 1 | 1 | 4.720 | 4.676 |
-| JOSE (`nHNRQx…`) | desconocida | 1 | 1 | 4.660 | 5.416 |
 | STONK (`6GmAFS…`) | desconocida | 1 | 1 | 4.580 | 4.587 |
-| GROKAMI (`AUpmNm…`) | ia | 1 | 0 | 4.530 | 0.000 |
-| Punch (`NV2RYH…`) | memecoin | 1 | 0 | 4.460 | 0.000 |
+| GROKAMI (`AUpmNm…`) | ia | 1 | 1 | 4.530 | 4.171 |
+| Punch (`NV2RYH…`) | memecoin | 1 | 1 | 4.460 | 4.363 |
+| Fartcoin (`9BB6NF…`) | memecoin | 1 | 0 | 4.310 | 0.000 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | RUMORS (`CV8u67…`) | memecoin | 1 | 1 | 3.330 | 3.204 |
 | PINO (`6d9fD5…`) | memecoin | 1 | 1 | 3.280 | 3.322 |
 | QEPE (`A5uLjx…`) | desconocida | 1 | 1 | 2.780 | 2.704 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 94, desconocida 29, consolidado 6, ia 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 91, desconocida 24, consolidado 5
 
 ## Candidatos de la ronda
 ninguno
@@ -92,13 +95,13 @@ ninguno
 Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- GROKAMI: **COMPRA $4.53 (papel)** — puntaje 74.8
-- Punch: **COMPRA $4.46 (papel)** — puntaje 76.5
+- JOSE: **COMPRA $4.38 (papel)** — puntaje 70.9
+- Fartcoin: **COMPRA $4.31 (papel)** — puntaje 62.5
 
 ## Rechazos de hoy por motivo
-- liquidez: 2098
-- mcap: 208
-- volumen: 168
+- liquidez: 2133
+- mcap: 213
+- volumen: 169
 - sin_precio: 34
 - veto:concentracion: 10
 - scalping:sin_velas_1m: 6
@@ -112,7 +115,9 @@ Sin revisiones esta ronda.
 - veto:sin_ventas: 1
 
 ## Alertas de la ronda
-- **VENTA EJECUTADA (papel)** — CATE `Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump` · recibido neto $4.6298 · P&L neto $-0.0335 · motivo: tiempo máximo 5 min (6.9 min desde la entrada): cierre
-- **VENTA EJECUTADA (papel)** — PINO `6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump` · recibido neto $3.4310 · P&L neto $+0.0173 · motivo: tiempo máximo 5 min (6.9 min desde la entrada): cierre
-- **COMPRA EJECUTADA (papel)** — GROKAMI `AUpmNmDVaBs5LZSef978pMwLmWSDXXjcxH23cC9kpump` · $4.53 USDC · 54757.016525 tokens · costos $0.1241 · puntaje 74.8 · Guardián CLEARED · categoría ia
-- **COMPRA EJECUTADA (papel)** — Punch `NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump` · $4.46 USDC · 11247.254118 tokens · costos $0.1337 · puntaje 76.5 · Guardián CHALLENGED · categoría memecoin
+- **VENTA EJECUTADA (papel)** — GROKAMI `AUpmNmDVaBs5LZSef978pMwLmWSDXXjcxH23cC9kpump` · recibido neto $4.2841 · P&L neto $-0.3700 · motivo: stop pre-compra: precio ejecutable 7.6181e-05 <= stop 7.86175e-05
+- **STOP** — GROKAMI: stop pre-compra: precio ejecutable 7.6181e-05 <= stop 7.86175e-05 · P&L neto $-0.370
+- **VENTA EJECUTADA (papel)** — Punch `NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump` · recibido neto $4.4720 · P&L neto $-0.1217 · motivo: stop pre-compra -1.5%: P&L neto -2.64%
+- **STOP** — Punch: stop pre-compra -1.5%: P&L neto -2.64% · P&L neto $-0.122
+- **COMPRA EJECUTADA (papel)** — JOSE `nHNRQxyPyqb5DJrKgV9e3rkgqUgZ2wW1iqm3tkMaFDJ` · $4.38 USDC · 181065.100695 tokens · costos $0.1339 · puntaje 70.9 · Guardián CLEARED · categoría desconocida
+- **COMPRA EJECUTADA (papel)** — Fartcoin `9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump` · $4.31 USDC · 74.256000 tokens · costos $0.1338 · puntaje 62.5 · Guardián CLEARED · categoría memecoin
