@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 02:51 (hora de Lima) · ronda 172 · última ronda procesada 172
+Última ejecución: 2026-12-10 02:55 (hora de Lima) · ronda 173 · última ronda procesada 173
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.542** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.541** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.821
+- Reserva SOL: 0.03 SOL ≈ $1.820
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -35,7 +35,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.333 (SOL $62.07 → $60.70)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.342 (SOL $62.07 → $60.66)
 
 ## Posiciones abiertas
 Ninguna.
@@ -67,22 +67,26 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 56, desconocida 15, consolidado 5
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 36, desconocida 11, consolidado 3
 
 ## Candidatos de la ronda
-SC(solana), USELESS(solana)
+QEPE(solana), USELESS(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- QEPE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- USELESS: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
+- TripleT: **CLEARED** — sin riesgos críticos
+- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- Fartcoin: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1553
-- mcap: 154
-- volumen: 126
-- sin_precio: 22
+- liquidez: 1576
+- mcap: 157
+- volumen: 127
+- sin_precio: 23
 - veto:concentracion: 9
 - scalping:sin_velas_1m: 6
 - veto:clusters: 4
