@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 19:49 (hora de Lima) · ronda 76 · última ronda procesada 76
+Última ejecución: 2026-12-09 19:53 (hora de Lima) · ronda 77 · última ronda procesada 77
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,16 +9,16 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.570** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.568** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.848
+- Reserva SOL: 0.03 SOL ≈ $1.847
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
 - Hoy: realizado $+0.583 · operaciones 20/20 · fallidas 1
 - Total realizado: **$+0.583** · no realizado: **$+0.000**
 - Riesgo restante hoy: $2.00 antes del bloqueo · STOP TOTAL si patrimonio ≤ $10
-- Drawdown máx: 4.8% · actual 4.2%
+- Drawdown máx: 4.8% · actual 4.3%
 - Operaciones cerradas: 10 · ganadoras 3 · perdedoras 7 · órdenes fallidas/expiradas 2
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -34,7 +34,7 @@
 | **Total salida** | -1.00145 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.124 (SOL $62.07 → $61.56)
+- Compra al azar (10 cerradas): $-10.002 · mantener SOL (sobre $15): $-0.142 (SOL $62.07 → $61.49)
 
 ## Posiciones abiertas
 Ninguna.
@@ -66,24 +66,28 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 76, desconocida 22, consolidado 6, ia 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 48, desconocida 18, consolidado 2, gaming 1
 
 ## Candidatos de la ronda
-swordcat(solana), RUMORS(solana)
+VCITY(solana), JOSE(solana)
 
 ## Veredictos del Guardián
-- swordcat: **CLEARED** — sin riesgos críticos
+- VCITY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- JOSE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CLAUDIA: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- SI: **CLEARED** — sin riesgos críticos
+- VINE: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 3304
-- mcap: 276
-- volumen: 216
+- liquidez: 3338
+- mcap: 278
+- volumen: 217
 - scalping:sin_velas_1m: 109
 - scalping:volumen: 40
-- actividad: 26
+- actividad: 27
 - veto:clusters: 11
 - scalping:momentum: 11
 - sin_precio: 10
