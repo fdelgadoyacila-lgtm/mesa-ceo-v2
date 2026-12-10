@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-09 22:39 (hora de Lima) · ronda 116 · última ronda procesada 116
+Última ejecución: 2026-12-09 22:43 (hora de Lima) · ronda 117 · última ronda procesada 117
 
 ## Estado del sistema
 - Estado de la mesa: **ACTIVA**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $15.550** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $15.549** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $13.721
-- Reserva SOL: 0.03 SOL ≈ $1.829
+- Reserva SOL: 0.03 SOL ≈ $1.828
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -66,25 +66,25 @@ Ninguna.
 | mihao (`4CxjZy…`) | memecoin | 1 | 1 | 4.500 | 4.468 |
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 76, desconocida 19, consolidado 5, ia 4, defi 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 65, desconocida 14, consolidado 3, ia 1
 
 ## Candidatos de la ronda
-STONK(solana), FUNNY(solana)
+TWO(solana), mihao(solana)
 
 ## Veredictos del Guardián
-- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- FUNNY: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- TWO: **CLEARED** — sin riesgos críticos
+- mihao: **CLEARED** — sin riesgos críticos
 - VINE: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod)
-- JOB: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- swordcat: **CLEARED** — sin riesgos críticos
+- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- SI: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 4944
-- mcap: 453
-- volumen: 296
+- liquidez: 4993
+- mcap: 457
+- volumen: 298
 - scalping:sin_velas_1m: 109
 - actividad: 45
 - scalping:volumen: 40
