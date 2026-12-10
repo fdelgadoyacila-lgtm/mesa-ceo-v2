@@ -441,3 +441,4 @@
 {"hora_lima": "2026-12-09 19:26:14", "ronda": 71, "token": "INU", "cadena": "solana", "contrato": "6nu1PLoaAGnU2yuGDas28zbwZ2UoLYErTUmV6bXupump", "edad_min": 1.9, "estado": "descartada", "motivo": "liquidez $1,604 < $5,000", "metricas": null}
 {"hora_lima": "2026-12-09 19:26:14", "ronda": 71, "token": "MONEY", "cadena": "solana", "contrato": "JEHgtBNaxWe8dzAfkFNZefVXLmr4Hfs8uq6XNojepump", "edad_min": 1.6, "estado": "descartada", "motivo": "liquidez $173 < $5,000", "metricas": null}
 {"hora_lima": "2026-12-09 19:26:14", "ronda": 71, "token": "$GOD", "cadena": "solana", "contrato": "EyyoWJ3ZBmvnTfrhREyb26izGJPoSTvk3yMbbpzzpump", "edad_min": 1.5, "estado": "descartada", "motivo": "liquidez $1,385 < $5,000", "metricas": null}
+{"hora_lima": "2026-12-09 19:34:12", "ronda": 73, "token": "GABERIL", "cadena": "solana", "contrato": "Bw9GJAv33wtXhwc7xYZro1VG888BvZp88udnH7WJpump", "edad_min": 0.0, "estado": "descartada", "motivo": "liquidez $28 < $5,000", "metricas": null}
