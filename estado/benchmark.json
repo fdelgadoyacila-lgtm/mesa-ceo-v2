@@ -376,6 +376,16 @@
    "monto_usd": 2.89,
    "qty_raw": 5337080362,
    "abierta": "2026-12-10T11:06:41.766961+00:00",
+   "cerrada": "2026-12-10T11:12:34.146675+00:00",
+   "valor_salida_usd": 3.459836,
+   "pnl_usd": 0.569836
+  },
+  "solana:A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL:1796901153": {
+   "token": "WINTER",
+   "mint": "6TVG7nHSMidJbxkG8Ft7fduwTNhiax8WpeY3e96dpump",
+   "monto_usd": 5.0,
+   "qty_raw": 2937203490679,
+   "abierta": "2026-12-10T11:15:03.245233+00:00",
    "cerrada": null,
    "valor_salida_usd": null
   }
