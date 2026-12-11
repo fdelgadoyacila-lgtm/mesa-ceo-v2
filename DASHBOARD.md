@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-10 23:21 (hora de Lima) · ronda 332 · última ronda procesada 332
+Última ejecución: 2026-12-10 23:28 (hora de Lima) · ronda 333 · última ronda procesada 333
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,20 +9,20 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $10.509** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $10.498** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $6.241
-- Reserva SOL: 0.03 SOL ≈ $1.748
-- Posiciones (valor conservador): $2.520
+- Reserva SOL: 0.03 SOL ≈ $1.745
+- Posiciones (valor conservador): $2.513
 
 ## P&L y riesgo
 - Hoy: realizado $-4.367 · operaciones 81 (sin límite diario) · fallidas 0
-- Total realizado: **$-3.784** · no realizado: **$-0.592**
+- Total realizado: **$-3.784** · no realizado: **$-0.599**
 - Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ $10
 - Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 07:43:30 (Lima)
 - Reglas papel: Guardián solo advierte (no veta ni bloquea) · tiempo máximo 15 min y solo se cierra en ganancia neta (si no, 'esperando positivo') · tamaño de la próxima entrada (interés compuesto): $3.57 (base: ingreso neto de la última cerrada $3.57; topes: USDC disponible y capital libre bajo $15)
-- Bucle del job: 2026-12-10 23:21:10 · 1 revisiones · 1 búsquedas de entradas · error: ninguno
+- Bucle del job: 2026-12-10 23:28:19 · 0 revisiones · 0 búsquedas de entradas · error: ninguno
 - Último intento forzado: 2026-12-10 07:22:19 · sin entrada · HYPNOTOAD: NO TRADE: API caída: Jupiter no dio precio
-- Drawdown máx: 43.2% · actual 3.5%
+- Drawdown máx: 43.2% · actual 3.6%
 - Operaciones cerradas: 50 · ganadoras 11 · perdedoras 39 · órdenes fallidas/expiradas 1
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -38,12 +38,12 @@
 | **Total salida** | -4.76923 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (50 cerradas): $-50.453 · mantener SOL (sobre $15): $-0.944 (SOL $62.07 → $58.17)
+- Compra al azar (50 cerradas): $-50.453 · mantener SOL (sobre $15): $-0.937 (SOL $62.07 → $58.20)
 
 ## Posiciones abiertas
 | Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado | Guardián |
 |---|---|---|---|---|---|---|---|---|---|---|
-| SI | 3.113 | 2.521 | -15.12% | 937.7 min | 15 min | 0.0150644 (-4.3%) | 0.0613 | $427,279 | esperando positivo | advertencia del Guardián: CHALLENGED |
+| SI | 3.113 | 2.514 | -15.35% | 944.8 min | 15 min | 0.0150644 (-4.3%) | 0.0613 | $429,601 | esperando positivo | advertencia del Guardián: CHALLENGED |
 
 ## Operaciones cerradas (scalping) — P&L neto tras costos y duración
 | Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo | Guardián |
@@ -105,25 +105,25 @@
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 76, desconocida 31, consolidado 5, ia 5, gaming 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 37, desconocida 15, gaming 1
 
 ## Candidatos de la ronda
 ninguno
 
 ## Veredictos del Guardián
-- QNTS: **REJECTED** — wallet no-LP con 73.5% del supply (> 20%); top 10 (sin LP) con 83.9% del supply (> 60%: riesgo alto)
-- bob: **CLEARED** — sin riesgos críticos
-- Fartcoin: **CLEARED** — sin riesgos críticos
-- MOONCAT: **CLEARED** — sin riesgos críticos
 - BITPE: **REJECTED** — 9 wallets del top10 con 0.669%-0.680% del supply (porcentaje casi idéntico: patrón de wallets controladas)
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- AU79: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- ABR: **REJECTED** — posible honeypot: compras h1=3285/h6=20818 y 0 ventas (DEX pumpswap)
+- LIANG: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 7774
-- mcap: 859
-- volumen: 524
+- liquidez: 7812
+- mcap: 862
+- volumen: 530
 - actividad: 82
 - sin_precio: 61
 - veto:concentracion: 13
