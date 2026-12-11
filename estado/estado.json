@@ -53,7 +53,7 @@
    "guardian": "sin riesgos críticos (alertas: clusters_mod)",
    "investigador": "pool creado hace 1917.0 h en raydium (solana); mcap $15,734,255, FDV $15,734,223 (FDV/mcap 1.0x) | alertas: 1",
    "sentimiento": null,
-   "last_check_ts": 1796946951.57082,
+   "last_check_ts": 1796947369.124607,
    "fallos_venta": 0,
    "costos_pagados": 0.12315164667868755,
    "ejec": true,
@@ -114,10 +114,10 @@
    "dev_balance_entrada": 0,
    "valor_pico": 2.99,
    "trail_on": false,
-   "liq_actual": 439792.77,
-   "valor_actual": 2.605928,
-   "pnl_pct": -0.12389122087560121,
-   "pnl_neto_usd": -0.3856921582779109,
+   "liq_actual": 438744.92,
+   "valor_actual": 2.599458,
+   "pnl_pct": -0.12596950061725878,
+   "pnl_neto_usd": -0.3921621582779111,
    "esperando_positivo": true
   }
  ],
@@ -5867,14 +5867,6 @@
    "veces": 2,
    "ult": 294
   },
-  "solana|gvkwfncpn1nwptfpgskwiqknjhu1zrc6bykassbcmoon": {
-   "veces": 1,
-   "ult": 276
-  },
-  "solana|9e33dswlzkbpa3zdzcb4xqcoyhy3e4vnbncbweckykqu": {
-   "veces": 1,
-   "ult": 276
-  },
   "solana|cv8u678l71xav21rgrjnaxvxkhsxvsb99w8z1ncnpump": {
    "veces": 1,
    "ult": 277
@@ -5952,8 +5944,8 @@
    "ult": 300
   }
  },
- "rounds": 300,
- "sin_operar": 43,
+ "rounds": 301,
+ "sin_operar": 44,
  "relax": 3,
  "consec_perdidas": 0,
  "costos": {
@@ -7161,6 +7153,10 @@
   {
    "t": "2026-12-10 18:55:51",
    "equity": 10.5796
+  },
+  {
+   "t": "2026-12-10 19:02:49",
+   "equity": 10.5782
   }
  ],
  "cache_guardian": {
@@ -11469,14 +11465,14 @@
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.733682183629673,
+ "reserva_usd": 1.738758888737789,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.028641852652148247,
+ "drawdown_actual": 0.0287697769332097,
  "pausa": null,
  "regimen": {
   "nombre": "tendencia_bajista",
-  "detalle": "BTC 24h -7.0%, 1h -0.8%, rango 24h 7.8%, amplitud 14% suben"
+  "detalle": "BTC 24h -6.6%, 1h -0.1%, rango 24h 6.4%, amplitud 16% suben"
  },
  "wallets": {
   "pend": [],
@@ -11491,30 +11487,6 @@
     "net": "solana",
     "pool": "CPRHbo6RwtFUdKkHRau4ZkDEaUc2aXmBKk1jKxE9mX9m",
     "liq": 93755.1997,
-    "cadena": "solana"
-   },
-   {
-    "k": "solana:ctAdHpqLb6XFdKMjhKHRnv28uP6pe3f66ABUDv7CKhG",
-    "t": 1796943541.074684,
-    "px": 0.00037927284056661685,
-    "ver": true,
-    "token": "QEPE",
-    "wallet": "sSSSsssgBAnBq6ovHf89iKSwe9h2bvLmfbat9v76nbr",
-    "net": "solana",
-    "pool": "ctAdHpqLb6XFdKMjhKHRnv28uP6pe3f66ABUDv7CKhG",
-    "liq": 82915.4789,
-    "cadena": "solana"
-   },
-   {
-    "k": "solana:Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
-    "t": 1796943541.074684,
-    "px": 0.056788966326181176,
-    "ver": false,
-    "token": "Fartcoin",
-    "wallet": "8StkTM9BXnsWwWcbihCL8pUn9xBePvjQfXHqTkNjuyGD",
-    "net": "solana",
-    "pool": "Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
-    "liq": 3557603.1472,
     "cadena": "solana"
    },
    {
@@ -12007,12 +11979,6 @@
  },
  "razones_hist": [
   {
-   "mcap": 5,
-   "en_cartera": 1,
-   "liquidez": 27,
-   "tiempo_agotado": 1
-  },
-  {
    "liquidez": 28,
    "volumen": 3,
    "mcap": 2
@@ -12022,14 +11988,20 @@
    "en_cartera": 1,
    "liquidez": 35,
    "volumen": 1
+  },
+  {
+   "liquidez": 32,
+   "volumen": 4,
+   "mcap": 3,
+   "actividad": 1
   }
  ],
- "equity": 10.57960485422864,
- "last_round": "2026-12-10T23:55:51.570820+00:00",
- "ultima_ronda_procesada": 300,
+ "equity": 10.578211559336754,
+ "last_round": "2026-12-11T00:02:49.124607+00:00",
+ "ultima_ronda_procesada": 301,
  "regimen_actual": {
   "nombre": "tendencia_bajista",
-  "detalle": "BTC 24h -7.0%, 1h -0.8%, rango 24h 7.8%, amplitud 14% suben"
+  "detalle": "BTC 24h -6.6%, 1h -0.1%, rango 24h 6.4%, amplitud 16% suben"
  },
  "ejecutor": {
   "dia": "2026-12-10",
@@ -12943,10 +12915,10 @@
  },
  "ultima_entrada_ts": 1796906610.632279,
  "bucle_diag": {
-  "ciclos": 3,
-  "busquedas_entradas": 1,
+  "ciclos": 6,
+  "busquedas_entradas": 2,
   "error": null,
-  "hora_lima": "2026-12-10 19:01:17"
+  "hora_lima": "2026-12-10 19:08:19"
  },
  "cache_guardian_forzado": {
   "solana:hleqkixsmezysws7ygtfktujvqyd6wbzdws4rfurpump": {
