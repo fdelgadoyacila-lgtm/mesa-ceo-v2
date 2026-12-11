@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-11 07:35 (hora de Lima) · ronda 364 · última ronda procesada 364
+Última ejecución: 2026-12-11 08:16 (hora de Lima) · ronda 365 · última ronda procesada 365
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,45 +9,44 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $10.431** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
-- USDC disponible: $6.241
-- Reserva SOL: 0.03 SOL ≈ $1.720
-- Posiciones (valor conservador): $2.470
+- **Capital total (patrimonio): $11.200** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- USDC disponible: $9.482
+- Reserva SOL: 0.03 SOL ≈ $1.718
+- Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
-- Hoy: realizado $+0.000 · operaciones 0 (sin límite diario) · fallidas 0
-- Total realizado: **$-3.784** · no realizado: **$-0.642**
+- Hoy: realizado $+0.128 · operaciones 1 (sin límite diario) · fallidas 0
+- Total realizado: **$-3.655** · no realizado: **$+0.000**
 - Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ $10
 - Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 07:43:30 (Lima)
-- Reglas papel: Guardián solo advierte (no veta ni bloquea) · tiempo máximo 15 min y solo se cierra en ganancia neta (si no, 'esperando positivo') · tamaño de la próxima entrada (interés compuesto): $3.57 (base: ingreso neto de la última cerrada $3.57; topes: USDC disponible y capital libre bajo $15)
-- Bucle del job: 2026-12-11 07:35:55 · 0 revisiones · 0 búsquedas de entradas · error: ninguno
+- Reglas papel: Guardián solo advierte (no veta ni bloquea) · tiempo máximo 15 min y solo se cierra en ganancia neta (si no, 'esperando positivo') · tamaño de la próxima entrada (interés compuesto): $3.24 (base: ingreso neto de la última cerrada $3.24; topes: USDC disponible y capital libre bajo $15)
+- Bucle del job: 2026-12-11 08:16:58 · 1 revisiones · 1 búsquedas de entradas · error: ninguno
 - Último intento forzado: 2026-12-10 07:22:19 · sin entrada · HYPNOTOAD: NO TRADE: API caída: Jupiter no dio precio
-- Drawdown máx: 43.2% · actual 4.2%
-- Operaciones cerradas: 50 · ganadoras 11 · perdedoras 39 · órdenes fallidas/expiradas 1
+- Drawdown máx: 43.2% · actual 0.0%
+- Operaciones cerradas: 51 · ganadoras 12 · perdedoras 39 · órdenes fallidas/expiradas 1
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
 | Concepto | USD |
 |---|---|
-| Comisión de red | 0.04546 |
-| Priority fee | 0.91967 |
+| Comisión de red | 0.04603 |
+| Priority fee | 0.92017 |
 | Slippage (medido; en papel = 0, no existe fill real) | 0.00000 |
 | Price impact (ya incluido en la cotización) | 2.10958 |
 | Apertura de cuenta de token (renta) | 6.26391 |
-| Renta recuperada al cerrar cuenta | 6.14157 |
+| Renta recuperada al cerrar cuenta | 6.26391 |
 | **Total entrada** | 7.96629 |
-| **Total salida** | -4.76923 |
+| **Total salida** | -4.89050 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (50 cerradas): $-50.453 · mantener SOL (sobre $15): $-1.189 (SOL $62.07 → $57.16)
+- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-1.141 (SOL $62.07 → $57.35)
 
 ## Posiciones abiertas
-| Token | Costo $ | Valor venta Jupiter $ | P&L neto | Tiempo abierta | Máx | Stop pre-compra | Objetivo neto $ | Liquidez | Estado | Guardián |
-|---|---|---|---|---|---|---|---|---|---|---|
-| SI | 3.113 | 2.471 | -16.73% | 1432.4 min | 15 min | 0.0150644 (-4.3%) | 0.0613 | $426,695 | esperando positivo | advertencia del Guardián: CHALLENGED |
+Ninguna.
 
 ## Operaciones cerradas (scalping) — P&L neto tras costos y duración
 | Token | Abierta (Lima) | Cerrada (Lima) | Duración | P&L neto $ | Costos pagados $ | Motivo de salida | Modo | Guardián |
 |---|---|---|---|---|---|---|---|---|
+| SI | 07:43:30 | 08:11:38 | 1468.1 min | +0.1284 | 0.1242 | objetivo neto alcanzado: P&L neto $+0.1287 >= objetivo neto $0.0613 | PAPEL (fill simulado con cotización real de Jupiter) | advertencia del Guardián: CHALLENGED |
 | RUMORS | 07:43:30 | 13:50:49 | 367.3 min | +0.1216 | 0.1373 | objetivo neto alcanzado: P&L neto $+0.1121 >= objetivo neto $0.0077 | PAPEL (fill simulado con cotización real de Jupiter) | advertencia del Guardián: CLEARED |
 | mihao | 07:35:51 | 07:43:30 | 7.7 min | +0.0012 | 0.1312 | tiempo máximo 5 min (7.7 min desde la entrada): cierre | PAPEL (fill simulado con cotización real de Jupiter) | advertencia del Guardián: CLEARED |
 | TripleT | 07:35:51 | 07:39:04 | 3.2 min | -0.0659 | 0.1421 | stop pre-compra -1.5%: P&L neto -2.07% | PAPEL (fill simulado con cotización real de Jupiter) | advertencia del Guardián: CLEARED |
@@ -77,10 +76,9 @@
 | STONK | 04:32:48 | 04:39:35 | 6.8 min | -0.0164 | 0.1278 | tiempo máximo 5 min (6.8 min desde la entrada): cierre | PAPEL (fill simulado con cotización real de Jupiter) | advertencia del Guardián: CHALLENGED |
 | LIANG | 04:25:18 | 04:29:12 | 3.9 min | -0.2565 | 0.1388 | stop pre-compra: precio ejecutable 0.000110897 <= stop 0.000115121 | PAPEL (fill simulado con cotización real de Jupiter) | advertencia del Guardián: CHALLENGED |
 | FUNNY | 04:18:29 | 04:25:18 | 6.8 min | -0.0766 | 0.1270 | tiempo máximo 5 min (6.8 min desde la entrada): cierre | PAPEL (fill simulado con cotización real de Jupiter) | advertencia del Guardián: CHALLENGED |
-| LDR | 04:18:29 | 04:25:18 | 6.8 min | -0.1587 | 0.1465 | stop pre-compra -5.0%: P&L neto -5.42% | PAPEL (fill simulado con cotización real de Jupiter) | advertencia del Guardián: CHALLENGED |
 
 ## Criptomonedas operadas y capital invertido
-- **Capital invertido ahora: $3.113** en 1 posición(es) · disponible en USDC: $6.241
+- **Capital invertido ahora: $0.000** en 0 posición(es) · disponible en USDC: $9.482
 | Token | Categoría | Compras | Ventas | Comprado $ | Vendido $ |
 |---|---|---|---|---|---|
 | mihao (`4CxjZy…`) | memecoin | 5 | 5 | 20.180 | 20.302 |
@@ -95,7 +93,7 @@
 | JOSE (`nHNRQx…`) | desconocida | 2 | 2 | 9.040 | 9.650 |
 | Fartcoin (`9BB6NF…`) | memecoin | 2 | 2 | 7.900 | 7.906 |
 | USELESS (`Dz9mQ9…`) | consolidado | 2 | 2 | 7.730 | 7.685 |
-| SI (`DEW9dS…`) | desconocida | 2 | 1 | 7.230 | 4.129 |
+| SI (`DEW9dS…`) | desconocida | 2 | 2 | 7.230 | 7.250 |
 | FUNNY (`GVzhPx…`) | memecoin | 2 | 2 | 6.450 | 6.324 |
 | Cupsey (`8nLYWB…`) | memecoin | 2 | 2 | 6.300 | 6.400 |
 | LDR (`63SErN…`) | memecoin | 2 | 2 | 6.230 | 6.146 |
@@ -105,24 +103,27 @@
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 51, desconocida 25, consolidado 7, ia 1, infraestructura 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 68, desconocida 30, consolidado 6, ia 1, gaming 1
 
 ## Candidatos de la ronda
 ninguno
 
 ## Veredictos del Guardián
-- namidanuki: **REJECTED** — wallet no-LP con 80.0% del supply (> 20%); top 10 (sin LP) con 96.9% del supply (> 60%: riesgo alto)
-- TWO: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- Punch: **REJECTED** — 3 wallets del top10 con 1.016%-1.023% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-- MOONCAT: **CLEARED** — sin riesgos críticos
 - PUNCH: **REJECTED** — wallet no-LP con 59.5% del supply (> 20%); 3 wallets del top10 con 1.001%-1.009% del supply (porcentaje casi idéntico: patrón de wallets controladas); top 10 (s
+- Punch: **REJECTED** — wallet no-LP con 85.8% del supply (> 20%); 4 wallets del top10 con 0.887%-0.897% del supply (porcentaje casi idéntico: patrón de wallets controladas); top 10 (s
+- DSP: **REJECTED** — wallet no-LP con 49.8% del supply (> 20%); top 10 (sin LP) con 61.2% del supply (> 60%: riesgo alto)
+- STONK: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- pippin: **REJECTED** — wallet no-LP con 27.1% del supply (> 20%)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1097
-- mcap: 118
-- volumen: 100
-- actividad: 17
+- liquidez: 1151
+- mcap: 122
+- volumen: 104
+- actividad: 18
 - sin_precio: 3
+
+## Alertas de la ronda
+- **VENTA EJECUTADA (papel)** — SI `DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP` · recibido neto $3.2416 · P&L neto $+0.1284 · motivo: objetivo neto alcanzado: P&L neto $+0.1287 >= objetivo neto $0.0613
