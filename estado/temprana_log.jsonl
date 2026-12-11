@@ -2261,3 +2261,4 @@
 {"hora_lima": "2026-12-11 06:48:40", "ronda": 364, "token": "$LBT", "cadena": "solana", "contrato": "DcrNswE1NC8bqsF4uErZJZBGfE39Yn2f5ZQu9BM6pump", "edad_min": 0.1, "estado": "descartada", "motivo": "liquidez $2,344 < $5,000", "metricas": null}
 {"hora_lima": "2026-12-11 06:48:40", "ronda": 364, "token": "JELLY", "cadena": "solana", "contrato": "JC1eJdzio5RhLBm7tUYd9r3HFbPSKDZqZhswHs88Cmbn", "edad_min": 0.2, "estado": "descartada", "motivo": "liquidez $2 < $5,000", "metricas": null}
 {"hora_lima": "2026-12-11 06:48:40", "ronda": 364, "token": "PUNCH", "cadena": "solana", "contrato": "H8NxsXjPB3MRgRW8wdUno6PLLyzNiHHbLmniAuCTpump", "edad_min": 0.3, "estado": "descartada", "motivo": "liquidez $1,281 < $5,000", "metricas": null}
+{"hora_lima": "2026-12-11 06:56:38", "ronda": 364, "token": "GF", "cadena": "solana", "contrato": "Ajzu35s6eS7bDtHVfesFHmRHmtCiyjfqEF7WkxHMpump", "edad_min": 0.0, "estado": "descartada", "motivo": "liquidez $0 < $5,000", "metricas": null}
