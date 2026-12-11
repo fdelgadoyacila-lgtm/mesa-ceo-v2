@@ -11905,3 +11905,7 @@
 {"hora": "2026-12-11T03:51:50.095167+00:00", "estado": "sombra_resuelta", "wallet": "Em8J3gBWapfVBGVhVipwQnLrqCvnWBnLajw6XFsFECPF", "token": "QI", "verificable": true, "res": "timeout", "r_reglas": -0.42}
 {"hora": "2026-12-11T03:51:50.095167+00:00", "estado": "sombra_resuelta", "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51", "token": "Poppy", "verificable": true, "res": "timeout", "r_reglas": 0.72}
 {"hora": "2026-12-11T03:51:50.095167+00:00", "estado": "sombra_resuelta", "wallet": "FKsut3JL8VQBuFXt33WQ2RWmRzidMKQXVzC4GDaiPMKq", "token": "mihao", "verificable": false, "res": "timeout", "r_reglas": -0.29}
+{"hora": "2026-12-11T03:59:56.692722+00:00", "estado": "sombra_resuelta", "wallet": "FiTiJvLEGAgFuPueb6Gt1xQHpqttSHA1uM9ra34theYS", "token": "JOB", "verificable": false, "res": "timeout", "r_reglas": -0.31}
+{"hora": "2026-12-11T03:59:56.692722+00:00", "estado": "sombra_resuelta", "wallet": "Em8J3gBWapfVBGVhVipwQnLrqCvnWBnLajw6XFsFECPF", "token": "QI", "verificable": true, "res": "timeout", "r_reglas": -0.42}
+{"hora": "2026-12-11T03:59:56.692722+00:00", "estado": "sombra_resuelta", "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51", "token": "Poppy", "verificable": true, "res": "timeout", "r_reglas": 0.72}
+{"hora": "2026-12-11T03:59:56.692722+00:00", "estado": "sombra_resuelta", "wallet": "FKsut3JL8VQBuFXt33WQ2RWmRzidMKQXVzC4GDaiPMKq", "token": "mihao", "verificable": false, "res": "timeout", "r_reglas": -0.29}
