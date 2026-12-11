@@ -53,7 +53,7 @@
    "guardian": "sin riesgos críticos (alertas: clusters_mod)",
    "investigador": "pool creado hace 1917.0 h en raydium (solana); mcap $15,734,255, FDV $15,734,223 (FDV/mcap 1.0x) | alertas: 1",
    "sentimiento": null,
-   "last_check_ts": 1796949124.28045,
+   "last_check_ts": 1796949565.77751,
    "fallos_venta": 0,
    "costos_pagados": 0.12315164667868755,
    "ejec": true,
@@ -114,10 +114,10 @@
    "dev_balance_entrada": 0,
    "valor_pico": 2.99,
    "trail_on": false,
-   "liq_actual": 436590.45,
-   "valor_actual": 2.599366,
-   "pnl_pct": -0.12599905266304431,
-   "pnl_neto_usd": -0.3922541582779111,
+   "liq_actual": 440888.84,
+   "valor_actual": 2.665027,
+   "pnl_pct": -0.10490756485516596,
+   "pnl_neto_usd": -0.32659315827791113,
    "esperando_positivo": true
   }
  ],
@@ -5812,12 +5812,7 @@
   }
  ],
  "cooldowns": {},
- "vetados": {
-  "eanxo27ydprhbnqeekvniqwtzatnwugg3eiwghyufmuh": {
-   "hasta": "2026-12-11T00:32:11.601164+00:00",
-   "motivo": "3 wallets del top10 con 1.926%-1.932% del supply (porcentaje casi idéntico: patrón de wallets controladas)"
-  }
- },
+ "vetados": {},
  "vistos": {
   "solana|bjl6ugrcegfc5jvtx7eprvqdcbertqntyvdafwyhetch": {
    "veces": 2,
@@ -5825,7 +5820,7 @@
   },
   "solana|at13ipg8k4hdyejm3h1zvqv2bw8sihewolqresmsyo3o": {
    "veces": 1,
-   "ult": 293
+   "ult": 306
   },
   "solana|9crcn9rgt8v2imem2baks13yhmeais3rum3rpvtgpump": {
    "veces": 2,
@@ -5860,8 +5855,8 @@
    "ult": 284
   },
   "solana|4y9vksabgb4nznq8s2qxwm5bvn4hpexvhafk56uppump": {
-   "veces": 2,
-   "ult": 294
+   "veces": 1,
+   "ult": 306
   },
   "solana|5yc9bm8kusjtpbwplfa2n8qh1s9v8dq3vcw1g6jdpump": {
    "veces": 1,
@@ -5874,10 +5869,6 @@
   "solana|9bb6nfecjbctnnlfko2fqvqbq8hhm13kcyycdqbgpump": {
    "veces": 1,
    "ult": 291
-  },
-  "solana|5eveufqrxmhktjvvszeg1rjpq13ttjvrxvcqratgpump": {
-   "veces": 1,
-   "ult": 281
   },
   "solana|e34jn7hca9hmxicogdf2pp46txkjhrzqpdtzyjfyuzv1": {
    "veces": 1,
@@ -5952,8 +5943,8 @@
    "ult": 305
   }
  },
- "rounds": 305,
- "sin_operar": 48,
+ "rounds": 306,
+ "sin_operar": 49,
  "relax": 3,
  "consec_perdidas": 0,
  "costos": {
@@ -7181,6 +7172,10 @@
   {
    "t": "2026-12-10 19:32:04",
    "equity": 10.5745
+  },
+  {
+   "t": "2026-12-10 19:39:25",
+   "equity": 10.648
   }
  ],
  "cache_guardian": {
@@ -8596,7 +8591,7 @@
    }
   },
   "solana:9crcn9rgt8v2imem2baks13yhmeais3rum3rpvtgpump": {
-   "ts": 1796938335.093126,
+   "ts": 1796949565.77751,
    "res": {
     "resultado": "VETO",
     "flags": [
@@ -8641,12 +8636,12 @@
      "insiders_pct": 0,
      "cluster_wallets_iguales": 2,
      "lp_bloqueada_pct": 100,
-     "holders": 390276,
+     "holders": 390339,
      "top10_no_lp_pct": 58.15,
      "rugcheck_score": 43,
      "dev": "9ENSWnedBEAvVB7jJKZrLRZ9vuVuJdBE7uJt2oAsG1jr",
      "dev_balance": 200000,
-     "liquidez_total": 898609.9322780129
+     "liquidez_total": 874879.5026151765
     },
     "resumen": "wallet no-LP con 49.2% del supply (> 20%)",
     "veredicto": "REJECTED"
@@ -11131,62 +11126,17 @@
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.7351567066272249,
+ "reserva_usd": 1.7429470877263589,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.029108955375157675,
+ "drawdown_actual": 0.022365074252217787,
  "pausa": null,
  "regimen": {
   "nombre": "tendencia_bajista",
-  "detalle": "BTC 24h -6.4%, 1h -0.1%, rango 24h 6.5%, amplitud 16% suben"
+  "detalle": "BTC 24h -6.2%, 1h -0.1%, rango 24h 6.4%, amplitud 17% suben"
  },
  "wallets": {
-  "pend": [
-   {
-    "token": "ANSEM",
-    "cadena": "solana",
-    "contrato": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
-    "pool": "FnzKY6x7entQ1eR3D225dQyT7ybfka4PskBMQhb8L3CC",
-    "wallet": "HM293dDjKf1qX2txWXhr4Jx7ufK18eTRAk6fYRWw3JaM",
-    "compra_usd": 144.11,
-    "tx": "9DHGpEKirW9getSj2xP4xYWSReortp9dgqYfFRLPAXAkZ1VQJNsh4T2QmFTAcJrC4RzLjSZUyVx8aaNFuvDA8DA",
-    "hist": {
-     "pools": 4,
-     "round_trips": 3,
-     "pnl_obs": 314.78,
-     "ganadores": 3,
-     "verificable": true
-    },
-    "t_sig": 1796948390.0,
-    "t_vista": 1796948689.97267,
-    "px_sig": 0.01796298729988885,
-    "liq_sig": 683738.8919,
-    "vol5_sig": 595.6082953864,
-    "verificable": true
-   },
-   {
-    "token": "WEC",
-    "cadena": "solana",
-    "contrato": "N2RDoyetLZEHFku6jCYuDEwK2YEQVFv82y1rr5Wpump",
-    "pool": "Eq4MgbWU7QUbWhjWjiSiBTQUx2Br9KgwP7qz9sSip5rv",
-    "wallet": "GQ67HoH5n6VFAdCEK5FyXSs13Kxt8QYE8HcWNAEGagDp",
-    "compra_usd": 50536.96,
-    "tx": "2zcNggiHG6NYoYUj7DTGsnZbM79JfUKRAgqSkNFpz7LyyhaPQyjJvDnvmFa8TgyCXbqssEwqBtBLHFpHW22odkzx",
-    "hist": {
-     "pools": 1,
-     "round_trips": 0,
-     "pnl_obs": 0,
-     "ganadores": 0,
-     "verificable": false
-    },
-    "t_sig": 1796949090.0,
-    "t_vista": 1796949124.28045,
-    "px_sig": 0.0002714933968729777,
-    "liq_sig": 110850.4518,
-    "vol5_sig": 50613.8070681064,
-    "verificable": false
-   }
-  ],
+  "pend": [],
   "sombra": [
    {
     "k": "solana:CPRHbo6RwtFUdKkHRau4ZkDEaUc2aXmBKk1jKxE9mX9m",
@@ -11198,18 +11148,6 @@
     "net": "solana",
     "pool": "CPRHbo6RwtFUdKkHRau4ZkDEaUc2aXmBKk1jKxE9mX9m",
     "liq": 93755.1997,
-    "cadena": "solana"
-   },
-   {
-    "k": "solana:DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc",
-    "t": 1796944416.687972,
-    "px": 0.0005920763343687744,
-    "ver": false,
-    "token": "FUNNY",
-    "wallet": "36ibMC3sGq9mwjwahixjiYa4zLFZYoibD5w81U8Lwubw",
-    "net": "solana",
-    "pool": "DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc",
-    "liq": 49508.3422,
     "cadena": "solana"
    },
    {
@@ -11726,13 +11664,6 @@
  },
  "razones_hist": [
   {
-   "mcap": 2,
-   "en_cartera": 1,
-   "liquidez": 36,
-   "volumen": 1,
-   "tiempo_agotado": 1
-  },
-  {
    "mcap": 5,
    "en_cartera": 1,
    "actividad": 2,
@@ -11744,14 +11675,21 @@
    "liquidez": 25,
    "mcap": 1,
    "tiempo_agotado": 1
+  },
+  {
+   "mcap": 6,
+   "en_cartera": 1,
+   "liquidez": 46,
+   "volumen": 2,
+   "actividad": 1
   }
  ],
- "equity": 10.57451737722619,
- "last_round": "2026-12-11T00:32:04.280450+00:00",
- "ultima_ronda_procesada": 305,
+ "equity": 10.647968758325325,
+ "last_round": "2026-12-11T00:39:25.777510+00:00",
+ "ultima_ronda_procesada": 306,
  "regimen_actual": {
   "nombre": "tendencia_bajista",
-  "detalle": "BTC 24h -6.4%, 1h -0.1%, rango 24h 6.5%, amplitud 16% suben"
+  "detalle": "BTC 24h -6.2%, 1h -0.1%, rango 24h 6.4%, amplitud 17% suben"
  },
  "ejecutor": {
   "dia": "2026-12-10",
@@ -12668,7 +12606,7 @@
   "ciclos": 2,
   "busquedas_entradas": 1,
   "error": null,
-  "hora_lima": "2026-12-10 19:37:34"
+  "hora_lima": "2026-12-10 19:44:45"
  },
  "cache_guardian_forzado": {
   "solana:hleqkixsmezysws7ygtfktujvqyd6wbzdws4rfurpump": {
