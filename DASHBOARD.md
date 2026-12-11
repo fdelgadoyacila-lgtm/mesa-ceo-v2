@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-11 11:36 (hora de Lima) · ronda 368 · última ronda procesada 368
+Última ejecución: 2026-12-11 11:45 (hora de Lima) · ronda 369 · última ronda procesada 369
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $11.190** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $11.185** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $9.482
-- Reserva SOL: 0.03 SOL ≈ $1.708
+- Reserva SOL: 0.03 SOL ≈ $1.703
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -20,7 +20,7 @@
 - Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ $10
 - Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 07:43:30 (Lima)
 - Reglas papel: Guardián solo advierte (no veta ni bloquea) · tiempo máximo 15 min y solo se cierra en ganancia neta (si no, 'esperando positivo') · tamaño de la próxima entrada (interés compuesto): $3.24 (base: ingreso neto de la última cerrada $3.24; topes: USDC disponible y capital libre bajo $15)
-- Bucle del job: 2026-12-11 11:36:54 · 3 revisiones · 1 búsquedas de entradas · error: ninguno
+- Bucle del job: 2026-12-11 11:45:03 · 2 revisiones · 1 búsquedas de entradas · error: ninguno
 - Último intento forzado: 2026-12-10 07:22:19 · sin entrada · HYPNOTOAD: NO TRADE: API caída: Jupiter no dio precio
 - Drawdown máx: 43.2% · actual 0.1%
 - Operaciones cerradas: 51 · ganadoras 12 · perdedoras 39 · órdenes fallidas/expiradas 1
@@ -38,7 +38,7 @@
 | **Total salida** | -4.89050 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-1.244 (SOL $62.07 → $56.93)
+- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-1.292 (SOL $62.07 → $56.73)
 
 ## Posiciones abiertas
 Ninguna.
@@ -103,24 +103,24 @@ Ninguna.
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 43, desconocida 20, ia 3
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 70, desconocida 23, consolidado 4, ia 1, gaming 1
 
 ## Candidatos de la ronda
 ninguno
 
 ## Veredictos del Guardián
-- CBUCKS: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod)
-- パンチ: **CLEARED** — sin riesgos críticos
-- BCAT: **REJECTED** — top 10 (sin LP) con 67.5% del supply (> 60%: riesgo alto)
-- ASAMI: **CLEARED** — sin riesgos críticos
+- SPCX: **REJECTED** — mint authority activa ({'lampor…): puede imprimir supply; freeze authority activa ({'lampor…): puede congelar ventas; RugCheck score 81 > 60
+- AgenC: **REJECTED** — wallet no-LP con 30.0% del supply (> 20%)
 - PUMPCHAN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- CATE: **CLEARED** — sin riesgos críticos
+- swordcat: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1278
-- mcap: 129
-- volumen: 111
+- liquidez: 1328
+- mcap: 135
+- volumen: 116
 - actividad: 20
 - sin_precio: 3
