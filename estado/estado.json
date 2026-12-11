@@ -53,7 +53,7 @@
    "guardian": "sin riesgos críticos (alertas: clusters_mod)",
    "investigador": "pool creado hace 1917.0 h en raydium (solana); mcap $15,734,255, FDV $15,734,223 (FDV/mcap 1.0x) | alertas: 1",
    "sentimiento": null,
-   "last_check_ts": 1796949565.77751,
+   "last_check_ts": 1796949996.681907,
    "fallos_venta": 0,
    "costos_pagados": 0.12315164667868755,
    "ejec": true,
@@ -114,10 +114,10 @@
    "dev_balance_entrada": 0,
    "valor_pico": 2.99,
    "trail_on": false,
-   "liq_actual": 440888.84,
-   "valor_actual": 2.665027,
-   "pnl_pct": -0.10490756485516596,
-   "pnl_neto_usd": -0.32659315827791113,
+   "liq_actual": 441688.1,
+   "valor_actual": 2.65363,
+   "pnl_pct": -0.10856848513579499,
+   "pnl_neto_usd": -0.3379901582779108,
    "esperando_positivo": true
   }
  ],
@@ -5844,7 +5844,7 @@
   },
   "solana|4qsolnav7ewpsugmamqu76wyvt5be4h7sg2amdf7pump": {
    "veces": 1,
-   "ult": 282
+   "ult": 307
   },
   "solana|6sjidj8z9brmduciyaybj4pqgm2ofpgwpkd8futg1qu8": {
    "veces": 3,
@@ -5869,10 +5869,6 @@
   "solana|9bb6nfecjbctnnlfko2fqvqbq8hhm13kcyycdqbgpump": {
    "veces": 1,
    "ult": 291
-  },
-  "solana|e34jn7hca9hmxicogdf2pp46txkjhrzqpdtzyjfyuzv1": {
-   "veces": 1,
-   "ult": 282
   },
   "solana|ai66lhzg9mczg1wkdawwqduvaxpnduuv8m3uyq5ppump": {
    "veces": 1,
@@ -5941,10 +5937,14 @@
   "solana|cv8u678l71xav21rgrjnaxvxkhsxvsb99w8z1ncnpump": {
    "veces": 1,
    "ult": 305
+  },
+  "solana|78rbtmtuamcwnn385y4ubstwjbxnuquap7yivyewpywz": {
+   "veces": 1,
+   "ult": 307
   }
  },
- "rounds": 306,
- "sin_operar": 49,
+ "rounds": 307,
+ "sin_operar": 50,
  "relax": 3,
  "consec_perdidas": 0,
  "costos": {
@@ -7176,6 +7176,10 @@
   {
    "t": "2026-12-10 19:39:25",
    "equity": 10.648
+  },
+  {
+   "t": "2026-12-10 19:46:36",
+   "equity": 10.638
   }
  ],
  "cache_guardian": {
@@ -8484,75 +8488,6 @@
     "veredicto": "REJECTED"
    }
   },
-  "solana:92zug5n2abjxwrjtzsys53bu1eiiq9gg3cwxk59ghosv": {
-   "ts": 1796906610.632279,
-   "res": {
-    "resultado": "VETO",
-    "flags": [
-     {
-      "cod": "concentracion",
-      "txt": "wallet no-LP con 92.1% del supply (> 20%)",
-      "sev": "veto"
-     },
-     {
-      "cod": "clusters_mod",
-      "txt": "2 wallets del top10 con porcentaje casi igual",
-      "sev": "mod"
-     },
-     {
-      "cod": "top10",
-      "txt": "top 10 (sin LP) con 99.7% del supply (> 60%: riesgo alto)",
-      "sev": "veto"
-     },
-     {
-      "cod": "rugcheck_score",
-      "txt": "RugCheck score 62 > 60",
-      "sev": "veto"
-     },
-     {
-      "cod": "rc_riesgo",
-      "txt": "RugCheck: Top 10 holders high ownership ()",
-      "sev": "mod"
-     },
-     {
-      "cod": "rc_riesgo",
-      "txt": "RugCheck: Single holder ownership (92.06%)",
-      "sev": "mod"
-     },
-     {
-      "cod": "rc_riesgo",
-      "txt": "RugCheck: High ownership ()",
-      "sev": "mod"
-     }
-    ],
-    "vetos": [
-     "wallet no-LP con 92.1% del supply (> 20%)",
-     "top 10 (sin LP) con 99.7% del supply (> 60%: riesgo alto)",
-     "RugCheck score 62 > 60"
-    ],
-    "fuentes": [
-     "RugCheck"
-    ],
-    "notas": [],
-    "riesgo_venta": false,
-    "buy_tax": 0.0,
-    "sell_tax": 0.0,
-    "evidencia": {
-     "mayor_wallet_no_lp_pct": 92.06,
-     "insiders_pct": 0,
-     "cluster_wallets_iguales": 2,
-     "lp_bloqueada_pct": 100,
-     "holders": 205,
-     "top10_no_lp_pct": 99.74,
-     "rugcheck_score": 62,
-     "dev": "6SRAr2M3Hiquqg2RiEoj7oFubDSYZxWgp3jYEvQsTxQ5",
-     "dev_balance": 920571698778493,
-     "liquidez_total": 0.009497863480582801
-    },
-    "resumen": "wallet no-LP con 92.1% del supply (> 20%); top 10 (sin LP) con 99.7% del supply (> 60%: riesgo alto); RugCheck score 62 > 60",
-    "veredicto": "REJECTED"
-   }
-  },
   "solana:at13ipg8k4hdyejm3h1zvqv2bw8sihewolqresmsyo3o": {
    "ts": 1796948689.97267,
    "res": {
@@ -9098,7 +9033,7 @@
    }
   },
   "solana:5eveufqrxmhktjvvszeg1rjpq13ttjvrxvcqratgpump": {
-   "ts": 1796936209.919677,
+   "ts": 1796949996.681907,
    "res": {
     "resultado": "PASA",
     "flags": [],
@@ -9115,12 +9050,12 @@
      "insiders_pct": 0,
      "cluster_wallets_iguales": 1,
      "lp_bloqueada_pct": 100,
-     "holders": 10757,
-     "top10_no_lp_pct": 3.14,
+     "holders": 12625,
+     "top10_no_lp_pct": 3.12,
      "rugcheck_score": 1,
      "dev": "EreLSTHhGVtRN8b8WXgvjsQmnQcPRKWPCW5QhUEWgszn",
      "dev_balance": 0,
-     "liquidez_total": 49814.016845549704
+     "liquidez_total": 51360.443045068874
     },
     "resumen": "sin riesgos críticos",
     "veredicto": "CLEARED"
@@ -9842,6 +9777,59 @@
      "liquidez_total": 110634.11051534058
     },
     "resumen": "wallet no-LP con 98.2% del supply (> 20%); solo 25 holders (< 100); top 10 (sin LP) con 98.2% del supply (> 60%: riesgo alto); RugCheck score 66 > 60",
+    "veredicto": "REJECTED"
+   }
+  },
+  "solana:78rbtmtuamcwnn385y4ubstwjbxnuquap7yivyewpywz": {
+   "ts": 1796949996.681907,
+   "res": {
+    "resultado": "VETO",
+    "flags": [
+     {
+      "cod": "concentracion",
+      "txt": "wallet no-LP con 80.1% del supply (> 20%)",
+      "sev": "veto"
+     },
+     {
+      "cod": "top10",
+      "txt": "top 10 (sin LP) con 83.3% del supply (> 60%: riesgo alto)",
+      "sev": "veto"
+     },
+     {
+      "cod": "rugcheck_score_mod",
+      "txt": "RugCheck score 52",
+      "sev": "mod"
+     },
+     {
+      "cod": "rc_riesgo",
+      "txt": "RugCheck: Large Amount of LP Unlocked (100.00%)",
+      "sev": "mod"
+     }
+    ],
+    "vetos": [
+     "wallet no-LP con 80.1% del supply (> 20%)",
+     "top 10 (sin LP) con 83.3% del supply (> 60%: riesgo alto)"
+    ],
+    "fuentes": [
+     "RugCheck"
+    ],
+    "notas": [],
+    "riesgo_venta": false,
+    "buy_tax": 0.0,
+    "sell_tax": 0.0,
+    "evidencia": {
+     "mayor_wallet_no_lp_pct": 80.09,
+     "insiders_pct": 0,
+     "cluster_wallets_iguales": 1,
+     "lp_bloqueada_pct": 100,
+     "holders": 176,
+     "top10_no_lp_pct": 83.33,
+     "rugcheck_score": 52,
+     "dev": "HXmGqchSryNKca2U92apwNDHK3f2rL2yumdpQZTymzMg",
+     "dev_balance": 46622994221,
+     "liquidez_total": 17782.22083086589
+    },
+    "resumen": "wallet no-LP con 80.1% del supply (> 20%); top 10 (sin LP) con 83.3% del supply (> 60%: riesgo alto)",
     "veredicto": "REJECTED"
    }
   }
@@ -11012,11 +11000,11 @@
    }
   },
   "solana:5eveufqrxmhktjvvszeg1rjpq13ttjvrxvcqratgpump": {
-   "ts": 1796925254.652321,
+   "ts": 1796949996.681907,
    "info": {
     "imageUrl": "https://cdn.dexscreener.com/cms/images/q2oz7N6TfQKweXkK?width=800&height=800&quality=95&format=auto",
     "header": "https://cdn.dexscreener.com/cms/images/T7DRSzY9-OUlImaZ?width=1500&height=500&quality=95&format=auto",
-    "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5EvEufqrXMHktjVvsZEG1RJPq13tTJvrxvCqRATgpump?timestamp=1796925000000",
+    "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5EvEufqrXMHktjVvsZEG1RJPq13tTJvrxvCqRATgpump?timestamp=1796949900000",
     "websites": [
      {
       "url": "https://www.quantumclaudia.lol/",
@@ -11040,7 +11028,7 @@
    "info": null
   },
   "solana:9djms1xrzffgybbzanbkhtfhemjtmat9ddq2n4rzpump": {
-   "ts": 1796927812.112465,
+   "ts": 1796949996.681907,
    "info": null
   },
   "solana:a3h3i6napqjhuw17dxv6jdfkcjpmrrdz9dyaufwbxqnd": {
@@ -11121,22 +11109,49 @@
   "solana:n2rdoyetlzehfku6jcyudewk2yeqvfv82y1rr5wpump": {
    "ts": 1796949124.28045,
    "info": null
+  },
+  "solana:78rbtmtuamcwnn385y4ubstwjbxnuquap7yivyewpywz": {
+   "ts": 1796949996.681907,
+   "info": null
   }
  },
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.7429470877263589,
+ "reserva_usd": 1.7444180993680551,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.022365074252217787,
+ "drawdown_actual": 0.023276421112064183,
  "pausa": null,
  "regimen": {
   "nombre": "tendencia_bajista",
-  "detalle": "BTC 24h -6.2%, 1h -0.1%, rango 24h 6.4%, amplitud 17% suben"
+  "detalle": "BTC 24h -5.8%, 1h -0.1%, rango 24h 6.4%, amplitud 19% suben"
  },
  "wallets": {
-  "pend": [],
+  "pend": [
+   {
+    "token": "CATCOIN",
+    "cadena": "solana",
+    "contrato": "78RBTmtuAmcwnN385y4ubstwjbXnUquap7yivYewPYwZ",
+    "pool": "CJmrC389bScKwxcoHRGzy4M2McG6R4hBZLgbNy3wRmMH",
+    "wallet": "2xRKnRwFzmZYWeELQPPdoKk7rhwUoTKwWTfp6JYFTD3f",
+    "compra_usd": 349.78,
+    "tx": "5R9ToCYJL1wXac8MWYXr1AKneiNzYw7rJRLJRhcEMLGivifQnsQWUieu68R1m7tBi6uDPcYy195WBijtPsuPEzME",
+    "hist": {
+     "pools": 2,
+     "round_trips": 0,
+     "pnl_obs": 0,
+     "ganadores": 0,
+     "verificable": false
+    },
+    "t_sig": 1796950028.0,
+    "t_vista": 1796949996.681907,
+    "px_sig": 7.779790492993729e-05,
+    "liq_sig": 13753.8744,
+    "vol5_sig": 13444.0219047897,
+    "verificable": false
+   }
+  ],
   "sombra": [
    {
     "k": "solana:CPRHbo6RwtFUdKkHRau4ZkDEaUc2aXmBKk1jKxE9mX9m",
@@ -11148,18 +11163,6 @@
     "net": "solana",
     "pool": "CPRHbo6RwtFUdKkHRau4ZkDEaUc2aXmBKk1jKxE9mX9m",
     "liq": 93755.1997,
-    "cadena": "solana"
-   },
-   {
-    "k": "solana:HuM4eQgN4x5fanyJXtgZR9kmj3NL7gbLPdEm1wadA5Sq",
-    "t": 1796944851.35257,
-    "px": 7.616680380225153e-05,
-    "ver": false,
-    "token": "GNOME",
-    "wallet": "AwUCnVvko3NZ49dCQCewLcokfD8dBzNf85G3xue5wTyR",
-    "net": "solana",
-    "pool": "HuM4eQgN4x5fanyJXtgZR9kmj3NL7gbLPdEm1wadA5Sq",
-    "liq": 17553.3488,
     "cadena": "solana"
    },
    {
@@ -11260,66 +11263,6 @@
    }
   ],
   "vistas": [
-   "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",
@@ -11659,18 +11602,70 @@
    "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",
-   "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"
+   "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"
   ]
  },
  "razones_hist": [
-  {
-   "mcap": 5,
-   "en_cartera": 1,
-   "actividad": 2,
-   "liquidez": 42,
-   "volumen": 5,
-   "tiempo_agotado": 1
-  },
   {
    "liquidez": 25,
    "mcap": 1,
@@ -11682,14 +11677,21 @@
    "liquidez": 46,
    "volumen": 2,
    "actividad": 1
+  },
+  {
+   "liquidez": 58,
+   "actividad": 1,
+   "mcap": 2,
+   "volumen": 3,
+   "tiempo_agotado": 1
   }
  ],
- "equity": 10.647968758325325,
- "last_round": "2026-12-11T00:39:25.777510+00:00",
- "ultima_ronda_procesada": 306,
+ "equity": 10.638042769967022,
+ "last_round": "2026-12-11T00:46:36.681907+00:00",
+ "ultima_ronda_procesada": 307,
  "regimen_actual": {
   "nombre": "tendencia_bajista",
-  "detalle": "BTC 24h -6.2%, 1h -0.1%, rango 24h 6.4%, amplitud 17% suben"
+  "detalle": "BTC 24h -5.8%, 1h -0.1%, rango 24h 6.4%, amplitud 19% suben"
  },
  "ejecutor": {
   "dia": "2026-12-10",
@@ -12603,10 +12605,10 @@
  },
  "ultima_entrada_ts": 1796906610.632279,
  "bucle_diag": {
-  "ciclos": 2,
-  "busquedas_entradas": 1,
+  "ciclos": 7,
+  "busquedas_entradas": 2,
   "error": null,
-  "hora_lima": "2026-12-10 19:44:45"
+  "hora_lima": "2026-12-10 19:51:57"
  },
  "cache_guardian_forzado": {
   "solana:hleqkixsmezysws7ygtfktujvqyd6wbzdws4rfurpump": {
