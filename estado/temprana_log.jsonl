@@ -7137,3 +7137,4 @@
 {"hora_lima": "2026-12-16 11:58:49", "ronda": 376, "token": "TRUMP", "cadena": "solana", "contrato": "HSiLozXN8qixjcFoSpzxGwizHyXdaox9zc7drNGKwgmS", "edad_min": 0.7, "estado": "descartada", "motivo": "liquidez $1,260 < $5,000", "metricas": null}
 {"hora_lima": "2026-12-16 11:58:49", "ronda": 376, "token": "Uefrest", "cadena": "solana", "contrato": "3v75yCDoV8KL6xhGXkGS1hs98n2eHaoBXBSS9LAvbonk", "edad_min": 0.5, "estado": "descartada", "motivo": "liquidez $0 < $5,000", "metricas": null}
 {"hora_lima": "2026-12-16 11:58:49", "ronda": 376, "token": "USMS", "cadena": "solana", "contrato": "HrsgigcvsNLvHnXr7CsCunSrjS7VEp8wKfZFMyjTpump", "edad_min": 0.8, "estado": "descartada", "motivo": "liquidez $365 < $5,000", "metricas": null}
+{"hora_lima": "2026-12-16 12:08:16", "ronda": 376, "token": "🤖", "cadena": "solana", "contrato": "QmAYjb8yyBuUHeAA1c3Lq8yDA2M8wvTcm4HqP8zpump", "edad_min": 0.1, "estado": "descartada", "motivo": "liquidez $401 < $5,000", "metricas": null}
