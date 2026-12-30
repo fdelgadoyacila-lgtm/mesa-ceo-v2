@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-11 19:59 (hora de Lima) · ronda 375 · última ronda procesada 375
+Última ejecución: 2026-12-30 01:53 (hora de Lima) · ronda 376 · última ronda procesada 376
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,13 +9,13 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $11.206** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $11.283** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $9.482
-- Reserva SOL: 0.03 SOL ≈ $1.723
+- Reserva SOL: 0.03 SOL ≈ $1.801
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
-- Hoy: realizado $+0.128 · operaciones 1 (sin límite diario) · fallidas 0
+- Hoy: realizado $+0.000 · operaciones 0 (sin límite diario) · fallidas 0
 - Total realizado: **$-3.655** · no realizado: **$+0.000**
 - Bloqueo de pérdida diaria: DESACTIVADO en papel (Fabian 2026-12-10) · STOP TOTAL si patrimonio ≤ $10
 - Entradas forzadas (papel): si pasan 5 min sin abrir posición y hay cupo, se abre la mejor candidata con cotización real de compra y venta · última entrada: 07:43:30 (Lima)
@@ -38,7 +38,7 @@
 | **Total salida** | -4.89050 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-1.105 (SOL $62.07 → $57.50)
+- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.509 (SOL $62.07 → $59.97)
 
 ## Posiciones abiertas
 Ninguna.
@@ -103,24 +103,20 @@ Ninguna.
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 34, desconocida 16
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 45, desconocida 26, consolidado 2, ia 1, gaming 1
 
 ## Candidatos de la ronda
-ninguno
+UGR(solana), Claudinator(solana)
 
 ## Veredictos del Guardián
-- hacked: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- METH: **CLEARED** — sin riesgos críticos
-- TOWN: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod, lp_libre, top10_moderado, rugcheck_score_mod, rc_riesgo)
-- TENEO: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado, rugcheck_score_mod, rc_riesgo)
-- ANT: **REJECTED** — mint authority activa ({'lampor…): puede imprimir supply; freeze authority activa ({'lampor…): puede congelar ventas; wallet no-LP con 22.6% del supply (> 20%);
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 1574
-- mcap: 153
-- volumen: 132
-- actividad: 24
-- sin_precio: 6
+- liquidez: 49
+- mcap: 6
+- volumen: 4
+- sin_precio: 1
+- actividad: 1
