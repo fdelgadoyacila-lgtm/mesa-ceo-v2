@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-31 16:13 (hora de Lima) · ronda 378 · última ronda procesada 378
+Última ejecución: 2026-12-31 17:45 (hora de Lima) · ronda 379 · última ronda procesada 379
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $11.266** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $11.286** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $9.482
-- Reserva SOL: 0.03 SOL ≈ $1.783
+- Reserva SOL: 0.03 SOL ≈ $1.803
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -22,7 +22,7 @@
 - Reglas papel: Guardián solo advierte (no veta ni bloquea) · tiempo máximo 15 min y solo se cierra en ganancia neta (si no, 'esperando positivo') · tamaño de la próxima entrada (interés compuesto): $3.24 (base: ingreso neto de la última cerrada $3.24; topes: USDC disponible y capital libre bajo $15)
 - Bucle del job: 2026-12-11 19:59:49 · 0 revisiones · 0 búsquedas de entradas · error: ninguno
 - Último intento forzado: 2026-12-10 07:22:19 · sin entrada · HYPNOTOAD: NO TRADE: API caída: Jupiter no dio precio
-- Drawdown máx: 43.2% · actual 0.3%
+- Drawdown máx: 43.2% · actual 0.2%
 - Operaciones cerradas: 51 · ganadoras 12 · perdedoras 39 · órdenes fallidas/expiradas 1
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -38,7 +38,7 @@
 | **Total salida** | -4.89050 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.615 (SOL $62.07 → $59.53)
+- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.449 (SOL $62.07 → $60.22)
 
 ## Posiciones abiertas
 Ninguna.
@@ -103,26 +103,26 @@ Ninguna.
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 38, desconocida 15, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 59, desconocida 24, consolidado 4, gaming 1
 
 ## Candidatos de la ronda
-Katniss(solana), $LEANBOY(solana)
+TWO(solana), SOLC(solana)
 
 ## Veredictos del Guardián
-- Katniss: **CLEARED** — sin riesgos críticos
-- $LEANBOY: **CLEARED** — sin riesgos críticos
-- P27: **CLEARED** — sin riesgos críticos
-- SAM: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- UGR: **CLEARED** — sin riesgos críticos
+- TWO: **CLEARED** — sin riesgos críticos
+- SOLC: **CLEARED** — sin riesgos críticos
+- QSI: **CHALLENGED** — sin riesgos críticos (alertas: concentracion_mod, clusters_mod, top10_moderado)
+- CATE: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- LUNARIANS: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- SAM: **NO TRADE** — datos en conflicto: Jupiter $0.000178622 vs DEX $0.000195392 (9%)
-- $LEANBOY: **NO TRADE** — datos en conflicto: Jupiter $0.000797683 vs DEX $0.000883879 (10%)
+Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 82
-- mcap: 10
-- volumen: 10
-- scalping:sin_velas_1m: 2
+- liquidez: 115
+- volumen: 16
+- mcap: 15
+- scalping:sin_velas_1m: 6
 - no_trade: 2
 - scalping:extendido: 1
+- scalping:no_cubre_costos: 1
