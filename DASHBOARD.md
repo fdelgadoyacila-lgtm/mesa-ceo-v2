@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2027-01-01 07:05 (hora de Lima) · ronda 386 · última ronda procesada 386
+Última ejecución: 2027-01-01 08:37 (hora de Lima) · ronda 387 · última ronda procesada 387
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $11.303** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $11.310** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $9.482
-- Reserva SOL: 0.03 SOL ≈ $1.821
+- Reserva SOL: 0.03 SOL ≈ $1.828
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -38,7 +38,7 @@
 | **Total salida** | -4.89050 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.343 (SOL $62.07 → $60.65)
+- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.273 (SOL $62.07 → $60.94)
 
 ## Posiciones abiertas
 Ninguna.
@@ -103,24 +103,21 @@ Ninguna.
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 42, desconocida 19, defi 3, ia 3
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 58, desconocida 35, consolidado 4, gaming 2, ia 1, infraestructura 1
 
 ## Candidatos de la ronda
-FART(solana), DEX(solana)
+SAM(solana), baton(solana)
 
 ## Veredictos del Guardián
-- FART: **CLEARED** — sin riesgos críticos
-- DEX: **CLEARED** — sin riesgos críticos
-- YOKAI: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
-- Mogwarts: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- DEX: **TESORERO RECHAZA** — STOP TOTAL activo: patrimonio $9.91 <= $10
+Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 114
-- volumen: 12
-- mcap: 11
+- liquidez: 162
+- volumen: 19
+- mcap: 17
 - actividad: 4
 - sin_precio: 4
 - scalping:sin_velas_1m: 3
