@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-31 20:17 (hora de Lima) · ronda 381 · última ronda procesada 381
+Última ejecución: 2026-12-31 21:16 (hora de Lima) · ronda 382 · última ronda procesada 382
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $11.275** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $11.271** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $9.482
-- Reserva SOL: 0.03 SOL ≈ $1.793
+- Reserva SOL: 0.03 SOL ≈ $1.789
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -38,7 +38,7 @@
 | **Total salida** | -4.89050 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.608 (SOL $62.07 → $59.56)
+- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.593 (SOL $62.07 → $59.62)
 
 ## Posiciones abiertas
 Ninguna.
@@ -103,25 +103,29 @@ Ninguna.
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 48, desconocida 24, consolidado 2, ia 1, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 43, desconocida 28, consolidado 3, gaming 1
 
 ## Candidatos de la ronda
-P27(solana), UGR(solana)
+NBC(solana), GOF(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- NBC: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- GOF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
+- Max: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+- BABYZOGE: **REJECTED** — wallet no-LP con 20.1% del supply (> 20%)
+- 2027: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-Ninguna.
+- Max: **TESORERO RECHAZA** — STOP TOTAL activo: patrimonio $9.91 <= $10
 
 ## Rechazos de hoy por motivo
-- liquidez: 233
-- mcap: 24
-- volumen: 23
-- scalping:sin_velas_1m: 10
+- liquidez: 286
+- mcap: 29
+- volumen: 28
+- scalping:sin_velas_1m: 14
 - sin_precio: 7
-- no_trade: 2
+- no_trade: 3
+- actividad: 3
 - scalping:extendido: 1
 - scalping:no_cubre_costos: 1
 - scalping:volumen: 1
-- actividad: 1
