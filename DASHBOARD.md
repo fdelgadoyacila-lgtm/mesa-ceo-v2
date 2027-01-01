@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-31 18:28 (hora de Lima) · ronda 380 · última ronda procesada 380
+Última ejecución: 2026-12-31 20:17 (hora de Lima) · ronda 381 · última ronda procesada 381
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $11.272** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $11.275** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $9.482
-- Reserva SOL: 0.03 SOL ≈ $1.790
+- Reserva SOL: 0.03 SOL ≈ $1.793
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -38,7 +38,7 @@
 | **Total salida** | -4.89050 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.588 (SOL $62.07 → $59.64)
+- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.608 (SOL $62.07 → $59.56)
 
 ## Posiciones abiertas
 Ninguna.
@@ -103,28 +103,25 @@ Ninguna.
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 62, desconocida 21, ia 2, defi 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 48, desconocida 24, consolidado 2, ia 1, gaming 1
 
 ## Candidatos de la ronda
-ZOGE(solana), three(solana)
+P27(solana), UGR(solana)
 
 ## Veredictos del Guardián
-- ZOGE: **REJECTED** — 3 wallets del top10 con 1.747%-1.756% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-- three: **REJECTED** — 3 wallets del top10 con 1.108%-1.113% del supply (porcentaje casi idéntico: patrón de wallets controladas)
-- SOLC: **CLEARED** — sin riesgos críticos
-- LUNARIANS: **CLEARED** — sin riesgos críticos
-- YOKAI: **CHALLENGED** — sin riesgos críticos (alertas: top10_moderado)
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 187
-- volumen: 19
-- mcap: 16
+- liquidez: 233
+- mcap: 24
+- volumen: 23
 - scalping:sin_velas_1m: 10
-- sin_precio: 6
+- sin_precio: 7
 - no_trade: 2
 - scalping:extendido: 1
 - scalping:no_cubre_costos: 1
 - scalping:volumen: 1
+- actividad: 1
