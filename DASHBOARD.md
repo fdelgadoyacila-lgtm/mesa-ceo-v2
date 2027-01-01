@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-31 23:56 (hora de Lima) · ronda 383 · última ronda procesada 383
+Última ejecución: 2027-01-01 02:36 (hora de Lima) · ronda 384 · última ronda procesada 384
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $11.278** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $11.283** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $9.482
-- Reserva SOL: 0.03 SOL ≈ $1.796
+- Reserva SOL: 0.03 SOL ≈ $1.801
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -38,7 +38,7 @@
 | **Total salida** | -4.89050 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.536 (SOL $62.07 → $59.86)
+- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.498 (SOL $62.07 → $60.01)
 
 ## Posiciones abiertas
 Ninguna.
@@ -103,25 +103,22 @@ Ninguna.
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 33, desconocida 17, gaming 2, consolidado 2
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 18, desconocida 17, gaming 1
 
 ## Candidatos de la ronda
-ninguno
+SOLC(solana), 2027(solana)
 
 ## Veredictos del Guardián
-Sin revisiones esta ronda.
+- SOLC: **CLEARED** — sin riesgos críticos
+- 2027: **CLEARED** — sin riesgos críticos
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
 Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 335
-- mcap: 31
-- volumen: 30
-- scalping:sin_velas_1m: 14
-- sin_precio: 7
-- actividad: 4
-- no_trade: 3
-- scalping:extendido: 1
-- scalping:no_cubre_costos: 1
+- liquidez: 27
+- volumen: 4
+- actividad: 2
+- mcap: 1
+- scalping:sin_velas_1m: 1
 - scalping:volumen: 1
