@@ -5840,14 +5840,6 @@
    "veces": 1,
    "ult": 366
   },
-  "solana|bclo1nspjfgus6wyzhqr3yvpphrexbn5xunul2tnmoon": {
-   "veces": 1,
-   "ult": 358
-  },
-  "solana|as3rxg4s3zafwikfxdjmznp2yerkif94yio9mz7jpump": {
-   "veces": 1,
-   "ult": 358
-  },
   "solana|23xy8hk7k7cy8fkxqdyrebglpybaudj2ycmptf6kpump": {
    "veces": 1,
    "ult": 361
@@ -6001,8 +5993,8 @@
    "ult": 382
   }
  },
- "rounds": 382,
- "sin_operar": 17,
+ "rounds": 383,
+ "sin_operar": 18,
  "relax": 3,
  "consec_perdidas": 0,
  "costos": {
@@ -7538,6 +7530,10 @@
   {
    "t": "2026-12-31 21:13:39",
    "equity": 11.2712
+  },
+  {
+   "t": "2026-12-31 23:54:03",
+   "equity": 11.2783
   }
  ],
  "cache_guardian": {
@@ -10230,14 +10226,14 @@
  "metas_alcanzadas": {},
  "fallos_ejecucion": 0,
  "ronda_en_curso": null,
- "reserva_usd": 1.7888152223286815,
+ "reserva_usd": 1.7958558384571406,
  "reserva_sol": 0.03,
  "capital_incluye_reserva": true,
- "drawdown_actual": 0.002891567657954508,
+ "drawdown_actual": 0.002268719302067179,
  "pausa": null,
  "regimen": {
   "nombre": "tendencia_bajista",
-  "detalle": "BTC 24h -3.2%, 1h -0.1%, rango 24h 4.9%, amplitud 20% suben"
+  "detalle": "BTC 24h -4.4%, 1h -0.2%, rango 24h 4.9%, amplitud 13% suben"
  },
  "wallets": {
   "pend": [],
@@ -10647,14 +10643,6 @@
  },
  "razones_hist": [
   {
-   "liquidez": 72,
-   "mcap": 1,
-   "volumen": 3,
-   "sin_precio": 6,
-   "scalping:sin_velas_1m": 4,
-   "scalping:volumen": 1
-  },
-  {
    "liquidez": 46,
    "mcap": 8,
    "sin_precio": 1,
@@ -10668,14 +10656,20 @@
    "actividad": 2,
    "scalping:sin_velas_1m": 4,
    "no_trade": 1
+  },
+  {
+   "liquidez": 49,
+   "volumen": 2,
+   "mcap": 2,
+   "actividad": 1
   }
  ],
- "equity": 11.271214966233263,
- "last_round": "2027-01-01T02:13:39.096897+00:00",
- "ultima_ronda_procesada": 382,
+ "equity": 11.278255582361723,
+ "last_round": "2027-01-01T04:54:03.472403+00:00",
+ "ultima_ronda_procesada": 383,
  "regimen_actual": {
   "nombre": "tendencia_bajista",
-  "detalle": "BTC 24h -3.2%, 1h -0.1%, rango 24h 4.9%, amplitud 20% suben"
+  "detalle": "BTC 24h -4.4%, 1h -0.2%, rango 24h 4.9%, amplitud 13% suben"
  },
  "ejecutor": {
   "dia": "2026-12-31",

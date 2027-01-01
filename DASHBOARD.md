@@ -1,5 +1,5 @@
 # Mesa CEO v2 — Dashboard
-Última ejecución: 2026-12-31 21:16 (hora de Lima) · ronda 382 · última ronda procesada 382
+Última ejecución: 2026-12-31 23:56 (hora de Lima) · ronda 383 · última ronda procesada 383
 
 ## Estado del sistema
 - Estado de la mesa: **STOP TOTAL (requiere a Fabian)**
@@ -9,9 +9,9 @@
 - Incidencias de la ronda: ninguna
 
 ## Capital (tope total $15 incluida la reserva de SOL)
-- **Capital total (patrimonio): $11.271** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
+- **Capital total (patrimonio): $11.278** = USDC + reserva SOL + valor conservador de posiciones (cotización de venta de Jupiter − costo de salida)
 - USDC disponible: $9.482
-- Reserva SOL: 0.03 SOL ≈ $1.789
+- Reserva SOL: 0.03 SOL ≈ $1.796
 - Posiciones (valor conservador): $0.000
 
 ## P&L y riesgo
@@ -22,7 +22,7 @@
 - Reglas papel: Guardián solo advierte (no veta ni bloquea) · tiempo máximo 15 min y solo se cierra en ganancia neta (si no, 'esperando positivo') · tamaño de la próxima entrada (interés compuesto): $3.24 (base: ingreso neto de la última cerrada $3.24; topes: USDC disponible y capital libre bajo $15)
 - Bucle del job: 2026-12-11 19:59:49 · 0 revisiones · 0 búsquedas de entradas · error: ninguno
 - Último intento forzado: 2026-12-10 07:22:19 · sin entrada · HYPNOTOAD: NO TRADE: API caída: Jupiter no dio precio
-- Drawdown máx: 43.2% · actual 0.3%
+- Drawdown máx: 43.2% · actual 0.2%
 - Operaciones cerradas: 51 · ganadoras 12 · perdedoras 39 · órdenes fallidas/expiradas 1
 
 ## Costos acumulados (por separado; el monto cotizado NO es el recibido)
@@ -38,7 +38,7 @@
 | **Total salida** | -4.89050 |
 
 ## Benchmark (papel, mismas cotizaciones reales de Jupiter)
-- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.593 (SOL $62.07 → $59.62)
+- Compra al azar (51 cerradas): $-53.443 · mantener SOL (sobre $15): $-0.536 (SOL $62.07 → $59.86)
 
 ## Posiciones abiertas
 Ninguna.
@@ -103,29 +103,25 @@ Ninguna.
 | Clownflare (`8Tb6Gx…`) | memecoin | 1 | 1 | 3.350 | 3.181 |
 | LIANG (`h649hR…`) | memecoin | 1 | 1 | 2.840 | 2.601 |
 
-Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 43, desconocida 28, consolidado 3, gaming 1
+Categorías de los candidatos explorados (si no hay dato: desconocida): memecoin 33, desconocida 17, gaming 2, consolidado 2
 
 ## Candidatos de la ronda
-NBC(solana), GOF(solana)
+ninguno
 
 ## Veredictos del Guardián
-- NBC: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- GOF: **CHALLENGED** — sin riesgos críticos (alertas: rugcheck_score_mod)
-- Max: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
-- BABYZOGE: **REJECTED** — wallet no-LP con 20.1% del supply (> 20%)
-- 2027: **CHALLENGED** — sin riesgos críticos (alertas: clusters_mod)
+Sin revisiones esta ronda.
 
 ## Decisiones (puntaje / NO TRADE / Tesorero / Ejecutor)
-- Max: **TESORERO RECHAZA** — STOP TOTAL activo: patrimonio $9.91 <= $10
+Ninguna.
 
 ## Rechazos de hoy por motivo
-- liquidez: 286
-- mcap: 29
-- volumen: 28
+- liquidez: 335
+- mcap: 31
+- volumen: 30
 - scalping:sin_velas_1m: 14
 - sin_precio: 7
+- actividad: 4
 - no_trade: 3
-- actividad: 3
 - scalping:extendido: 1
 - scalping:no_cubre_costos: 1
 - scalping:volumen: 1
